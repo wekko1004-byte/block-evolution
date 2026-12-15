@@ -227,8 +227,8 @@ function loadDailyStage(g,stage){let p=dailyPuzzle(g.dailySeed,stage);g.dailySta
 const isIce=v=>typeof v==='string'&&v.endsWith('!');
 const plainTile=v=>isIce(v)?v.slice(0,-1):v;
 const hitTile=v=>isIce(v)?plainTile(v):null;
-function bossMax(level){return 400+70*(Math.max(1,Math.min(10,level))-1)}
-const bossInterval=l=>Math.max(3,7-Math.floor((l-1)/2));
+function bossMax(level){return 400+60*(Math.max(1,Math.min(10,level))-1)}
+const bossInterval=l=>Math.max(4,7-Math.floor((l-1)/2));
 const BOSS_NAMES=['炎獄魔王','霜晶巫王','赤焰巨人','冰霜巨龍','雷鳴魔君','深淵法皇','災厄巨獸','暗夜魔龍','混沌領主','永夜龍王'];
 const SPELLS={ember:'火球召喚',frost:'冰封術',storm:'雷霜風暴'};
 function bossSpell(g){let pool=bossSkillsFor(g.bossLevel);return pool[g.bossCasts%pool.length]}
