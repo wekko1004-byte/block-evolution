@@ -1,0 +1,9 @@
+node_modules/
+server/data/
+*.sqlite*
+test-results/
+.DS_Store
+.env*
+tests/arena-load-*/
+tests/multi-data-*/
+tests/*-tune.log

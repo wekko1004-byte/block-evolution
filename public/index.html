@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071630" />
+    <meta
+      name="description"
+      content="方塊進化 V40 試玩版。拼出整行、連擊消除，蒐集進化技能，挑戰 300 關解謎與真人對戰。"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>方塊進化 V40｜試玩版</title>
+    <link rel="icon" href="./art/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./art/icon.png" />
+    <link rel="manifest" href="./game.webmanifest" />
+    <link rel="preload" as="image" href="./art/night.webp" />
+    <link rel="preload" as="image" href="./art/modes.webp" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./board.css" />
+    <link rel="stylesheet" href="./duel.css" />
+  </head>
+  <body>
+    <div id="scene" aria-hidden="true">
+      <div id="sky"></div>
+      <div id="stars"></div>
+      <div class="meteor"></div>
+    </div>
+    <main id="app" aria-label="方塊進化"><p class="splash">方塊進化</p></main>
+    <div id="overlay" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <noscript>請啟用 JavaScript 後重新整理。</noscript>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

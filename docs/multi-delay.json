@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-19T22:33:26.122Z",
+  "delayedInboundMs": 1800,
+  "players": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "score": 280,
+      "inputGapMs": 460,
+      "secondMoveBeforeFirstReplyMs": 1396
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "score": 280,
+      "inputGapMs": 396,
+      "secondMoveBeforeFirstReplyMs": 1496
+    }
+  ]
+}

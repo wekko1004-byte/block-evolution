@@ -1,0 +1,297 @@
+/* The shell owns the available rectangle. Board fits its square and reserve
+   pieces inside it without relying on the browser's interpretation of vh. */
+.be-board {
+  --be-tint: var(--accent, #7cc9ed);
+  position: relative;
+  isolation: isolate;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.be-board *,
+.be-board *::before,
+.be-board *::after {
+  box-sizing: border-box;
+}
+.be-unit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--be-size);
+  height: calc(var(--be-size) + var(--be-gap) + var(--be-hand));
+  touch-action: none;
+}
+/* Broad, pre-shaped contact shadows avoid rerasterizing CSS blur kernels on
+   every drag and impact, particularly in software-composited WebKit. */
+.be-unit::before,
+.be-unit::after {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  left: -2%;
+  width: 104%;
+  height: calc(var(--be-gap) * 2.1);
+  background: radial-gradient(ellipse, #02091d9e, transparent 71%);
+  pointer-events: none;
+}
+.be-unit::before {
+  top: calc(var(--be-size) - var(--be-gap) * 0.85);
+}
+.be-unit::after {
+  bottom: -4px;
+  height: var(--be-gap);
+  background: radial-gradient(ellipse 52% 36% at 50% 78%, #02091d85, transparent);
+}
+.be-field {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: var(--be-size);
+  border-radius: 5.2%;
+  background:
+    linear-gradient(132deg, #90bce549, transparent 28%, transparent 76%, #6885bd40),
+    linear-gradient(180deg, #1d3855, #112a45 9%, #112540 65%, #1b3454);
+  box-shadow:
+    inset 0 1px 0 #cae9ff66,
+    inset 0 0 0 1px #7ba2d334,
+    inset 0 -2px 0 #162a42,
+    0 3px 0 #07162e;
+}
+.be-field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1.5px solid var(--be-tint);
+  background: radial-gradient(ellipse at 50% -14%, var(--be-tint), transparent 72%);
+  border-radius: inherit;
+  opacity: 0.1;
+  transition: opacity 0.36s;
+}
+.be-board[data-heat='1'] .be-field::before {
+  opacity: 0.33;
+}
+.be-board[data-heat='2'] .be-field::before {
+  opacity: 0.56;
+}
+.be-stage {
+  position: absolute;
+  inset: var(--be-padding);
+  isolation: isolate;
+  contain: paint;
+  transform: translateZ(0);
+  overflow: hidden;
+  border-radius: 2.65%;
+  background: #08192e;
+  box-shadow:
+    0 1px 0 #81aadd45,
+    0 -1px 0 #00142a,
+    0 0 0 2px #081931bd;
+  touch-action: none;
+}
+.be-grid,
+.be-fx {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+}
+.be-fx {
+  pointer-events: none;
+}
+.be-stage:focus-within {
+  outline: 2px solid var(--be-tint);
+}
+.be-tray {
+  display: flex;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: var(--be-hand);
+  align-items: stretch;
+  justify-content: space-evenly;
+  border-radius: calc(var(--be-size) * 0.055);
+  background: linear-gradient(#23415f8c, #112842a1);
+  box-shadow:
+    inset 0 1px 0 #b1e8ff2b,
+    inset 0 -1px 0 #7db7f624,
+    0 2px 0 #0011284d;
+}
+.be-board .be-tray button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex: 1 1 0;
+  width: 33.333%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  cursor: grab;
+  transform: none;
+  filter: none;
+  outline: none;
+  border: none;
+  box-shadow: none;
+  opacity: 1;
+  background: transparent;
+  color: var(--be-tint);
+  border-radius: calc(var(--be-size) * 0.05);
+  transition:
+    background 0.14s,
+    box-shadow 0.14s;
+  touch-action: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.be-board .be-tray button::before {
+  content: '';
+  position: absolute;
+  top: 18%;
+  bottom: 18%;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(transparent, #a0c9fa37 32%, #a0c9fa37 68%, transparent);
+  pointer-events: none;
+}
+.be-board .be-tray button:first-child::before {
+  display: none;
+}
+.be-board .be-tray button.is-empty::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  border: 1px solid #8dc1ef38;
+  background: #061b3542;
+}
+.be-board .be-tray button:disabled {
+  cursor: default;
+}
+.be-board .be-tray button:focus-visible,
+.be-board .be-tray button.is-selected {
+  background: #9fd9fc10;
+  box-shadow: inset 0 0 0 1.5px var(--be-tint);
+}
+.be-board .be-tray button.is-picked {
+  background: #06132a40;
+  cursor: grabbing;
+}
+.be-board .be-tray button canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  pointer-events: none;
+  transition: opacity 0.07s;
+}
+.be-board .be-tray .is-picked canvas {
+  opacity: 0.21;
+}
+.be-board .be-tray canvas[hidden] {
+  display: none;
+}
+.be-carrier {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 4;
+  transform-origin: center;
+}
+.be-carrier[hidden] {
+  display: none;
+}
+.be-carrier canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+.be-banner {
+  position: absolute;
+  top: var(--be-size);
+  left: 0;
+  width: 100%;
+  height: var(--be-gap);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  font:
+    700 clamp(11px, calc(var(--be-gap) * 0.58), 14px)/1 system-ui,
+    sans-serif;
+  letter-spacing: 0.035em;
+  font-variant-numeric: tabular-nums;
+  color: #e0f6ff;
+  text-shadow: 0 1px 0 #08142e;
+  white-space: nowrap;
+  opacity: 0;
+}
+.be-banner b {
+  color: #ffe09a;
+  font-style: italic;
+  font-weight: 900;
+}
+.be-banner strong {
+  color: var(--be-tint);
+}
+.be-gem {
+  display: inline-block;
+  width: 1em;
+  height: auto;
+  min-width: 0;
+  vertical-align: middle;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.be-board.be-quiet * {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .be-board * {
+    transition: none !important;
+  }
+}
+.be-banner:not(:empty)::before,
+.be-banner:not(:empty)::after {
+  content: '';
+  width: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b3d3ef59);
+}
+.be-banner:not(:empty)::after {
+  transform: rotate(180deg);
+}
+
+/* Keep the beveled silhouette without large shadow layers in the low-
+   power renderer. Only animated pixels need to be recomposited. */
+.be-economy .be-field,
+.be-economy .be-stage,
+.be-economy .be-tray {
+  box-shadow: none;
+}
+.be-economy .be-field {
+  outline: 1px solid #99b5d447;
+  outline-offset: -1px;
+  background:
+    linear-gradient(134deg, #9ac9f15c, transparent 30%, transparent 75%, #52709e44),
+    linear-gradient(#7695b4 0, #1b3854 2px, #10233c 92%, #1a334f calc(100% - 3px), #06162e);
+}
+.be-economy .be-stage:not(:focus-within) {
+  outline: 2px solid #07182e;
+}
+.be-economy .be-tray {
+  background: linear-gradient(#add7fb6b 0, #23415f8c 1px, #112842a1 calc(100% - 2px), #031630a6);
+}

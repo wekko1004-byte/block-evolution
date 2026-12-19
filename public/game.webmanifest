@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "方塊進化 V40",
+  "short_name": "方塊進化",
+  "lang": "zh-Hant",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#071630",
+  "background_color": "#071630",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "art/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "art/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "art/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

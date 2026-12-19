@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="b" x2="0" y2="1"><stop stop-color="#143f86"/><stop offset="1" stop-color="#061434"/></linearGradient>
+ <linearGradient id="a" x2=".2" y2="1"><stop stop-color="#99faff"/><stop offset=".35" stop-color="#40cbff"/><stop offset="1" stop-color="#2764dd"/></linearGradient>
+ <linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffffa5"/><stop offset=".5" stop-color="#ffcb38"/><stop offset="1" stop-color="#f57c18"/></linearGradient>
+ <g id="tile"><rect width="44" height="44" rx="9" fill="url(#a)" stroke="#a9eeff" stroke-width="1.5"/><path fill="#fff" opacity=".41" d="M3 10Q3 3 11 3H38L7 9 3 27Z"/><path fill="#2435a2" opacity=".33" d="M3 39 8 34 33 33 42 8 41 36 37 41H8Z"/></g>
+</defs>
+<rect width="128" height="128" rx="26" fill="url(#b)"/>
+<use href="#tile" x="17" y="67"/><use href="#tile" x="67" y="67"/><use href="#tile" x="17" y="17"/>
+<g transform="translate(89 37) rotate(12)"><rect x="-20" y="-20" width="40" height="40" rx="8" fill="url(#g)" stroke="#fff7b5" stroke-width="2"/><path d="M0-15 4-4 15 0 4 4 0 15-4 4-15 0-4-4Z" fill="#fffae4"/></g></svg>

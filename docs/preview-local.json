@@ -1,0 +1,47 @@
+{
+  "started": "2026-12-19T22:35:44.782Z",
+  "server": "loopback",
+  "clients": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "width": 414,
+      "height": 896,
+      "protocol": "ws:"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 375,
+      "height": 667,
+      "protocol": "ws:"
+    }
+  ],
+  "steps": [
+    "Two fresh browser profiles, server health and rename",
+    "Random queue matched both test clients with identical boards and opening hands",
+    "Two opening double clears, one attack and one counter",
+    "Match UI remained visible through rotations and viewport changes",
+    "Reload restored the same match, move count and server clock",
+    "Natural end, consistent winner and Elo, one history row per client"
+  ],
+  "match": {
+    "reason": "blocked",
+    "seconds": 19.768,
+    "players": [
+      {
+        "moves": 17,
+        "score": 700,
+        "result": "loss",
+        "delta": -16
+      },
+      {
+        "moves": 16,
+        "score": 680,
+        "result": "win",
+        "delta": 16
+      }
+    ]
+  },
+  "finished": "2026-12-19T22:36:12.523Z"
+}

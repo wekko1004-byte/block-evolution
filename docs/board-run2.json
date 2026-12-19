@@ -1,0 +1,365 @@
+{
+  "started": "2026-12-19T22:34:18.333Z",
+  "results": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "browserSettings": {
+        "width": 414,
+        "height": 896,
+        "dpr": 2,
+        "cores": 5,
+        "memory": 16
+      },
+      "viewports": [
+        {
+          "viewport": [
+            320,
+            568
+          ],
+          "grid": 287,
+          "tray": 82,
+          "placements": 56,
+          "minLift": 33
+        },
+        {
+          "viewport": [
+            360,
+            740
+          ],
+          "grid": 324,
+          "tray": 93,
+          "placements": 56,
+          "minLift": 37.26
+        },
+        {
+          "viewport": [
+            375,
+            667
+          ],
+          "grid": 337,
+          "tray": 97,
+          "placements": 56,
+          "minLift": 38.75
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "grid": 351,
+          "tray": 101,
+          "placements": 56,
+          "minLift": 40.37
+        },
+        {
+          "viewport": [
+            414,
+            896
+          ],
+          "grid": 371,
+          "tray": 107,
+          "placements": 56,
+          "minLift": 42.66
+        },
+        {
+          "viewport": [
+            430,
+            932
+          ],
+          "grid": 386,
+          "tray": 111,
+          "placements": 56,
+          "minLift": 44
+        },
+        {
+          "viewport": [
+            768,
+            1024
+          ],
+          "grid": 426,
+          "tray": 122,
+          "placements": 56,
+          "minLift": 44
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "grid": 155,
+          "tray": 52,
+          "placements": 56,
+          "minLift": 28
+        }
+      ],
+      "bursts": [
+        {
+          "n": 1,
+          "shards": 8,
+          "duration": 535
+        },
+        {
+          "n": 2,
+          "shards": 32,
+          "duration": 535
+        },
+        {
+          "n": 3,
+          "shards": 96,
+          "duration": 535
+        },
+        {
+          "n": 4,
+          "shards": 116,
+          "duration": 655
+        }
+      ],
+      "cdpQuickDrags": 8,
+      "frames": [
+        {
+          "scenario": "idle",
+          "frames": 120,
+          "meanFps": 57.1,
+          "p50ms": 16.7,
+          "p95ms": 16.8,
+          "maxMs": 49.9,
+          "over25ms": 5,
+          "economy": false
+        },
+        {
+          "scenario": "drag",
+          "frames": 120,
+          "meanFps": 58.1,
+          "p50ms": 16.7,
+          "p95ms": 16.7,
+          "maxMs": 66.6,
+          "over25ms": 2,
+          "economy": false
+        },
+        {
+          "scenario": "single",
+          "frames": 120,
+          "meanFps": 58.5,
+          "p50ms": 16.7,
+          "p95ms": 16.8,
+          "maxMs": 50,
+          "over25ms": 2,
+          "economy": false
+        },
+        {
+          "scenario": "four",
+          "frames": 120,
+          "meanFps": 59,
+          "p50ms": 16.7,
+          "p95ms": 16.8,
+          "maxMs": 33.3,
+          "over25ms": 2,
+          "economy": false
+        },
+        {
+          "scenario": "reducedFour",
+          "frames": 120,
+          "meanFps": 60,
+          "p50ms": 16.7,
+          "p95ms": 16.7,
+          "maxMs": 16.8,
+          "over25ms": 0,
+          "economy": false
+        }
+      ],
+      "destroyCycles": 80,
+      "registrations": 720,
+      "remainingListeners": 0,
+      "afterTouch": {
+        "prevented": [
+          true,
+          true
+        ],
+        "overlay": "100%",
+        "clicks": 0,
+        "audio": "running"
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "browserSettings": {
+        "width": 414,
+        "height": 896,
+        "dpr": 2,
+        "cores": 4,
+        "memory": null
+      },
+      "viewports": [
+        {
+          "viewport": [
+            320,
+            568
+          ],
+          "grid": 287,
+          "tray": 82,
+          "placements": 56,
+          "minLift": 33
+        },
+        {
+          "viewport": [
+            360,
+            740
+          ],
+          "grid": 324,
+          "tray": 93,
+          "placements": 56,
+          "minLift": 37.26
+        },
+        {
+          "viewport": [
+            375,
+            667
+          ],
+          "grid": 337,
+          "tray": 97,
+          "placements": 56,
+          "minLift": 38.75
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "grid": 351,
+          "tray": 101,
+          "placements": 56,
+          "minLift": 40.37
+        },
+        {
+          "viewport": [
+            414,
+            896
+          ],
+          "grid": 371,
+          "tray": 107,
+          "placements": 56,
+          "minLift": 42.66
+        },
+        {
+          "viewport": [
+            430,
+            932
+          ],
+          "grid": 386,
+          "tray": 111,
+          "placements": 56,
+          "minLift": 44
+        },
+        {
+          "viewport": [
+            768,
+            1024
+          ],
+          "grid": 426,
+          "tray": 122,
+          "placements": 56,
+          "minLift": 44
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "grid": 155,
+          "tray": 52,
+          "placements": 56,
+          "minLift": 28
+        }
+      ],
+      "bursts": [
+        {
+          "n": 1,
+          "shards": 8,
+          "duration": 312
+        },
+        {
+          "n": 2,
+          "shards": 24,
+          "duration": 312
+        },
+        {
+          "n": 3,
+          "shards": 24,
+          "duration": 312
+        },
+        {
+          "n": 4,
+          "shards": 24,
+          "duration": 381
+        }
+      ],
+      "frames": [
+        {
+          "scenario": "idle",
+          "frames": 120,
+          "meanFps": 60,
+          "p50ms": 17,
+          "p95ms": 17,
+          "maxMs": 25,
+          "over25ms": 0,
+          "economy": true
+        },
+        {
+          "scenario": "drag",
+          "frames": 120,
+          "meanFps": 58.5,
+          "p50ms": 17,
+          "p95ms": 22,
+          "maxMs": 31,
+          "over25ms": 3,
+          "economy": true
+        },
+        {
+          "scenario": "single",
+          "frames": 120,
+          "meanFps": 58.5,
+          "p50ms": 17,
+          "p95ms": 24,
+          "maxMs": 44,
+          "over25ms": 6,
+          "economy": true
+        },
+        {
+          "scenario": "four",
+          "frames": 120,
+          "meanFps": 54.9,
+          "p50ms": 17,
+          "p95ms": 33,
+          "maxMs": 65,
+          "over25ms": 15,
+          "economy": true
+        },
+        {
+          "scenario": "reducedFour",
+          "frames": 120,
+          "meanFps": 59,
+          "p50ms": 17,
+          "p95ms": 23,
+          "maxMs": 53,
+          "over25ms": 5,
+          "economy": true
+        }
+      ],
+      "destroyCycles": 80,
+      "registrations": 720,
+      "remainingListeners": 0,
+      "afterTouch": {
+        "prevented": [
+          true,
+          true
+        ],
+        "overlay": "100%",
+        "clicks": 0,
+        "audio": "running"
+      }
+    }
+  ],
+  "finished": "2026-12-19T22:34:51.147Z"
+}

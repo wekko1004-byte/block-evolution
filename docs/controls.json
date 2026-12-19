@@ -1,0 +1,79 @@
+{
+  "started": "2026-12-19T22:32:41.492Z",
+  "type": "DOM button sweep with a fully unlocked, isolated test profile. Includes separate Playwright taps for unavailable arena and history.",
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "stages": 300,
+      "skills": 17,
+      "clicks": 1580,
+      "actions": [
+        ".player",
+        "[data-action=guide]",
+        "[data-action=close]",
+        "[skill]",
+        "[data-action=home]",
+        "[data-action=records]",
+        "[data-action=settings]",
+        "[data-record=classic]",
+        "[data-record=evolution]",
+        "[data-record=campaign]",
+        "[data-record=boss]",
+        "[data-record=speed]",
+        "[data-mode=classic]",
+        "[data-action=pause]",
+        "#end",
+        "#quit",
+        "[data-mode=campaign]",
+        "[data-action=prev]",
+        "[stage]",
+        "[data-action=hint]",
+        "[data-action=next]"
+      ],
+      "dialogs": [
+        "sheet panel ",
+        "sheet panel result"
+      ],
+      "historyToArena": true,
+      "lobbyOfflineToClassic": true
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "stages": 300,
+      "skills": 17,
+      "clicks": 1580,
+      "actions": [
+        ".player",
+        "[data-action=guide]",
+        "[data-action=close]",
+        "[skill]",
+        "[data-action=home]",
+        "[data-action=records]",
+        "[data-action=settings]",
+        "[data-record=classic]",
+        "[data-record=evolution]",
+        "[data-record=campaign]",
+        "[data-record=boss]",
+        "[data-record=speed]",
+        "[data-mode=classic]",
+        "[data-action=pause]",
+        "#end",
+        "#quit",
+        "[data-mode=campaign]",
+        "[data-action=prev]",
+        "[stage]",
+        "[data-action=hint]",
+        "[data-action=next]"
+      ],
+      "dialogs": [
+        "sheet panel ",
+        "sheet panel result"
+      ],
+      "historyToArena": true,
+      "lobbyOfflineToClassic": true
+    }
+  ],
+  "finished": "2026-12-19T22:33:05.057Z"
+}

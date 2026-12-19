@@ -1,0 +1,191 @@
+{
+  "kind": "Local HTTP responses, bodies only. One request per unique file. Excludes headers, TLS, and repeated downloads.",
+  "totalSourceBytes": 1203969,
+  "totalSentBytes": 1020616,
+  "files": [
+    {
+      "path": "/app.js",
+      "mime": "text/javascript; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 19454,
+      "sent": 8102,
+      "recheck": 304
+    },
+    {
+      "path": "/art/icon-192.png",
+      "mime": "image/png",
+      "encoding": "identity",
+      "bytes": 13136,
+      "sent": 13136,
+      "recheck": 304
+    },
+    {
+      "path": "/art/icon-512.png",
+      "mime": "image/png",
+      "encoding": "identity",
+      "bytes": 41895,
+      "sent": 41895,
+      "recheck": 304
+    },
+    {
+      "path": "/art/icon.png",
+      "mime": "image/png",
+      "encoding": "identity",
+      "bytes": 14606,
+      "sent": 14606,
+      "recheck": 304
+    },
+    {
+      "path": "/art/icon.svg",
+      "mime": "image/svg+xml",
+      "encoding": "gzip",
+      "bytes": 1154,
+      "sent": 511,
+      "recheck": 304
+    },
+    {
+      "path": "/art/modes.webp",
+      "mime": "image/webp",
+      "encoding": "identity",
+      "bytes": 229544,
+      "sent": 229544,
+      "recheck": 304
+    },
+    {
+      "path": "/art/nav.webp",
+      "mime": "image/webp",
+      "encoding": "identity",
+      "bytes": 44544,
+      "sent": 44544,
+      "recheck": 304
+    },
+    {
+      "path": "/art/night.webp",
+      "mime": "image/webp",
+      "encoding": "identity",
+      "bytes": 128970,
+      "sent": 128970,
+      "recheck": 304
+    },
+    {
+      "path": "/art/skills.webp",
+      "mime": "image/webp",
+      "encoding": "identity",
+      "bytes": 179532,
+      "sent": 179532,
+      "recheck": 304
+    },
+    {
+      "path": "/art/title.webp",
+      "mime": "image/webp",
+      "encoding": "identity",
+      "bytes": 65988,
+      "sent": 65988,
+      "recheck": 304
+    },
+    {
+      "path": "/art/worlds.webp",
+      "mime": "image/webp",
+      "encoding": "identity",
+      "bytes": 212242,
+      "sent": 212242,
+      "recheck": 304
+    },
+    {
+      "path": "/board.css",
+      "mime": "text/css; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 6809,
+      "sent": 2186,
+      "recheck": 304
+    },
+    {
+      "path": "/board.js",
+      "mime": "text/javascript; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 51235,
+      "sent": 15831,
+      "recheck": 304
+    },
+    {
+      "path": "/duel.css",
+      "mime": "text/css; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 16738,
+      "sent": 4340,
+      "recheck": 304
+    },
+    {
+      "path": "/duel.js",
+      "mime": "text/javascript; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 37438,
+      "sent": 12699,
+      "recheck": 304
+    },
+    {
+      "path": "/game.js",
+      "mime": "text/javascript; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 14968,
+      "sent": 5768,
+      "recheck": 304
+    },
+    {
+      "path": "/game.webmanifest",
+      "mime": "application/manifest+json",
+      "encoding": "identity",
+      "bytes": 562,
+      "sent": 562,
+      "recheck": 304
+    },
+    {
+      "path": "/icons.js",
+      "mime": "text/javascript; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 3608,
+      "sent": 1790,
+      "recheck": 304
+    },
+    {
+      "path": "/index.html",
+      "mime": "text/html; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 1422,
+      "sent": 701,
+      "recheck": 304
+    },
+    {
+      "path": "/solo.js",
+      "mime": "text/javascript; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 64690,
+      "sent": 21189,
+      "recheck": 304
+    },
+    {
+      "path": "/sound.js",
+      "mime": "text/javascript; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 21972,
+      "sent": 7604,
+      "recheck": 304
+    },
+    {
+      "path": "/style.css",
+      "mime": "text/css; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 31930,
+      "sent": 8191,
+      "recheck": 304
+    },
+    {
+      "path": "/sw.js",
+      "mime": "text/javascript; charset=utf-8",
+      "encoding": "gzip",
+      "bytes": 1532,
+      "sent": 685,
+      "recheck": 304
+    }
+  ]
+}

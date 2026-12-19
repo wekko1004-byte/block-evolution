@@ -1,0 +1,55 @@
+{
+  "node": "v24.22.3",
+  "moves": 80000,
+  "samples": {
+    "classic": {
+      "meanMs": 0.125,
+      "p50Ms": 0.004,
+      "p95Ms": 0.406,
+      "p99Ms": 1.076,
+      "maxMs": 20.129,
+      "over16ms": 2
+    },
+    "speed": {
+      "meanMs": 0.117,
+      "p50Ms": 0.003,
+      "p95Ms": 0.426,
+      "p99Ms": 0.973,
+      "maxMs": 32.064,
+      "over16ms": 3
+    },
+    "evolution": {
+      "meanMs": 0.13,
+      "p50Ms": 0.013,
+      "p95Ms": 0.407,
+      "p99Ms": 1.296,
+      "maxMs": 18.851,
+      "over16ms": 1
+    },
+    "campaign": {
+      "meanMs": 0.006,
+      "p50Ms": 0.003,
+      "p95Ms": 0.006,
+      "p99Ms": 0.025,
+      "maxMs": 15.245,
+      "over16ms": 0
+    }
+  },
+  "engineHeapBytes": [
+    6233584,
+    6345624,
+    6434880,
+    6244832,
+    6251120,
+    6253456,
+    6271336,
+    6268800,
+    6286424,
+    6218816,
+    6275176
+  ],
+  "maxStateBytesSampled": 1697,
+  "profileBytes": 9544,
+  "largestRecordTable": 10,
+  "heapDeltaLastFiveSamples": 3840
+}

@@ -1,0 +1,166 @@
+{
+  "kind": "Local WebSocket clients, isolated Node authority + SQLite. Not Render, browser or human sessions.",
+  "node": "v24.22.3",
+  "rules": "Production clock, distinct guest credentials, one independent database per cohort",
+  "files": {
+    "rules.js": "406aaeac054b15c0a92990d1869f63afc109117148f3c6d97357e7d2db170fe4",
+    "ladder.js": "005aa1efef536f55e5d969d76822dc897669dd346a2903aeedeeab60ee0eb153",
+    "hub.js": "b61b15a6201ff75747ab127f5480bb92095fdd3c9e8049f3c16b55259da2df4f",
+    "index.js": "73aab56b90733f3df25deab8633ec02e5e5993a113ad0f7e6cfb7fb9de513b71"
+  },
+  "cohorts": [
+    {
+      "players": 20,
+      "msPerMove": 650,
+      "compressedConnections": 20,
+      "admissionMs": 435.43,
+      "startup": {
+        "seconds": 0.44,
+        "trend": [],
+        "cpuPctOneCore": 15.68,
+        "maxOneSecCpuPctOneCore": 0,
+        "peakRssMB": 49.04,
+        "peakHeapMB": 9.93,
+        "p99LoopIntervalMs": 46.37,
+        "maxLoopIntervalMs": 46.37
+      },
+      "measured": {
+        "seconds": 600.01,
+        "trend": [
+          {
+            "seconds": 30.18,
+            "rssMB": 58.91,
+            "heapMB": 10.72
+          },
+          {
+            "seconds": 60.08,
+            "rssMB": 61.46,
+            "heapMB": 10.64
+          },
+          {
+            "seconds": 90.06,
+            "rssMB": 62.9,
+            "heapMB": 10.47
+          },
+          {
+            "seconds": 120.1,
+            "rssMB": 63.1,
+            "heapMB": 10
+          },
+          {
+            "seconds": 150.12,
+            "rssMB": 65.6,
+            "heapMB": 10.18
+          },
+          {
+            "seconds": 180.17,
+            "rssMB": 66.95,
+            "heapMB": 9.97
+          },
+          {
+            "seconds": 210.15,
+            "rssMB": 67.36,
+            "heapMB": 10.65
+          },
+          {
+            "seconds": 240.17,
+            "rssMB": 67.36,
+            "heapMB": 10.77
+          },
+          {
+            "seconds": 270.1,
+            "rssMB": 67.56,
+            "heapMB": 10.4
+          },
+          {
+            "seconds": 300.08,
+            "rssMB": 67.56,
+            "heapMB": 10.71
+          },
+          {
+            "seconds": 330.22,
+            "rssMB": 67.56,
+            "heapMB": 10.48
+          },
+          {
+            "seconds": 360.1,
+            "rssMB": 67.53,
+            "heapMB": 10.28
+          },
+          {
+            "seconds": 390.07,
+            "rssMB": 67.66,
+            "heapMB": 10.73
+          },
+          {
+            "seconds": 420.21,
+            "rssMB": 67.66,
+            "heapMB": 10.9
+          },
+          {
+            "seconds": 450.04,
+            "rssMB": 67.66,
+            "heapMB": 10.2
+          },
+          {
+            "seconds": 480.13,
+            "rssMB": 67.66,
+            "heapMB": 10.69
+          },
+          {
+            "seconds": 510.22,
+            "rssMB": 67.78,
+            "heapMB": 9.22
+          },
+          {
+            "seconds": 540.22,
+            "rssMB": 67.78,
+            "heapMB": 9.48
+          },
+          {
+            "seconds": 570.17,
+            "rssMB": 67.78,
+            "heapMB": 9.69
+          },
+          {
+            "seconds": 600.01,
+            "rssMB": 67.39,
+            "heapMB": 9.07
+          }
+        ],
+        "cpuPctOneCore": 4.56,
+        "maxOneSecCpuPctOneCore": 21.95,
+        "peakRssMB": 67.78,
+        "peakHeapMB": 12.05,
+        "p99LoopIntervalMs": 35.03,
+        "maxLoopIntervalMs": 283.64
+      },
+      "commands": 16431,
+      "confirmations": 16399,
+      "endedDuringSubmission": 32,
+      "settledMatches": 200,
+      "persistence": {
+        "players": 20,
+        "results": 400,
+        "live": 0,
+        "largestHistory": 22
+      },
+      "healthChecks": 240,
+      "errors": 0,
+      "latencyMs": {
+        "n": 16399,
+        "p50": 4.72,
+        "p95": 40.82,
+        "p99": 144.77,
+        "max": 443.82
+      },
+      "totalSentBytes": 59058099,
+      "meanPayloadKiBPerPlayerSecond": 4.78,
+      "downBytesWithHandshake": 17356134,
+      "meanDownKiBPerPlayerSecond": 1.4,
+      "beforeHeapMB": 8,
+      "afterHeapMB": 8.34,
+      "finalDbMB": 0.29
+    }
+  ]
+}

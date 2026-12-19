@@ -1,0 +1,40 @@
+{
+  "name": "block-evolution",
+  "version": "40.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "node scripts/cache.mjs",
+    "test": "node scripts/cache.mjs --check && node --test tests/solo.test.mjs tests/arena-rules.test.js tests/arena-network.test.js && node tests/arena-static.mjs",
+    "test:ui": "node tests/ui.mjs",
+    "test:board": "node tests/board.mjs",
+    "test:audio": "node tests/sound.mjs && node tests/sound-game.mjs",
+    "test:multiplayer": "node tests/multi-browser.js",
+    "test:quick": "node tests/multi-browser.js --quick",
+    "test:campaign": "node tests/solo-campaign.mjs && node tests/solo-difficulty.mjs",
+    "test:solo": "node tests/solo-sim.mjs n=120",
+    "test:arena": "node tests/arena-balance.mjs n=100",
+    "test:perf": "node --expose-gc tests/solo-perf.mjs && node tests/board.mjs --perf",
+    "test:capacity": "node tests/arena-load.mjs",
+    "test:browser": "npm run test:ui && npm run test:edges && npm run test:controls && npm run test:migration && npm run test:board && npm run test:audio && npm run test:multiplayer && node tests/multi-browser.js --touch && npm run test:delay && npm run test:preview",
+    "test:edges": "node tests/edges.mjs",
+    "test:migration": "git show 8bf3a4f:index.html | node tests/solo-migration.mjs",
+    "test:visual": "node tests/screens.mjs",
+    "test:preview": "node tests/preview.mjs",
+    "test:controls": "node tests/controls.mjs",
+    "test:delay": "node tests/multi-delay.js",
+    "test:paced": "node tests/multi-paced.mjs",
+    "test:release": "node tests/release.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}

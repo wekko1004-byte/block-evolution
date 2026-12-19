@@ -1,0 +1,1115 @@
+{
+  "started": "2026-12-19T22:21:28.786Z",
+  "node": "v24.22.3",
+  "inputs": [
+    "Chromium touch drag",
+    "WebKit mouse drag"
+  ],
+  "clients": {
+    "chromium": "161.0.8219.4",
+    "webkit": "27.2"
+  },
+  "cases": [
+    "rules, queue alone, cancel, nickname persistence",
+    "tab close, peer offline, same-profile resume and unchanged board",
+    "cancel resignation and switch to reduced effects during a live game",
+    "SQLite history and Elo survive server restart, acknowledged results not replayed",
+    "active server restart and automatic reconnect, original clock and scores",
+    "4 s warning, top-out, incoming row with three-cell gap, forfeit",
+    "25 s disconnect expiry, offline player receives final result once",
+    "regulation 180 s",
+    "overtime 210 s",
+    "draw 210 s"
+  ],
+  "matches": [
+    {
+      "no": 1,
+      "scenario": "queue",
+      "seconds": 11.619,
+      "reason": "blocked",
+      "sizes": [
+        "414×896",
+        "375×667"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 620,
+        "moves": 14,
+        "lines": 2,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": -16
+      },
+      "webkit": {
+        "result": "win",
+        "score": 790,
+        "moves": 13,
+        "lines": 4,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 16
+      }
+    },
+    {
+      "no": 2,
+      "scenario": "rematch",
+      "seconds": 6.274,
+      "reason": "blocked",
+      "sizes": [
+        "414×896",
+        "375×667"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 634,
+        "moves": 7,
+        "lines": 4,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": 17
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 360,
+        "moves": 8,
+        "lines": 1,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": -17
+      }
+    },
+    {
+      "no": 3,
+      "scenario": "requeue",
+      "seconds": 6.84,
+      "reason": "blocked",
+      "sizes": [
+        "414×896",
+        "375×667"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 450,
+        "moves": 11,
+        "lines": 1,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      },
+      "webkit": {
+        "result": "win",
+        "score": 734,
+        "moves": 10,
+        "lines": 4,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": 16
+      }
+    },
+    {
+      "no": 4,
+      "scenario": "rematch",
+      "seconds": 19.22,
+      "reason": "blocked",
+      "sizes": [
+        "414×896",
+        "375×667"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 1488,
+        "moves": 24,
+        "lines": 8,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 2,
+        "delta": 17
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 1194,
+        "moves": 25,
+        "lines": 5,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": -17
+      }
+    },
+    {
+      "no": 5,
+      "scenario": "rematch",
+      "seconds": 16.408,
+      "reason": "blocked",
+      "sizes": [
+        "414×896",
+        "375×667"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 1210,
+        "moves": 26,
+        "lines": 5,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": -16
+      },
+      "webkit": {
+        "result": "win",
+        "score": 1490,
+        "moves": 25,
+        "lines": 8,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 16
+      }
+    },
+    {
+      "no": 6,
+      "scenario": "queue",
+      "seconds": 5.566,
+      "reason": "blocked",
+      "sizes": [
+        "375×667",
+        "390×844"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 540,
+        "moves": 7,
+        "lines": 3,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 460,
+        "moves": 8,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      }
+    },
+    {
+      "no": 7,
+      "scenario": "rematch",
+      "seconds": 7.922,
+      "reason": "blocked",
+      "sizes": [
+        "375×667",
+        "390×844"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 600,
+        "moves": 14,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -17
+      },
+      "webkit": {
+        "result": "win",
+        "score": 918,
+        "moves": 13,
+        "lines": 5,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 2,
+        "delta": 17
+      }
+    },
+    {
+      "no": 8,
+      "scenario": "requeue",
+      "seconds": 4.546,
+      "reason": "blocked",
+      "sizes": [
+        "375×667",
+        "390×844"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 524,
+        "moves": 7,
+        "lines": 3,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 330,
+        "moves": 8,
+        "lines": 1,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      }
+    },
+    {
+      "no": 9,
+      "scenario": "rematch",
+      "seconds": 9.311,
+      "reason": "blocked",
+      "sizes": [
+        "375×667",
+        "390×844"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 760,
+        "moves": 16,
+        "lines": 3,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": -17
+      },
+      "webkit": {
+        "result": "win",
+        "score": 940,
+        "moves": 15,
+        "lines": 5,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 17
+      }
+    },
+    {
+      "no": 10,
+      "scenario": "rematch",
+      "seconds": 13.879,
+      "reason": "blocked",
+      "sizes": [
+        "375×667",
+        "390×844"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 1788,
+        "moves": 25,
+        "lines": 10,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 2,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 1394,
+        "moves": 26,
+        "lines": 6,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": -16
+      }
+    },
+    {
+      "no": 11,
+      "scenario": "queue",
+      "seconds": 7.36,
+      "reason": "blocked",
+      "sizes": [
+        "390×844",
+        "320×568"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 580,
+        "moves": 14,
+        "lines": 2,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": -16
+      },
+      "webkit": {
+        "result": "win",
+        "score": 760,
+        "moves": 13,
+        "lines": 4,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 16
+      }
+    },
+    {
+      "no": 12,
+      "scenario": "rematch",
+      "seconds": 8.429,
+      "reason": "blocked",
+      "sizes": [
+        "390×844",
+        "320×568"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 894,
+        "moves": 13,
+        "lines": 5,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": 17
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 600,
+        "moves": 14,
+        "lines": 2,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": -17
+      }
+    },
+    {
+      "no": 13,
+      "scenario": "requeue",
+      "seconds": 3.676,
+      "reason": "blocked",
+      "sizes": [
+        "390×844",
+        "320×568"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 370,
+        "moves": 8,
+        "lines": 1,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      },
+      "webkit": {
+        "result": "win",
+        "score": 440,
+        "moves": 7,
+        "lines": 2,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 16
+      }
+    },
+    {
+      "no": 14,
+      "scenario": "rematch",
+      "seconds": 13.203,
+      "reason": "blocked",
+      "sizes": [
+        "390×844",
+        "320×568"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 1574,
+        "moves": 25,
+        "lines": 9,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 2,
+        "delta": 17
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 1190,
+        "moves": 26,
+        "lines": 5,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -17
+      }
+    },
+    {
+      "no": 15,
+      "scenario": "rematch",
+      "seconds": 13.172,
+      "reason": "blocked",
+      "sizes": [
+        "390×844",
+        "320×568"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 1524,
+        "moves": 26,
+        "lines": 7,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 2,
+        "delta": -16
+      },
+      "webkit": {
+        "result": "win",
+        "score": 1808,
+        "moves": 25,
+        "lines": 10,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": 16
+      }
+    },
+    {
+      "no": 16,
+      "scenario": "queue",
+      "seconds": 6.729,
+      "reason": "blocked",
+      "sizes": [
+        "320×568",
+        "360×740"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 910,
+        "moves": 13,
+        "lines": 5,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 640,
+        "moves": 14,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      }
+    },
+    {
+      "no": 17,
+      "scenario": "rematch",
+      "seconds": 6.428,
+      "reason": "blocked",
+      "sizes": [
+        "320×568",
+        "360×740"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 600,
+        "moves": 14,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -17
+      },
+      "webkit": {
+        "result": "win",
+        "score": 798,
+        "moves": 13,
+        "lines": 4,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 2,
+        "delta": 17
+      }
+    },
+    {
+      "no": 18,
+      "scenario": "requeue",
+      "seconds": 5.269,
+      "reason": "blocked",
+      "sizes": [
+        "320×568",
+        "360×740"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 550,
+        "moves": 10,
+        "lines": 3,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 380,
+        "moves": 11,
+        "lines": 1,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      }
+    },
+    {
+      "no": 19,
+      "scenario": "rematch",
+      "seconds": 9.327,
+      "reason": "blocked",
+      "sizes": [
+        "320×568",
+        "360×740"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 1030,
+        "moves": 20,
+        "lines": 4,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": -17
+      },
+      "webkit": {
+        "result": "win",
+        "score": 1404,
+        "moves": 19,
+        "lines": 8,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": 17
+      }
+    },
+    {
+      "no": 20,
+      "scenario": "rematch",
+      "seconds": 14.258,
+      "reason": "blocked",
+      "sizes": [
+        "320×568",
+        "360×740"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 1938,
+        "moves": 27,
+        "lines": 11,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 2,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 1520,
+        "moves": 28,
+        "lines": 7,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      }
+    },
+    {
+      "no": 21,
+      "scenario": "queue",
+      "seconds": 7.333,
+      "reason": "blocked",
+      "sizes": [
+        "360×740",
+        "428×926"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 590,
+        "moves": 14,
+        "lines": 2,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": -16
+      },
+      "webkit": {
+        "result": "win",
+        "score": 894,
+        "moves": 13,
+        "lines": 5,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": 16
+      }
+    },
+    {
+      "no": 22,
+      "scenario": "rematch",
+      "seconds": 7.14,
+      "reason": "blocked",
+      "sizes": [
+        "360×740",
+        "428×926"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 680,
+        "moves": 13,
+        "lines": 4,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 17
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 410,
+        "moves": 14,
+        "lines": 1,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": -17
+      }
+    },
+    {
+      "no": 23,
+      "scenario": "requeue",
+      "seconds": 5.755,
+      "reason": "blocked",
+      "sizes": [
+        "360×740",
+        "428×926"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 440,
+        "moves": 11,
+        "lines": 1,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      },
+      "webkit": {
+        "result": "win",
+        "score": 868,
+        "moves": 10,
+        "lines": 5,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": 16
+      }
+    },
+    {
+      "no": 24,
+      "scenario": "rematch",
+      "seconds": 10.752,
+      "reason": "blocked",
+      "sizes": [
+        "360×740",
+        "428×926"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 1154,
+        "moves": 18,
+        "lines": 6,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 2,
+        "delta": 17
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 870,
+        "moves": 19,
+        "lines": 3,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -17
+      }
+    },
+    {
+      "no": 25,
+      "scenario": "rematch",
+      "seconds": 13.9,
+      "reason": "blocked",
+      "sizes": [
+        "360×740",
+        "428×926"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 1374,
+        "moves": 26,
+        "lines": 6,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 2,
+        "delta": -16
+      },
+      "webkit": {
+        "result": "win",
+        "score": 1678,
+        "moves": 25,
+        "lines": 9,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": 16
+      }
+    },
+    {
+      "no": 26,
+      "scenario": "queue",
+      "seconds": 7.032,
+      "reason": "blocked",
+      "sizes": [
+        "428×926",
+        "414×896"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 920,
+        "moves": 13,
+        "lines": 5,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 630,
+        "moves": 14,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      }
+    },
+    {
+      "no": 27,
+      "scenario": "rematch",
+      "seconds": 7.713,
+      "reason": "blocked",
+      "sizes": [
+        "428×926",
+        "414×896"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 610,
+        "moves": 14,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -17
+      },
+      "webkit": {
+        "result": "win",
+        "score": 908,
+        "moves": 13,
+        "lines": 5,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 2,
+        "delta": 17
+      }
+    },
+    {
+      "no": 28,
+      "scenario": "requeue",
+      "seconds": 3.661,
+      "reason": "blocked",
+      "sizes": [
+        "428×926",
+        "414×896"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 524,
+        "moves": 7,
+        "lines": 3,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 340,
+        "moves": 8,
+        "lines": 1,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      }
+    },
+    {
+      "no": 29,
+      "scenario": "rematch",
+      "seconds": 11.081,
+      "reason": "blocked",
+      "sizes": [
+        "428×926",
+        "414×896"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 1010,
+        "moves": 20,
+        "lines": 4,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": -17
+      },
+      "webkit": {
+        "result": "win",
+        "score": 1170,
+        "moves": 19,
+        "lines": 6,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 17
+      }
+    },
+    {
+      "no": 30,
+      "scenario": "rematch",
+      "seconds": 12.454,
+      "reason": "blocked",
+      "sizes": [
+        "428×926",
+        "414×896"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 1636,
+        "moves": 25,
+        "lines": 9,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 3,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 1324,
+        "moves": 26,
+        "lines": 6,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 2,
+        "delta": -16
+      }
+    },
+    {
+      "no": 31,
+      "scenario": "top",
+      "seconds": 4.693,
+      "reason": "overflow",
+      "sizes": [
+        "375×667",
+        "390×844"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 240,
+        "moves": 1,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 30,
+        "moves": 1,
+        "lines": 0,
+        "attack": 0,
+        "cancelled": 0,
+        "maxCombo": 0,
+        "delta": -16
+      }
+    },
+    {
+      "no": 32,
+      "scenario": "leave",
+      "seconds": 5.2,
+      "reason": "forfeit",
+      "sizes": [
+        "375×667",
+        "390×844"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 240,
+        "moves": 1,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 0
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 240,
+        "moves": 1,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 0
+      }
+    },
+    {
+      "no": 33,
+      "scenario": "expired",
+      "seconds": 25.767,
+      "reason": "disconnect",
+      "sizes": [
+        "375×667",
+        "390×844"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 240,
+        "moves": 1,
+        "lines": 2,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": 15
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 240,
+        "moves": 1,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -15
+      }
+    },
+    {
+      "no": 34,
+      "scenario": "regulation",
+      "seconds": 180.06,
+      "reason": "time",
+      "sizes": [
+        "390×844",
+        "320×568"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 260,
+        "moves": 2,
+        "lines": 2,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 240,
+        "moves": 1,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      }
+    },
+    {
+      "no": 35,
+      "scenario": "overtime",
+      "seconds": 210.025,
+      "reason": "overtime",
+      "sizes": [
+        "320×568",
+        "360×740"
+      ],
+      "chromium": {
+        "result": "win",
+        "score": 270,
+        "moves": 2,
+        "lines": 2,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": 16
+      },
+      "webkit": {
+        "result": "loss",
+        "score": 240,
+        "moves": 1,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      }
+    },
+    {
+      "no": 36,
+      "scenario": "draw",
+      "seconds": 210.03,
+      "reason": "draw",
+      "sizes": [
+        "360×740",
+        "428×926"
+      ],
+      "chromium": {
+        "result": "draw",
+        "score": 240,
+        "moves": 1,
+        "lines": 2,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": 0
+      },
+      "webkit": {
+        "result": "draw",
+        "score": 240,
+        "moves": 1,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "counters": {
+    "touchMoves": 490,
+    "mouseMoves": 488,
+    "checkedHands": 183,
+    "simultaneous": 22,
+    "maxClashMs": 277,
+    "singleDefences": 6
+  },
+  "finished": "2026-12-19T22:33:19.596Z"
+}

@@ -1,0 +1,3149 @@
+{
+  "engine": "2b6d88c06026424b956464160a3b6bf2c2f43c2dbdfcb93def378e4cafdbf4b5",
+  "seed": "0x4012fa58",
+  "n": 120,
+  "modes": {
+    "classic": {
+      "tiers": {
+        "novice": {
+          "runs": 120,
+          "reasons": {
+            "stuck": 21,
+            "top": 99
+          },
+          "survival": {
+            "60": 100,
+            "120": 79.17,
+            "180": 60.83,
+            "300": 12.5,
+            "600": 0
+          },
+          "seconds": {
+            "mean": 214.87,
+            "min": 64.9,
+            "p10": 114.24,
+            "p25": 161.6,
+            "p50": 218.09,
+            "p75": 260.98,
+            "p90": 307.32,
+            "p95": 354.8,
+            "max": 469.19
+          },
+          "score": {
+            "mean": 6934.46,
+            "min": 1048,
+            "p10": 3020,
+            "p25": 4342,
+            "p50": 6655,
+            "p75": 8778,
+            "p90": 10910,
+            "p95": 13563,
+            "max": 18347
+          },
+          "moves": 61.68,
+          "lines": 26.03,
+          "challenges": 2.13,
+          "rises": 3.15,
+          "maxCombo": 9.48,
+          "xp": 0,
+          "casts": 0,
+          "perSkill": {},
+          "scorePerMinute": 1936.34,
+          "thresholds": {
+            "10000": {
+              "count": 19,
+              "percent": 15.83,
+              "seconds": 284.01
+            },
+            "30000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "50000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "100000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            }
+          }
+        },
+        "steady": {
+          "runs": 120,
+          "reasons": {
+            "top": 103,
+            "stuck": 17
+          },
+          "survival": {
+            "60": 99.17,
+            "120": 86.67,
+            "180": 63.33,
+            "300": 16.67,
+            "600": 0
+          },
+          "seconds": {
+            "mean": 211.18,
+            "min": 46.1,
+            "p10": 115.01,
+            "p25": 155.09,
+            "p50": 197.93,
+            "p75": 273.75,
+            "p90": 312.31,
+            "p95": 339.79,
+            "max": 449.35
+          },
+          "score": {
+            "mean": 11119.53,
+            "min": 1404,
+            "p10": 4635,
+            "p25": 7471,
+            "p50": 9996,
+            "p75": 14993,
+            "p90": 18552,
+            "p95": 19638,
+            "max": 26051
+          },
+          "moves": 84.53,
+          "lines": 39.84,
+          "challenges": 3.07,
+          "rises": 5,
+          "maxCombo": 13.64,
+          "xp": 0,
+          "casts": 0,
+          "perSkill": {},
+          "scorePerMinute": 3159.22,
+          "thresholds": {
+            "10000": {
+              "count": 60,
+              "percent": 50,
+              "seconds": 184.48
+            },
+            "30000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "50000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "100000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            }
+          }
+        },
+        "careful": {
+          "runs": 120,
+          "reasons": {
+            "top": 106,
+            "stuck": 14
+          },
+          "survival": {
+            "60": 99.17,
+            "120": 91.67,
+            "180": 65,
+            "300": 18.33,
+            "600": 0
+          },
+          "seconds": {
+            "mean": 229.77,
+            "min": 59.89,
+            "p10": 121.88,
+            "p25": 166.43,
+            "p50": 230.96,
+            "p75": 289.55,
+            "p90": 335.75,
+            "p95": 369.9,
+            "max": 427.06
+          },
+          "score": {
+            "mean": 16991.66,
+            "min": 3400,
+            "p10": 7688,
+            "p25": 11424,
+            "p50": 16402,
+            "p75": 21542,
+            "p90": 27071,
+            "p95": 29615,
+            "max": 35915
+          },
+          "moves": 114.73,
+          "lines": 57.76,
+          "challenges": 4.16,
+          "rises": 7.81,
+          "maxCombo": 19.08,
+          "xp": 0,
+          "casts": 0,
+          "perSkill": {},
+          "scorePerMinute": 4437.06,
+          "thresholds": {
+            "10000": {
+              "count": 99,
+              "percent": 82.5,
+              "seconds": 143.67
+            },
+            "30000": {
+              "count": 5,
+              "percent": 4.17,
+              "seconds": 356.07
+            },
+            "50000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "100000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            }
+          }
+        }
+      },
+      "runs": 360,
+      "reasons": {
+        "stuck": 52,
+        "top": 308
+      },
+      "survival": {
+        "60": 99.44,
+        "120": 85.83,
+        "180": 63.06,
+        "300": 15.83,
+        "600": 0
+      },
+      "seconds": {
+        "mean": 218.61,
+        "min": 46.1,
+        "p10": 115.01,
+        "p25": 158.9,
+        "p50": 216.83,
+        "p75": 273.51,
+        "p90": 323.62,
+        "p95": 356.55,
+        "max": 469.19
+      },
+      "score": {
+        "mean": 11681.88,
+        "min": 1048,
+        "p10": 3696,
+        "p25": 6576,
+        "p50": 9925,
+        "p75": 15836,
+        "p90": 21206,
+        "p95": 26051,
+        "max": 35915
+      },
+      "moves": 86.98,
+      "lines": 41.21,
+      "challenges": 3.12,
+      "rises": 5.32,
+      "maxCombo": 14.07,
+      "xp": 0,
+      "casts": 0,
+      "perSkill": {},
+      "scorePerMinute": 3206.25,
+      "thresholds": {
+        "10000": {
+          "count": 178,
+          "percent": 49.44,
+          "seconds": 172.41
+        },
+        "30000": {
+          "count": 5,
+          "percent": 1.39,
+          "seconds": 356.07
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "speed": {
+      "tiers": {
+        "novice": {
+          "runs": 120,
+          "reasons": {
+            "top": 120
+          },
+          "survival": {
+            "60": 62.5,
+            "120": 6.67,
+            "180": 0,
+            "300": 0,
+            "600": 0
+          },
+          "seconds": {
+            "mean": 72.28,
+            "min": 23.69,
+            "p10": 46.14,
+            "p25": 56.9,
+            "p50": 67.35,
+            "p75": 87.32,
+            "p90": 106.05,
+            "p95": 122.54,
+            "max": 145.95
+          },
+          "score": {
+            "mean": 3361.4,
+            "min": 440,
+            "p10": 1372,
+            "p25": 2154,
+            "p50": 3022,
+            "p75": 4242,
+            "p90": 5886,
+            "p95": 7125,
+            "max": 8284
+          },
+          "moves": 25.28,
+          "lines": 12.04,
+          "challenges": 0,
+          "rises": 5.6,
+          "maxCombo": 7.87,
+          "xp": 0,
+          "casts": 0,
+          "perSkill": {},
+          "scorePerMinute": 2790.17,
+          "thresholds": {
+            "10000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "30000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "50000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "100000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            }
+          }
+        },
+        "steady": {
+          "runs": 120,
+          "reasons": {
+            "top": 120
+          },
+          "survival": {
+            "60": 83.33,
+            "120": 23.33,
+            "180": 0.83,
+            "300": 0,
+            "600": 0
+          },
+          "seconds": {
+            "mean": 95.89,
+            "min": 46.14,
+            "p10": 56.9,
+            "p25": 67.35,
+            "p50": 87.32,
+            "p75": 113.95,
+            "p90": 144.2,
+            "p95": 151.8,
+            "max": 189.57
+          },
+          "score": {
+            "mean": 7537.08,
+            "min": 1998,
+            "p10": 3354,
+            "p25": 4358,
+            "p50": 6390,
+            "p75": 10172,
+            "p90": 12952,
+            "p95": 14904,
+            "max": 19263
+          },
+          "moves": 47.59,
+          "lines": 24.63,
+          "challenges": 0,
+          "rises": 8.27,
+          "maxCombo": 13.95,
+          "xp": 0,
+          "casts": 0,
+          "perSkill": {},
+          "scorePerMinute": 4716.11,
+          "thresholds": {
+            "10000": {
+              "count": 33,
+              "percent": 27.5,
+              "seconds": 108.82
+            },
+            "30000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "50000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "100000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            }
+          }
+        },
+        "careful": {
+          "runs": 120,
+          "reasons": {
+            "top": 120
+          },
+          "survival": {
+            "60": 94.17,
+            "120": 60.83,
+            "180": 6.67,
+            "300": 0,
+            "600": 0
+          },
+          "seconds": {
+            "mean": 125.13,
+            "min": 35.07,
+            "p10": 67.35,
+            "p25": 95.84,
+            "p50": 128.32,
+            "p75": 154.59,
+            "p90": 178.65,
+            "p95": 185.57,
+            "max": 232.89
+          },
+          "score": {
+            "mean": 14308.14,
+            "min": 2602,
+            "p10": 5635,
+            "p25": 9545,
+            "p50": 14297,
+            "p75": 18694,
+            "p90": 21451,
+            "p95": 24196,
+            "max": 34601
+          },
+          "moves": 77.8,
+          "lines": 42.88,
+          "challenges": 0,
+          "rises": 12.28,
+          "maxCombo": 22.65,
+          "xp": 0,
+          "casts": 0,
+          "perSkill": {},
+          "scorePerMinute": 6860.54,
+          "thresholds": {
+            "10000": {
+              "count": 88,
+              "percent": 73.33,
+              "seconds": 91.41
+            },
+            "30000": {
+              "count": 1,
+              "percent": 0.83,
+              "seconds": 203.95
+            },
+            "50000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "100000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            }
+          }
+        }
+      },
+      "runs": 360,
+      "reasons": {
+        "top": 360
+      },
+      "survival": {
+        "60": 80,
+        "120": 30.28,
+        "180": 2.5,
+        "300": 0,
+        "600": 0
+      },
+      "seconds": {
+        "mean": 97.77,
+        "min": 23.69,
+        "p10": 46.14,
+        "p25": 67.35,
+        "p50": 87.32,
+        "p75": 128.57,
+        "p90": 152.05,
+        "p95": 174.35,
+        "max": 232.89
+      },
+      "score": {
+        "mean": 8402.21,
+        "min": 440,
+        "p10": 2262,
+        "p25": 3440,
+        "p50": 6126,
+        "p75": 12528,
+        "p90": 17726,
+        "p95": 20400,
+        "max": 34601
+      },
+      "moves": 50.22,
+      "lines": 26.51,
+      "challenges": 0,
+      "rises": 8.72,
+      "maxCombo": 14.82,
+      "xp": 0,
+      "casts": 0,
+      "perSkill": {},
+      "scorePerMinute": 5156.36,
+      "thresholds": {
+        "10000": {
+          "count": 121,
+          "percent": 33.61,
+          "seconds": 96.16
+        },
+        "30000": {
+          "count": 1,
+          "percent": 0.28,
+          "seconds": 203.95
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "evolution": {
+      "tiers": {
+        "novice": {
+          "runs": 120,
+          "reasons": {
+            "stuck": 120
+          },
+          "survival": {
+            "60": 100,
+            "120": 90,
+            "180": 63.33,
+            "300": 34.17,
+            "600": 0.83
+          },
+          "seconds": {
+            "mean": 264.78,
+            "min": 61.58,
+            "p10": 118.34,
+            "p25": 158.38,
+            "p50": 242.74,
+            "p75": 363.89,
+            "p90": 453.79,
+            "p95": 516.44,
+            "max": 623.97
+          },
+          "score": {
+            "mean": 7421.73,
+            "min": 1064,
+            "p10": 2477,
+            "p25": 3533,
+            "p50": 5668,
+            "p75": 10307,
+            "p90": 14347,
+            "p95": 16559,
+            "max": 28681
+          },
+          "moves": 70.57,
+          "lines": 29.28,
+          "challenges": 0,
+          "rises": 0,
+          "maxCombo": 7.77,
+          "xp": 36.61,
+          "casts": 19.18,
+          "perSkill": {
+            "light": 6.92,
+            "bonus": 6.72,
+            "guard": 5.54
+          },
+          "scorePerMinute": 1681.79,
+          "thresholds": {
+            "10000": {
+              "count": 31,
+              "percent": 25.83,
+              "seconds": 335.62
+            },
+            "30000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "50000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            },
+            "100000": {
+              "count": 0,
+              "percent": 0,
+              "seconds": null
+            }
+          }
+        },
+        "steady": {
+          "runs": 120,
+          "reasons": {
+            "stuck": 120
+          },
+          "survival": {
+            "60": 100,
+            "120": 98.33,
+            "180": 86.67,
+            "300": 55,
+            "600": 19.17
+          },
+          "seconds": {
+            "mean": 416.64,
+            "min": 100.02,
+            "p10": 164.53,
+            "p25": 221.26,
+            "p50": 310.28,
+            "p75": 508.42,
+            "p90": 771.83,
+            "p95": 955.19,
+            "max": 1911.92
+          },
+          "score": {
+            "mean": 21887.53,
+            "min": 3931,
+            "p10": 5601,
+            "p25": 8860,
+            "p50": 14441,
+            "p75": 25271,
+            "p90": 47137,
+            "p95": 58700,
+            "max": 142288
+          },
+          "moves": 154.66,
+          "lines": 72.07,
+          "challenges": 0,
+          "rises": 0,
+          "maxCombo": 15.17,
+          "xp": 108.95,
+          "casts": 54.39,
+          "perSkill": {
+            "light": 19.93,
+            "bonus": 19.64,
+            "guard": 14.82
+          },
+          "scorePerMinute": 3151.98,
+          "thresholds": {
+            "10000": {
+              "count": 84,
+              "percent": 70,
+              "seconds": 240.29
+            },
+            "30000": {
+              "count": 27,
+              "percent": 22.5,
+              "seconds": 531.52
+            },
+            "50000": {
+              "count": 10,
+              "percent": 8.33,
+              "seconds": 781.16
+            },
+            "100000": {
+              "count": 1,
+              "percent": 0.83,
+              "seconds": 1314.26
+            }
+          }
+        },
+        "careful": {
+          "runs": 120,
+          "reasons": {
+            "stuck": 110,
+            "cap": 10
+          },
+          "survival": {
+            "60": 100,
+            "120": 95.83,
+            "180": 92.5,
+            "300": 75.83,
+            "600": 54.17
+          },
+          "seconds": {
+            "mean": 782.4,
+            "min": 84.59,
+            "p10": 211.51,
+            "p25": 302.26,
+            "p50": 650.19,
+            "p75": 1121.44,
+            "p90": 1836.54,
+            "p95": 1910.04,
+            "max": 1935.37
+          },
+          "score": {
+            "mean": 68801.27,
+            "min": 3753,
+            "p10": 10152,
+            "p25": 20398,
+            "p50": 53988,
+            "p75": 95320,
+            "p90": 175895,
+            "p95": 189524,
+            "max": 211514
+          },
+          "moves": 363.81,
+          "lines": 177.93,
+          "challenges": 0,
+          "rises": 0,
+          "maxCombo": 34.82,
+          "xp": 343.49,
+          "casts": 144.61,
+          "perSkill": {
+            "light": 50.94,
+            "bonus": 55.64,
+            "guard": 38.03
+          },
+          "scorePerMinute": 5276.15,
+          "thresholds": {
+            "10000": {
+              "count": 109,
+              "percent": 90.83,
+              "seconds": 189.1
+            },
+            "30000": {
+              "count": 75,
+              "percent": 62.5,
+              "seconds": 424.15
+            },
+            "50000": {
+              "count": 64,
+              "percent": 53.33,
+              "seconds": 608.44
+            },
+            "100000": {
+              "count": 29,
+              "percent": 24.17,
+              "seconds": 1084.36
+            }
+          }
+        }
+      },
+      "runs": 360,
+      "reasons": {
+        "stuck": 350,
+        "cap": 10
+      },
+      "survival": {
+        "60": 100,
+        "120": 94.72,
+        "180": 80.83,
+        "300": 55,
+        "600": 24.72
+      },
+      "seconds": {
+        "mean": 487.94,
+        "min": 61.58,
+        "p10": 142.38,
+        "p25": 211.62,
+        "p50": 332.23,
+        "p75": 587.2,
+        "p90": 1078.21,
+        "p95": 1605.43,
+        "max": 1935.37
+      },
+      "score": {
+        "mean": 32703.51,
+        "min": 1064,
+        "p10": 3980,
+        "p25": 6596,
+        "p50": 13890,
+        "p75": 37864,
+        "p90": 89160,
+        "p95": 142288,
+        "max": 211514
+      },
+      "moves": 196.34,
+      "lines": 93.09,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 19.25,
+      "xp": 163.02,
+      "casts": 72.72,
+      "perSkill": {
+        "light": 25.93,
+        "bonus": 27.33,
+        "guard": 19.46
+      },
+      "scorePerMinute": 4021.4,
+      "thresholds": {
+        "10000": {
+          "count": 224,
+          "percent": 62.22,
+          "seconds": 228.58
+        },
+        "30000": {
+          "count": 102,
+          "percent": 28.33,
+          "seconds": 452.57
+        },
+        "50000": {
+          "count": 74,
+          "percent": 20.56,
+          "seconds": 631.78
+        },
+        "100000": {
+          "count": 30,
+          "percent": 8.33,
+          "seconds": 1092.03
+        }
+      }
+    },
+    "campaign": {
+      "runs": 300,
+      "reasons": {
+        "win": 193,
+        "limit": 105,
+        "stuck": 2
+      },
+      "survival": {
+        "60": 0,
+        "120": 0,
+        "180": 0,
+        "300": 0,
+        "600": 0
+      },
+      "seconds": {
+        "mean": 15.1,
+        "min": 6.64,
+        "p10": 12.06,
+        "p25": 13.56,
+        "p50": 15.07,
+        "p75": 16.79,
+        "p90": 18.24,
+        "p95": 18.95,
+        "max": 20.71
+      },
+      "score": {
+        "mean": 427.11,
+        "min": 120,
+        "p10": 274,
+        "p25": 324,
+        "p50": 434,
+        "p75": 482,
+        "p90": 618,
+        "p95": 642,
+        "max": 796
+      },
+      "moves": 2.85,
+      "lines": 2.75,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 2.23,
+      "xp": 0,
+      "casts": 0,
+      "perSkill": {},
+      "scorePerMinute": 1697.65,
+      "thresholds": {
+        "10000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "30000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      },
+      "proof": {
+        "runs": 300,
+        "reasons": {
+          "win": 300
+        },
+        "survival": {
+          "60": 0,
+          "120": 0,
+          "180": 0,
+          "300": 0,
+          "600": 0
+        },
+        "seconds": {
+          "mean": 18.11,
+          "min": 9.65,
+          "p10": 14.77,
+          "p25": 16.42,
+          "p50": 18.02,
+          "p75": 19.94,
+          "p90": 21.45,
+          "p95": 22.28,
+          "max": 24.2
+        },
+        "score": {
+          "mean": 495.62,
+          "min": 120,
+          "p10": 314,
+          "p25": 440,
+          "p50": 462,
+          "p75": 608,
+          "p90": 638,
+          "p95": 678,
+          "max": 826
+        },
+        "moves": 2.95,
+        "lines": 3.22,
+        "challenges": 0,
+        "rises": 0,
+        "maxCombo": 2.41,
+        "xp": 0,
+        "casts": 0,
+        "perSkill": {},
+        "scorePerMinute": 1641.95,
+        "thresholds": {
+          "10000": {
+            "count": 0,
+            "percent": 0,
+            "seconds": null
+          },
+          "30000": {
+            "count": 0,
+            "percent": 0,
+            "seconds": null
+          },
+          "50000": {
+            "count": 0,
+            "percent": 0,
+            "seconds": null
+          },
+          "100000": {
+            "count": 0,
+            "percent": 0,
+            "seconds": null
+          }
+        }
+      },
+      "cumulative": {
+        "10000": {
+          "level": 30,
+          "seconds": 506.25
+        },
+        "30000": {
+          "level": 81,
+          "seconds": 1435.31
+        },
+        "50000": {
+          "level": 127,
+          "seconds": 2263.37
+        },
+        "100000": {
+          "level": 221,
+          "seconds": 3991.92
+        }
+      },
+      "cumulativeScore": 148686,
+      "kinds": {
+        "lines": 99,
+        "targets": 44,
+        "burst": 45,
+        "chain": 44,
+        "cross": 45,
+        "empty": 23
+      },
+      "chapterWins": [
+        29,
+        23,
+        20,
+        14,
+        19,
+        21,
+        19,
+        17,
+        18,
+        13
+      ]
+    }
+  },
+  "skills": {
+    "light": {
+      "ids": [
+        "light"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 116,
+        "cap": 4
+      },
+      "survival": {
+        "60": 99.17,
+        "120": 89.17,
+        "180": 79.17,
+        "300": 47.5,
+        "600": 10
+      },
+      "seconds": {
+        "mean": 342.52,
+        "min": 56.55,
+        "p10": 117.26,
+        "p25": 208.37,
+        "p50": 286.51,
+        "p75": 447.55,
+        "p90": 590.13,
+        "p95": 754.25,
+        "max": 905.49
+      },
+      "score": {
+        "mean": 13593.83,
+        "min": 1738,
+        "p10": 3948,
+        "p25": 8006,
+        "p50": 11020,
+        "p75": 18268,
+        "p90": 23517,
+        "p95": 31654,
+        "max": 37950
+      },
+      "moves": 137.49,
+      "lines": 63.69,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 6.77,
+      "xp": 0,
+      "casts": 18.18,
+      "perSkill": {
+        "light": 18.18
+      },
+      "scorePerMinute": 2381.26,
+      "thresholds": {
+        "10000": {
+          "count": 70,
+          "percent": 58.33,
+          "seconds": 256.5
+        },
+        "30000": {
+          "count": 7,
+          "percent": 5.83,
+          "seconds": 721.94
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "bonus": {
+      "ids": [
+        "bonus"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 120
+      },
+      "survival": {
+        "60": 96.67,
+        "120": 87.5,
+        "180": 74.17,
+        "300": 33.33,
+        "600": 5
+      },
+      "seconds": {
+        "mean": 267.28,
+        "min": 48.78,
+        "p10": 109.39,
+        "p25": 177.43,
+        "p50": 237.37,
+        "p75": 328.36,
+        "p90": 447.44,
+        "p95": 589.51,
+        "max": 729.12
+      },
+      "score": {
+        "mean": 12210.6,
+        "min": 1633,
+        "p10": 4297,
+        "p25": 7720,
+        "p50": 10956,
+        "p75": 14720,
+        "p90": 21451,
+        "p95": 27459,
+        "max": 36045
+      },
+      "moves": 106.99,
+      "lines": 51.18,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.2,
+      "xp": 0,
+      "casts": 14.75,
+      "perSkill": {
+        "bonus": 14.75
+      },
+      "scorePerMinute": 2741.06,
+      "thresholds": {
+        "10000": {
+          "count": 69,
+          "percent": 57.5,
+          "seconds": 220.1
+        },
+        "30000": {
+          "count": 5,
+          "percent": 4.17,
+          "seconds": 611.87
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "guard": {
+      "ids": [
+        "guard"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 120
+      },
+      "survival": {
+        "60": 96.67,
+        "120": 87.5,
+        "180": 74.17,
+        "300": 33.33,
+        "600": 5
+      },
+      "seconds": {
+        "mean": 267.28,
+        "min": 48.78,
+        "p10": 109.39,
+        "p25": 177.43,
+        "p50": 237.37,
+        "p75": 328.36,
+        "p90": 447.44,
+        "p95": 589.51,
+        "max": 729.12
+      },
+      "score": {
+        "mean": 12544.62,
+        "min": 1462,
+        "p10": 3960,
+        "p25": 7984,
+        "p50": 10914,
+        "p75": 15805,
+        "p90": 20870,
+        "p95": 27886,
+        "max": 39671
+      },
+      "moves": 106.99,
+      "lines": 51.18,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 13.46,
+      "xp": 0,
+      "casts": 12.21,
+      "perSkill": {
+        "guard": 12.21
+      },
+      "scorePerMinute": 2816.04,
+      "thresholds": {
+        "10000": {
+          "count": 67,
+          "percent": 55.83,
+          "seconds": 218.52
+        },
+        "30000": {
+          "count": 5,
+          "percent": 4.17,
+          "seconds": 594.59
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "reroll": {
+      "ids": [
+        "reroll"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 113,
+        "cap": 7
+      },
+      "survival": {
+        "60": 97.5,
+        "120": 92.5,
+        "180": 84.17,
+        "300": 60,
+        "600": 16.67
+      },
+      "seconds": {
+        "mean": 387.42,
+        "min": 45.12,
+        "p10": 143.33,
+        "p25": 225.05,
+        "p50": 330.9,
+        "p75": 488.95,
+        "p90": 740.54,
+        "p95": 892.01,
+        "max": 913.17
+      },
+      "score": {
+        "mean": 15539.03,
+        "min": 1210,
+        "p10": 5230,
+        "p25": 8418,
+        "p50": 13194,
+        "p75": 20445,
+        "p90": 30178,
+        "p95": 36629,
+        "max": 39009
+      },
+      "moves": 155.31,
+      "lines": 74.56,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.45,
+      "xp": 0,
+      "casts": 13.35,
+      "perSkill": {
+        "reroll": 13.35
+      },
+      "scorePerMinute": 2406.56,
+      "thresholds": {
+        "10000": {
+          "count": 85,
+          "percent": 70.83,
+          "seconds": 257.25
+        },
+        "30000": {
+          "count": 13,
+          "percent": 10.83,
+          "seconds": 719.68
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "heavy": {
+      "ids": [
+        "heavy"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 120
+      },
+      "survival": {
+        "60": 96.67,
+        "120": 87.5,
+        "180": 74.17,
+        "300": 33.33,
+        "600": 5
+      },
+      "seconds": {
+        "mean": 267.28,
+        "min": 48.78,
+        "p10": 109.39,
+        "p25": 177.43,
+        "p50": 237.37,
+        "p75": 328.36,
+        "p90": 447.44,
+        "p95": 589.51,
+        "max": 729.12
+      },
+      "score": {
+        "mean": 12578.93,
+        "min": 1652,
+        "p10": 4545,
+        "p25": 8078,
+        "p50": 11201,
+        "p75": 15178,
+        "p90": 21866,
+        "p95": 27940,
+        "max": 37159
+      },
+      "moves": 106.99,
+      "lines": 51.18,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.2,
+      "xp": 0,
+      "casts": 18.82,
+      "perSkill": {
+        "heavy": 18.82
+      },
+      "scorePerMinute": 2823.75,
+      "thresholds": {
+        "10000": {
+          "count": 71,
+          "percent": 59.17,
+          "seconds": 214.43
+        },
+        "30000": {
+          "count": 5,
+          "percent": 4.17,
+          "seconds": 595.37
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "spin": {
+      "ids": [
+        "spin"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 117,
+        "cap": 3
+      },
+      "survival": {
+        "60": 100,
+        "120": 97.5,
+        "180": 81.67,
+        "300": 46.67,
+        "600": 12.5
+      },
+      "seconds": {
+        "mean": 347.22,
+        "min": 98.75,
+        "p10": 151.27,
+        "p25": 193.66,
+        "p50": 288.32,
+        "p75": 429.28,
+        "p90": 660.58,
+        "p95": 765.55,
+        "max": 902.59
+      },
+      "score": {
+        "mean": 14434.67,
+        "min": 3338,
+        "p10": 5452,
+        "p25": 7894,
+        "p50": 11658,
+        "p75": 18188,
+        "p90": 28047,
+        "p95": 32106,
+        "max": 39496
+      },
+      "moves": 139.11,
+      "lines": 68.46,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.72,
+      "xp": 0,
+      "casts": 19.94,
+      "perSkill": {
+        "spin": 19.94
+      },
+      "scorePerMinute": 2494.3,
+      "thresholds": {
+        "10000": {
+          "count": 78,
+          "percent": 65,
+          "seconds": 244.94
+        },
+        "30000": {
+          "count": 10,
+          "percent": 8.33,
+          "seconds": 690
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "trim": {
+      "ids": [
+        "trim"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 119,
+        "cap": 1
+      },
+      "survival": {
+        "60": 99.17,
+        "120": 93.33,
+        "180": 77.5,
+        "300": 48.33,
+        "600": 5.83
+      },
+      "seconds": {
+        "mean": 318.75,
+        "min": 45.8,
+        "p10": 139.11,
+        "p25": 183.22,
+        "p50": 287.92,
+        "p75": 414.97,
+        "p90": 553.83,
+        "p95": 603.83,
+        "max": 885.62
+      },
+      "score": {
+        "mean": 13245.07,
+        "min": 997,
+        "p10": 4931,
+        "p25": 6922,
+        "p50": 12348,
+        "p75": 17785,
+        "p90": 23904,
+        "p95": 27121,
+        "max": 40354
+      },
+      "moves": 128.15,
+      "lines": 61.09,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.22,
+      "xp": 0,
+      "casts": 15.58,
+      "perSkill": {
+        "trim": 15.58
+      },
+      "scorePerMinute": 2493.16,
+      "thresholds": {
+        "10000": {
+          "count": 71,
+          "percent": 59.17,
+          "seconds": 245.23
+        },
+        "30000": {
+          "count": 3,
+          "percent": 2.5,
+          "seconds": 643.17
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "gap": {
+      "ids": [
+        "gap"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 116,
+        "cap": 4
+      },
+      "survival": {
+        "60": 99.17,
+        "120": 93.33,
+        "180": 85.83,
+        "300": 52.5,
+        "600": 13.33
+      },
+      "seconds": {
+        "mean": 359.37,
+        "min": 52.65,
+        "p10": 132.37,
+        "p25": 213.64,
+        "p50": 320.36,
+        "p75": 435.5,
+        "p90": 659.34,
+        "p95": 814.35,
+        "max": 920.67
+      },
+      "score": {
+        "mean": 14080.92,
+        "min": 1588,
+        "p10": 4708,
+        "p25": 8082,
+        "p50": 12482,
+        "p75": 17693,
+        "p90": 27252,
+        "p95": 31540,
+        "max": 36333
+      },
+      "moves": 143.82,
+      "lines": 72.88,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 6.01,
+      "xp": 0,
+      "casts": 10.88,
+      "perSkill": {
+        "gap": 10.88
+      },
+      "scorePerMinute": 2350.92,
+      "thresholds": {
+        "10000": {
+          "count": 73,
+          "percent": 60.83,
+          "seconds": 258.05
+        },
+        "30000": {
+          "count": 9,
+          "percent": 7.5,
+          "seconds": 745.74
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "resonance": {
+      "ids": [
+        "resonance",
+        "heavy",
+        "light"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 118,
+        "cap": 2
+      },
+      "survival": {
+        "60": 99.17,
+        "120": 91.67,
+        "180": 81.67,
+        "300": 56.67,
+        "600": 10.83
+      },
+      "seconds": {
+        "mean": 354.19,
+        "min": 56.55,
+        "p10": 136.61,
+        "p25": 216.25,
+        "p50": 324.65,
+        "p75": 471.99,
+        "p90": 601.22,
+        "p95": 687.07,
+        "max": 893.64
+      },
+      "score": {
+        "mean": 16571.48,
+        "min": 2023,
+        "p10": 5389,
+        "p25": 9650,
+        "p50": 14892,
+        "p75": 21981,
+        "p90": 28654,
+        "p95": 33036,
+        "max": 44426
+      },
+      "moves": 142.03,
+      "lines": 65.88,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 6.81,
+      "xp": 0,
+      "casts": 59.42,
+      "perSkill": {
+        "light": 20.23,
+        "heavy": 26.63,
+        "resonance": 12.57
+      },
+      "scorePerMinute": 2807.25,
+      "thresholds": {
+        "10000": {
+          "count": 87,
+          "percent": 72.5,
+          "seconds": 220.72
+        },
+        "30000": {
+          "count": 10,
+          "percent": 8.33,
+          "seconds": 620.74
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "dual": {
+      "ids": [
+        "dual"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 120
+      },
+      "survival": {
+        "60": 96.67,
+        "120": 87.5,
+        "180": 74.17,
+        "300": 33.33,
+        "600": 5
+      },
+      "seconds": {
+        "mean": 267.28,
+        "min": 48.78,
+        "p10": 109.39,
+        "p25": 177.43,
+        "p50": 237.37,
+        "p75": 328.36,
+        "p90": 447.44,
+        "p95": 589.51,
+        "max": 729.12
+      },
+      "score": {
+        "mean": 12321.64,
+        "min": 1553,
+        "p10": 4394,
+        "p25": 7789,
+        "p50": 11141,
+        "p75": 14908,
+        "p90": 21829,
+        "p95": 27681,
+        "max": 37034
+      },
+      "moves": 106.99,
+      "lines": 51.18,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.2,
+      "xp": 0,
+      "casts": 14.63,
+      "perSkill": {
+        "dual": 14.63
+      },
+      "scorePerMinute": 2765.99,
+      "thresholds": {
+        "10000": {
+          "count": 69,
+          "percent": 57.5,
+          "seconds": 219.52
+        },
+        "30000": {
+          "count": 5,
+          "percent": 4.17,
+          "seconds": 599.92
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "mirror": {
+      "ids": [
+        "mirror"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 116,
+        "cap": 4
+      },
+      "survival": {
+        "60": 99.17,
+        "120": 95.83,
+        "180": 77.5,
+        "300": 44.17,
+        "600": 12.5
+      },
+      "seconds": {
+        "mean": 345.57,
+        "min": 59.11,
+        "p10": 137.51,
+        "p25": 187.62,
+        "p50": 286.51,
+        "p75": 426.87,
+        "p90": 670.23,
+        "p95": 767.7,
+        "max": 912.96
+      },
+      "score": {
+        "mean": 14911.72,
+        "min": 1688,
+        "p10": 5283,
+        "p25": 7821,
+        "p50": 12055,
+        "p75": 19747,
+        "p90": 30809,
+        "p95": 34379,
+        "max": 42260
+      },
+      "moves": 138.19,
+      "lines": 68.42,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 8.09,
+      "xp": 0,
+      "casts": 16.07,
+      "perSkill": {
+        "mirror": 16.07
+      },
+      "scorePerMinute": 2589.07,
+      "thresholds": {
+        "10000": {
+          "count": 75,
+          "percent": 62.5,
+          "seconds": 238.5
+        },
+        "30000": {
+          "count": 14,
+          "percent": 11.67,
+          "seconds": 661.19
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "edge": {
+      "ids": [
+        "edge"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 118,
+        "cap": 2
+      },
+      "survival": {
+        "60": 97.5,
+        "120": 94.17,
+        "180": 80,
+        "300": 38.33,
+        "600": 8.33
+      },
+      "seconds": {
+        "mean": 302.13,
+        "min": 33.56,
+        "p10": 140.79,
+        "p25": 197.07,
+        "p50": 269.9,
+        "p75": 347.37,
+        "p90": 520.73,
+        "p95": 636.37,
+        "max": 909.94
+      },
+      "score": {
+        "mean": 12405.64,
+        "min": 1052,
+        "p10": 5238,
+        "p25": 7670,
+        "p50": 10822,
+        "p75": 14184,
+        "p90": 21148,
+        "p95": 27910,
+        "max": 40224
+      },
+      "moves": 121.03,
+      "lines": 54.93,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 6.73,
+      "xp": 0,
+      "casts": 10.99,
+      "perSkill": {
+        "edge": 10.99
+      },
+      "scorePerMinute": 2463.64,
+      "thresholds": {
+        "10000": {
+          "count": 70,
+          "percent": 58.33,
+          "seconds": 243.54
+        },
+        "30000": {
+          "count": 3,
+          "percent": 2.5,
+          "seconds": 703.97
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "forge": {
+      "ids": [
+        "forge"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 118,
+        "cap": 2
+      },
+      "survival": {
+        "60": 100,
+        "120": 95.83,
+        "180": 80.83,
+        "300": 50.83,
+        "600": 10.83
+      },
+      "seconds": {
+        "mean": 349.77,
+        "min": 69.26,
+        "p10": 148.28,
+        "p25": 206.4,
+        "p50": 303,
+        "p75": 451.13,
+        "p90": 623.45,
+        "p95": 823.02,
+        "max": 906.82
+      },
+      "score": {
+        "mean": 14671.28,
+        "min": 2218,
+        "p10": 5144,
+        "p25": 8152,
+        "p50": 12550,
+        "p75": 19206,
+        "p90": 26651,
+        "p95": 36911,
+        "max": 40817
+      },
+      "moves": 140.03,
+      "lines": 69.58,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.78,
+      "xp": 0,
+      "casts": 16.58,
+      "perSkill": {
+        "forge": 16.58
+      },
+      "scorePerMinute": 2516.71,
+      "thresholds": {
+        "10000": {
+          "count": 77,
+          "percent": 64.17,
+          "seconds": 244.82
+        },
+        "30000": {
+          "count": 10,
+          "percent": 8.33,
+          "seconds": 686.78
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "shift": {
+      "ids": [
+        "shift"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 115,
+        "cap": 5
+      },
+      "survival": {
+        "60": 100,
+        "120": 93.33,
+        "180": 85,
+        "300": 60.83,
+        "600": 19.17
+      },
+      "seconds": {
+        "mean": 391,
+        "min": 68.65,
+        "p10": 142.72,
+        "p25": 221.85,
+        "p50": 348.06,
+        "p75": 525.01,
+        "p90": 709.66,
+        "p95": 823.25,
+        "max": 902.21
+      },
+      "score": {
+        "mean": 15401.73,
+        "min": 2107,
+        "p10": 5580,
+        "p25": 8144,
+        "p50": 13255,
+        "p75": 20368,
+        "p90": 28343,
+        "p95": 33948,
+        "max": 37725
+      },
+      "moves": 156.7,
+      "lines": 78.52,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 6.28,
+      "xp": 0,
+      "casts": 12.32,
+      "perSkill": {
+        "shift": 12.32
+      },
+      "scorePerMinute": 2363.45,
+      "thresholds": {
+        "10000": {
+          "count": 79,
+          "percent": 65.83,
+          "seconds": 258.92
+        },
+        "30000": {
+          "count": 11,
+          "percent": 9.17,
+          "seconds": 727.04
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "slide": {
+      "ids": [
+        "slide"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 114,
+        "cap": 6
+      },
+      "survival": {
+        "60": 98.33,
+        "120": 95.83,
+        "180": 89.17,
+        "300": 58.33,
+        "600": 20
+      },
+      "seconds": {
+        "mean": 407.24,
+        "min": 56.54,
+        "p10": 174.27,
+        "p25": 231.24,
+        "p50": 352.18,
+        "p75": 540.77,
+        "p90": 804.1,
+        "p95": 885.06,
+        "max": 907.69
+      },
+      "score": {
+        "mean": 16871.61,
+        "min": 1696,
+        "p10": 6134,
+        "p25": 9111,
+        "p50": 14248,
+        "p75": 23015,
+        "p90": 32658,
+        "p95": 37324,
+        "max": 39987
+      },
+      "moves": 163.28,
+      "lines": 81.93,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.01,
+      "xp": 0,
+      "casts": 10.43,
+      "perSkill": {
+        "slide": 10.43
+      },
+      "scorePerMinute": 2485.77,
+      "thresholds": {
+        "10000": {
+          "count": 81,
+          "percent": 67.5,
+          "seconds": 249.46
+        },
+        "30000": {
+          "count": 18,
+          "percent": 15,
+          "seconds": 707.56
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "undo": {
+      "ids": [
+        "undo"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 112,
+        "cap": 8
+      },
+      "survival": {
+        "60": 96.67,
+        "120": 95.83,
+        "180": 90.83,
+        "300": 60.83,
+        "600": 21.67
+      },
+      "seconds": {
+        "mean": 422.32,
+        "min": 48.78,
+        "p10": 189.13,
+        "p25": 256.46,
+        "p50": 365.36,
+        "p75": 556.8,
+        "p90": 737.29,
+        "p95": 895.5,
+        "max": 916.61
+      },
+      "score": {
+        "mean": 17697.48,
+        "min": 1462,
+        "p10": 7210,
+        "p25": 10258,
+        "p50": 15002,
+        "p75": 23651,
+        "p90": 31652,
+        "p95": 38849,
+        "max": 40720
+      },
+      "moves": 169.28,
+      "lines": 83.68,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 8.35,
+      "xp": 0,
+      "casts": 1.23,
+      "perSkill": {
+        "undo": 1.23
+      },
+      "scorePerMinute": 2514.33,
+      "thresholds": {
+        "10000": {
+          "count": 94,
+          "percent": 78.33,
+          "seconds": 246.38
+        },
+        "30000": {
+          "count": 16,
+          "percent": 13.33,
+          "seconds": 698.46
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "gravity": {
+      "ids": [
+        "gravity"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 114,
+        "cap": 6
+      },
+      "survival": {
+        "60": 96.67,
+        "120": 93.33,
+        "180": 86.67,
+        "300": 57.5,
+        "600": 17.5
+      },
+      "seconds": {
+        "mean": 391.6,
+        "min": 48.78,
+        "p10": 156.9,
+        "p25": 225.93,
+        "p50": 337.71,
+        "p75": 486.4,
+        "p90": 795.83,
+        "p95": 897.68,
+        "max": 907.89
+      },
+      "score": {
+        "mean": 16389.98,
+        "min": 1462,
+        "p10": 5860,
+        "p25": 9001,
+        "p50": 13828,
+        "p75": 20406,
+        "p90": 34572,
+        "p95": 38826,
+        "max": 39577
+      },
+      "moves": 156.98,
+      "lines": 79.78,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.11,
+      "xp": 0,
+      "casts": 5.01,
+      "perSkill": {
+        "gravity": 5.01
+      },
+      "scorePerMinute": 2511.24,
+      "thresholds": {
+        "10000": {
+          "count": 81,
+          "percent": 67.5,
+          "seconds": 246.33
+        },
+        "30000": {
+          "count": 15,
+          "percent": 12.5,
+          "seconds": 695.45
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    }
+  },
+  "builds": {
+    "control": {
+      "ids": [],
+      "runs": 120,
+      "reasons": {
+        "stuck": 120
+      },
+      "survival": {
+        "60": 96.67,
+        "120": 87.5,
+        "180": 74.17,
+        "300": 33.33,
+        "600": 5
+      },
+      "seconds": {
+        "mean": 267.28,
+        "min": 48.78,
+        "p10": 109.39,
+        "p25": 177.43,
+        "p50": 237.37,
+        "p75": 328.36,
+        "p90": 447.44,
+        "p95": 589.51,
+        "max": 729.12
+      },
+      "score": {
+        "mean": 10808.77,
+        "min": 1462,
+        "p10": 3880,
+        "p25": 6938,
+        "p50": 9776,
+        "p75": 13088,
+        "p90": 18826,
+        "p95": 23950,
+        "max": 32029
+      },
+      "moves": 106.99,
+      "lines": 51.18,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.2,
+      "xp": 0,
+      "casts": 0,
+      "perSkill": {},
+      "scorePerMinute": 2426.38,
+      "thresholds": {
+        "10000": {
+          "count": 57,
+          "percent": 47.5,
+          "seconds": 246.01
+        },
+        "30000": {
+          "count": 2,
+          "percent": 1.67,
+          "seconds": 683.25
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "precision": {
+      "ids": [
+        "light",
+        "trim",
+        "spin"
+      ],
+      "runs": 120,
+      "reasons": {
+        "cap": 20,
+        "stuck": 100
+      },
+      "survival": {
+        "60": 99.17,
+        "120": 98.33,
+        "180": 86.67,
+        "300": 62.5,
+        "600": 29.17
+      },
+      "seconds": {
+        "mean": 465.79,
+        "min": 56.7,
+        "p10": 162.46,
+        "p25": 241.58,
+        "p50": 404.37,
+        "p75": 672.84,
+        "p90": 893.57,
+        "p95": 902.11,
+        "max": 924.76
+      },
+      "score": {
+        "mean": 19040.71,
+        "min": 1908,
+        "p10": 5983,
+        "p25": 9601,
+        "p50": 16456,
+        "p75": 28319,
+        "p90": 37690,
+        "p95": 38290,
+        "max": 39813
+      },
+      "moves": 186.98,
+      "lines": 87.37,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.06,
+      "xp": 0,
+      "casts": 73.66,
+      "perSkill": {
+        "light": 24.88,
+        "spin": 25.93,
+        "trim": 22.86
+      },
+      "scorePerMinute": 2452.7,
+      "thresholds": {
+        "10000": {
+          "count": 88,
+          "percent": 73.33,
+          "seconds": 255.03
+        },
+        "30000": {
+          "count": 28,
+          "percent": 23.33,
+          "seconds": 711.97
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "score": {
+      "ids": [
+        "bonus",
+        "heavy",
+        "dual"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 120
+      },
+      "survival": {
+        "60": 96.67,
+        "120": 87.5,
+        "180": 74.17,
+        "300": 33.33,
+        "600": 5
+      },
+      "seconds": {
+        "mean": 267.28,
+        "min": 48.78,
+        "p10": 109.39,
+        "p25": 177.43,
+        "p50": 237.37,
+        "p75": 328.36,
+        "p90": 447.44,
+        "p95": 589.51,
+        "max": 729.12
+      },
+      "score": {
+        "mean": 15493.64,
+        "min": 1914,
+        "p10": 5505,
+        "p25": 9711,
+        "p50": 13936,
+        "p75": 18725,
+        "p90": 27494,
+        "p95": 35180,
+        "max": 46180
+      },
+      "moves": 106.99,
+      "lines": 51.18,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.2,
+      "xp": 0,
+      "casts": 48.19,
+      "perSkill": {
+        "bonus": 14.75,
+        "heavy": 18.82,
+        "dual": 14.63
+      },
+      "scorePerMinute": 3478.05,
+      "thresholds": {
+        "10000": {
+          "count": 87,
+          "percent": 72.5,
+          "seconds": 179.21
+        },
+        "30000": {
+          "count": 11,
+          "percent": 9.17,
+          "seconds": 490.21
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "chain": {
+      "ids": [
+        "guard",
+        "bonus",
+        "resonance"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 120
+      },
+      "survival": {
+        "60": 96.67,
+        "120": 87.5,
+        "180": 74.17,
+        "300": 33.33,
+        "600": 5
+      },
+      "seconds": {
+        "mean": 267.28,
+        "min": 48.78,
+        "p10": 109.39,
+        "p25": 177.43,
+        "p50": 237.37,
+        "p75": 328.36,
+        "p90": 447.44,
+        "p95": 589.51,
+        "max": 729.12
+      },
+      "score": {
+        "mean": 14763.11,
+        "min": 1633,
+        "p10": 4449,
+        "p25": 8710,
+        "p50": 12966,
+        "p75": 19120,
+        "p90": 25741,
+        "p95": 33043,
+        "max": 47286
+      },
+      "moves": 106.99,
+      "lines": 51.18,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 14.14,
+      "xp": 0,
+      "casts": 38.63,
+      "perSkill": {
+        "bonus": 15.92,
+        "guard": 13.07,
+        "resonance": 9.65
+      },
+      "scorePerMinute": 3314.05,
+      "thresholds": {
+        "10000": {
+          "count": 80,
+          "percent": 66.67,
+          "seconds": 192.51
+        },
+        "30000": {
+          "count": 11,
+          "percent": 9.17,
+          "seconds": 501.8
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "rescue": {
+      "ids": [
+        "undo",
+        "edge",
+        "gap"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 98,
+        "cap": 22
+      },
+      "survival": {
+        "60": 99.17,
+        "120": 98.33,
+        "180": 96.67,
+        "300": 85,
+        "600": 39.17
+      },
+      "seconds": {
+        "mean": 539.57,
+        "min": 33.56,
+        "p10": 243.99,
+        "p25": 363.79,
+        "p50": 495.81,
+        "p75": 729.83,
+        "p90": 894.33,
+        "p95": 902.74,
+        "max": 914.14
+      },
+      "score": {
+        "mean": 21854.08,
+        "min": 1052,
+        "p10": 8656,
+        "p25": 14368,
+        "p50": 19872,
+        "p75": 29276,
+        "p90": 36968,
+        "p95": 37328,
+        "max": 37970
+      },
+      "moves": 216.43,
+      "lines": 105.42,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 6.18,
+      "xp": 0,
+      "casts": 37.43,
+      "perSkill": {
+        "gap": 16.37,
+        "edge": 19.77,
+        "undo": 1.29
+      },
+      "scorePerMinute": 2430.17,
+      "thresholds": {
+        "10000": {
+          "count": 106,
+          "percent": 88.33,
+          "seconds": 255.9
+        },
+        "30000": {
+          "count": 29,
+          "percent": 24.17,
+          "seconds": 731.56
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "reshape": {
+      "ids": [
+        "mirror",
+        "forge",
+        "reroll"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 101,
+        "cap": 19
+      },
+      "survival": {
+        "60": 100,
+        "120": 96.67,
+        "180": 87.5,
+        "300": 64.17,
+        "600": 33.33
+      },
+      "seconds": {
+        "mean": 479.38,
+        "min": 82.44,
+        "p10": 170.3,
+        "p25": 236.83,
+        "p50": 417.79,
+        "p75": 714.91,
+        "p90": 894.86,
+        "p95": 902.59,
+        "max": 920.83
+      },
+      "score": {
+        "mean": 20383.68,
+        "min": 2517,
+        "p10": 6621,
+        "p25": 9620,
+        "p50": 17182,
+        "p75": 31473,
+        "p90": 38898,
+        "p95": 39889,
+        "max": 41256
+      },
+      "moves": 192.13,
+      "lines": 95.14,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 7.75,
+      "xp": 0,
+      "casts": 62.17,
+      "perSkill": {
+        "reroll": 16.9,
+        "mirror": 22.55,
+        "forge": 22.72
+      },
+      "scorePerMinute": 2551.26,
+      "thresholds": {
+        "10000": {
+          "count": 89,
+          "percent": 74.17,
+          "seconds": 246.23
+        },
+        "30000": {
+          "count": 32,
+          "percent": 26.67,
+          "seconds": 686.99
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "movement": {
+      "ids": [
+        "shift",
+        "slide",
+        "gravity"
+      ],
+      "runs": 120,
+      "reasons": {
+        "cap": 45,
+        "stuck": 75
+      },
+      "survival": {
+        "60": 99.17,
+        "120": 96.67,
+        "180": 94.17,
+        "300": 81.67,
+        "600": 59.17
+      },
+      "seconds": {
+        "mean": 635.76,
+        "min": 51.81,
+        "p10": 213.4,
+        "p25": 406.76,
+        "p50": 698.65,
+        "p75": 895.5,
+        "p90": 904.32,
+        "p95": 909.94,
+        "max": 918.37
+      },
+      "score": {
+        "mean": 25802.88,
+        "min": 1474,
+        "p10": 7814,
+        "p25": 16285,
+        "p50": 28608,
+        "p75": 36550,
+        "p90": 37192,
+        "p95": 37599,
+        "max": 38798
+      },
+      "moves": 254.92,
+      "lines": 134.42,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 6.17,
+      "xp": 0,
+      "casts": 37.72,
+      "perSkill": {
+        "shift": 19.33,
+        "slide": 11,
+        "gravity": 7.39
+      },
+      "scorePerMinute": 2435.14,
+      "thresholds": {
+        "10000": {
+          "count": 103,
+          "percent": 85.83,
+          "seconds": 260.37
+        },
+        "30000": {
+          "count": 56,
+          "percent": 46.67,
+          "seconds": 737.67
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "resonancePair": {
+      "ids": [
+        "heavy",
+        "light"
+      ],
+      "runs": 120,
+      "reasons": {
+        "stuck": 116,
+        "cap": 4
+      },
+      "survival": {
+        "60": 99.17,
+        "120": 89.17,
+        "180": 79.17,
+        "300": 47.5,
+        "600": 10
+      },
+      "seconds": {
+        "mean": 342.52,
+        "min": 56.55,
+        "p10": 117.26,
+        "p25": 208.37,
+        "p50": 286.51,
+        "p75": 447.55,
+        "p90": 590.13,
+        "p95": 754.25,
+        "max": 905.49
+      },
+      "score": {
+        "mean": 15860.38,
+        "min": 2023,
+        "p10": 4613,
+        "p25": 9431,
+        "p50": 12825,
+        "p75": 21308,
+        "p90": 27507,
+        "p95": 36879,
+        "max": 44220
+      },
+      "moves": 137.49,
+      "lines": 63.69,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 6.77,
+      "xp": 0,
+      "casts": 42.23,
+      "perSkill": {
+        "light": 18.18,
+        "heavy": 24.05
+      },
+      "scorePerMinute": 2778.3,
+      "thresholds": {
+        "10000": {
+          "count": 86,
+          "percent": 71.67,
+          "seconds": 224.11
+        },
+        "30000": {
+          "count": 12,
+          "percent": 10,
+          "seconds": 618.74
+        },
+        "50000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        },
+        "100000": {
+          "count": 0,
+          "percent": 0,
+          "seconds": null
+        }
+      }
+    },
+    "level10": {
+      "runs": 120,
+      "reasons": {
+        "stuck": 115,
+        "cap": 5
+      },
+      "survival": {
+        "60": 100,
+        "120": 95.83,
+        "180": 86.67,
+        "300": 68.33,
+        "600": 40.83
+      },
+      "seconds": {
+        "mean": 752.98,
+        "min": 62.73,
+        "p10": 163.71,
+        "p25": 258.25,
+        "p50": 461.4,
+        "p75": 1062.76,
+        "p90": 1973.37,
+        "p95": 2329.3,
+        "max": 2366.53
+      },
+      "score": {
+        "mean": 36044.32,
+        "min": 1448,
+        "p10": 5280,
+        "p25": 10152,
+        "p50": 19123,
+        "p75": 49018,
+        "p90": 90891,
+        "p95": 115236,
+        "max": 161043
+      },
+      "moves": 283.19,
+      "lines": 137.29,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 10.43,
+      "xp": 179.71,
+      "casts": 184.85,
+      "perSkill": {
+        "light": 24.68,
+        "bonus": 26.3,
+        "guard": 20.41,
+        "reroll": 16.26,
+        "heavy": 34.22,
+        "spin": 25.38,
+        "trim": 22.53,
+        "gap": 15.08
+      },
+      "scorePerMinute": 2872.14,
+      "thresholds": {
+        "10000": {
+          "count": 92,
+          "percent": 76.67,
+          "seconds": 255.76
+        },
+        "30000": {
+          "count": 46,
+          "percent": 38.33,
+          "seconds": 677.16
+        },
+        "50000": {
+          "count": 29,
+          "percent": 24.17,
+          "seconds": 1053.14
+        },
+        "100000": {
+          "count": 11,
+          "percent": 9.17,
+          "seconds": 1920.25
+        }
+      }
+    },
+    "level35": {
+      "runs": 120,
+      "reasons": {
+        "stuck": 115,
+        "cap": 5
+      },
+      "survival": {
+        "60": 100,
+        "120": 94.17,
+        "180": 86.67,
+        "300": 64.17,
+        "600": 30
+      },
+      "seconds": {
+        "mean": 601.82,
+        "min": 75.03,
+        "p10": 169.24,
+        "p25": 239.73,
+        "p50": 413.22,
+        "p75": 722.21,
+        "p90": 1265.33,
+        "p95": 2038.58,
+        "max": 2397.13
+      },
+      "score": {
+        "mean": 27963.34,
+        "min": 2022,
+        "p10": 5595,
+        "p25": 9056,
+        "p50": 16681,
+        "p75": 34323,
+        "p90": 59643,
+        "p95": 100709,
+        "max": 138501
+      },
+      "moves": 225.02,
+      "lines": 106.44,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 8.96,
+      "xp": 139.35,
+      "casts": 134.89,
+      "perSkill": {
+        "light": 13.08,
+        "bonus": 11.56,
+        "guard": 10.5,
+        "reroll": 10.12,
+        "heavy": 19,
+        "spin": 11.43,
+        "trim": 11.79,
+        "gap": 5.2,
+        "resonance": 6.32,
+        "dual": 8.81,
+        "mirror": 8.83,
+        "edge": 8.36,
+        "forge": 9.9
+      },
+      "scorePerMinute": 2787.89,
+      "thresholds": {
+        "10000": {
+          "count": 87,
+          "percent": 72.5,
+          "seconds": 253.11
+        },
+        "30000": {
+          "count": 35,
+          "percent": 29.17,
+          "seconds": 658.89
+        },
+        "50000": {
+          "count": 19,
+          "percent": 15.83,
+          "seconds": 1079.39
+        },
+        "100000": {
+          "count": 7,
+          "percent": 5.83,
+          "seconds": 1959.01
+        }
+      }
+    },
+    "level60": {
+      "runs": 120,
+      "reasons": {
+        "stuck": 109,
+        "cap": 11
+      },
+      "survival": {
+        "60": 100,
+        "120": 95.83,
+        "180": 87.5,
+        "300": 66.67,
+        "600": 37.5
+      },
+      "seconds": {
+        "mean": 744.85,
+        "min": 67.08,
+        "p10": 163.16,
+        "p25": 234.53,
+        "p50": 493.78,
+        "p75": 902.25,
+        "p90": 1892.34,
+        "p95": 2365,
+        "max": 2387.26
+      },
+      "score": {
+        "mean": 33501.33,
+        "min": 2178,
+        "p10": 6294,
+        "p25": 8890,
+        "p50": 19749,
+        "p75": 40995,
+        "p90": 91732,
+        "p95": 106962,
+        "max": 138597
+      },
+      "moves": 280.29,
+      "lines": 137.46,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 8.41,
+      "xp": 167.02,
+      "casts": 165.83,
+      "perSkill": {
+        "light": 16.09,
+        "bonus": 11.86,
+        "guard": 8.84,
+        "reroll": 7.84,
+        "heavy": 14.02,
+        "spin": 18.17,
+        "trim": 12.16,
+        "gap": 8.06,
+        "resonance": 8.32,
+        "dual": 14.32,
+        "mirror": 10.98,
+        "edge": 9.25,
+        "forge": 14.54,
+        "shift": 6.43,
+        "slide": 4.97
+      },
+      "scorePerMinute": 2698.64,
+      "thresholds": {
+        "10000": {
+          "count": 87,
+          "percent": 72.5,
+          "seconds": 260.03
+        },
+        "30000": {
+          "count": 39,
+          "percent": 32.5,
+          "seconds": 697.6
+        },
+        "50000": {
+          "count": 26,
+          "percent": 21.67,
+          "seconds": 1134.43
+        },
+        "100000": {
+          "count": 10,
+          "percent": 8.33,
+          "seconds": 2104.79
+        }
+      }
+    },
+    "level100": {
+      "runs": 120,
+      "reasons": {
+        "stuck": 96,
+        "cap": 24
+      },
+      "survival": {
+        "60": 99.17,
+        "120": 95,
+        "180": 88.33,
+        "300": 70.83,
+        "600": 49.17
+      },
+      "seconds": {
+        "mean": 929.7,
+        "min": 54.43,
+        "p10": 172.53,
+        "p25": 276.12,
+        "p50": 594.56,
+        "p75": 1460.11,
+        "p90": 2358.02,
+        "p95": 2378.71,
+        "max": 2412.25
+      },
+      "score": {
+        "mean": 41911.17,
+        "min": 1394,
+        "p10": 6275,
+        "p25": 10718,
+        "p50": 22588,
+        "p75": 66489,
+        "p90": 107231,
+        "p95": 118080,
+        "max": 165806
+      },
+      "moves": 351.19,
+      "lines": 174.32,
+      "challenges": 0,
+      "rises": 0,
+      "maxCombo": 8.75,
+      "xp": 0,
+      "casts": 191.73,
+      "perSkill": {
+        "light": 17.39,
+        "bonus": 14.52,
+        "guard": 9.46,
+        "reroll": 11.78,
+        "heavy": 17.99,
+        "spin": 16.53,
+        "trim": 13.98,
+        "gap": 10.36,
+        "resonance": 10.51,
+        "dual": 13.06,
+        "mirror": 10.58,
+        "edge": 13.13,
+        "forge": 12.91,
+        "shift": 8.08,
+        "slide": 7.08,
+        "undo": 0.55,
+        "gravity": 3.82
+      },
+      "scorePerMinute": 2704.83,
+      "thresholds": {
+        "10000": {
+          "count": 94,
+          "percent": 78.33,
+          "seconds": 260.11
+        },
+        "30000": {
+          "count": 53,
+          "percent": 44.17,
+          "seconds": 702.01
+        },
+        "50000": {
+          "count": 39,
+          "percent": 32.5,
+          "seconds": 1133.33
+        },
+        "100000": {
+          "count": 18,
+          "percent": 15,
+          "seconds": 2089.38
+        }
+      }
+    }
+  },
+  "xpCap": 16030
+}

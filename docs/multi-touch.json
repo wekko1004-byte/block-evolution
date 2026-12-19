@@ -1,0 +1,54 @@
+{
+  "started": "2026-12-19T22:33:37.810Z",
+  "node": "v24.22.3",
+  "inputs": [
+    "Chromium tap + fast drag",
+    "WebKit tap"
+  ],
+  "clients": {
+    "chromium": "161.0.8219.4",
+    "webkit": "27.2"
+  },
+  "cases": [
+    "nickname validation, network retry, viewport change, two-tap placement, invalid overlap, WebKit reload, tap after fast drag, home"
+  ],
+  "matches": [
+    {
+      "no": 1,
+      "scenario": "touch",
+      "seconds": 2.93,
+      "reason": "forfeit",
+      "sizes": [
+        "414×896",
+        "375×667"
+      ],
+      "chromium": {
+        "result": "loss",
+        "score": 310,
+        "moves": 4,
+        "lines": 2,
+        "attack": 1,
+        "cancelled": 0,
+        "maxCombo": 1,
+        "delta": -16
+      },
+      "webkit": {
+        "result": "win",
+        "score": 300,
+        "moves": 3,
+        "lines": 2,
+        "attack": 0,
+        "cancelled": 1,
+        "maxCombo": 1,
+        "delta": 16
+      }
+    }
+  ],
+  "counters": {
+    "touchMoves": 7,
+    "mouseMoves": 0,
+    "checkedHands": 1,
+    "simultaneous": 0
+  },
+  "finished": "2026-12-19T22:33:47.894Z"
+}

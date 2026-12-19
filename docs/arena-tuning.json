@@ -1,0 +1,135 @@
+{
+  "sameSeededCohorts": true,
+  "selected": "t3",
+  "variants": [
+    {
+      "experiment": "first",
+      "description": "一般隨機抽牌，無小塊保障",
+      "warningMs": 5000,
+      "rulesSHA256": "50eb74c965c1a9e0071134b2fc06f1ee28c341b9b11d9b366649b252418b387b",
+      "games": 500,
+      "meanSeconds": 88.05,
+      "reasons": {
+        "blocked": 440,
+        "overflow": 47,
+        "time": 13
+      },
+      "meanScore": 3145.87,
+      "meanAttack": 1.32,
+      "counterPct": 78.38,
+      "postOpeningAttackPct": 76.4,
+      "risePct": 31.4
+    },
+    {
+      "experiment": "t1",
+      "description": "每一手保證小塊，減少大型方塊",
+      "warningMs": 5000,
+      "rulesSHA256": "cb463ca80be537a3e65a131bccdadf06b8b513901d3188f2204a09e3e7111eed",
+      "games": 500,
+      "meanSeconds": 169.24,
+      "reasons": {
+        "overflow": 36,
+        "time": 392,
+        "blocked": 72
+      },
+      "meanScore": 5665.53,
+      "meanAttack": 1.43,
+      "counterPct": 80.94,
+      "postOpeningAttackPct": 79.2,
+      "risePct": 35
+    },
+    {
+      "experiment": "t2",
+      "description": "兩手中一手有小塊",
+      "warningMs": 4000,
+      "rulesSHA256": "cc225f089edfee515759e8279884083da1fc43140527f1236266481bbff4f433",
+      "games": 500,
+      "meanSeconds": 137.07,
+      "reasons": {
+        "blocked": 252,
+        "time": 169,
+        "overflow": 78,
+        "overtime": 1
+      },
+      "meanScore": 4755.85,
+      "meanAttack": 1.61,
+      "counterPct": 72.4,
+      "postOpeningAttackPct": 81.4,
+      "risePct": 47.6
+    },
+    {
+      "experiment": "t3-5s",
+      "description": "每三手中兩手有小塊，一手附矩形",
+      "warningMs": 5000,
+      "rulesSHA256": "483c9802a634593a14e6407430ece5ba864c211fc349eb3024478f7e57b6a5a8",
+      "games": 500,
+      "meanSeconds": 128.93,
+      "reasons": {
+        "blocked": 266,
+        "overflow": 68,
+        "time": 165,
+        "overtime": 1
+      },
+      "meanScore": 4548.71,
+      "meanAttack": 1.79,
+      "counterPct": 76.61,
+      "postOpeningAttackPct": 85.8,
+      "risePct": 42.8
+    },
+    {
+      "experiment": "t3",
+      "description": "每三手中兩手有小塊，一手附矩形",
+      "warningMs": 4000,
+      "rulesSHA256": "483c9802a634593a14e6407430ece5ba864c211fc349eb3024478f7e57b6a5a8",
+      "games": 500,
+      "meanSeconds": 128.72,
+      "reasons": {
+        "blocked": 254,
+        "overflow": 86,
+        "time": 157,
+        "overtime": 3
+      },
+      "meanScore": 4521.62,
+      "meanAttack": 1.79,
+      "counterPct": 71.88,
+      "postOpeningAttackPct": 85.6,
+      "risePct": 50.4
+    },
+    {
+      "experiment": "t4-5s",
+      "description": "每四手中三手有小塊，兩手有方形或 2×3",
+      "warningMs": 5000,
+      "rulesSHA256": "e5ee3b4d176da1643b4c6bcf84f01744f9fc7f7f9833649d4ec5ac7521651121",
+      "games": 500,
+      "meanSeconds": 123.83,
+      "reasons": {
+        "blocked": 313,
+        "overflow": 64,
+        "time": 123
+      },
+      "meanScore": 4582.69,
+      "meanAttack": 1.85,
+      "counterPct": 79.43,
+      "postOpeningAttackPct": 87,
+      "risePct": 42.8
+    },
+    {
+      "experiment": "t5",
+      "description": "每四手中三手有小塊，兩手附矩形",
+      "warningMs": 4000,
+      "rulesSHA256": "57d7bc46e33059a6a437d77e614630c40c8a34f6b6950fbeba3e495cb0160503",
+      "games": 500,
+      "meanSeconds": 127.73,
+      "reasons": {
+        "blocked": 267,
+        "time": 149,
+        "overflow": 84
+      },
+      "meanScore": 4580.44,
+      "meanAttack": 1.78,
+      "counterPct": 73.29,
+      "postOpeningAttackPct": 86.4,
+      "risePct": 44.8
+    }
+  ]
+}

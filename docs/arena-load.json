@@ -1,0 +1,189 @@
+{
+  "kind": "Local WebSocket clients, isolated Node authority + SQLite. Not Render, browser or human sessions.",
+  "node": "v24.22.3",
+  "rules": "Production clock, distinct guest credentials, one independent database per cohort",
+  "files": {
+    "rules.js": "406aaeac054b15c0a92990d1869f63afc109117148f3c6d97357e7d2db170fe4",
+    "ladder.js": "005aa1efef536f55e5d969d76822dc897669dd346a2903aeedeeab60ee0eb153",
+    "hub.js": "b61b15a6201ff75747ab127f5480bb92095fdd3c9e8049f3c16b55259da2df4f",
+    "index.js": "73aab56b90733f3df25deab8633ec02e5e5993a113ad0f7e6cfb7fb9de513b71"
+  },
+  "cohorts": [
+    {
+      "players": 20,
+      "msPerMove": 1100,
+      "compressedConnections": 20,
+      "admissionMs": 475.08,
+      "startup": {
+        "seconds": 0.49,
+        "cpuPctOneCore": 21.32,
+        "maxOneSecCpuPctOneCore": 0,
+        "peakRssMB": 49.2,
+        "peakHeapMB": 9.93,
+        "p99LoopIntervalMs": 65.37,
+        "maxLoopIntervalMs": 65.37
+      },
+      "measured": {
+        "seconds": 60.01,
+        "cpuPctOneCore": 4.58,
+        "maxOneSecCpuPctOneCore": 11.53,
+        "peakRssMB": 58.13,
+        "peakHeapMB": 12.17,
+        "p99LoopIntervalMs": 29.8,
+        "maxLoopIntervalMs": 117.44
+      },
+      "commands": 985,
+      "confirmations": 984,
+      "endedDuringSubmission": 1,
+      "settledMatches": 19,
+      "healthChecks": 24,
+      "errors": 0,
+      "latencyMs": {
+        "n": 984,
+        "p50": 4.98,
+        "p95": 30.51,
+        "p99": 116.39,
+        "max": 186.12
+      },
+      "totalSentBytes": 3455950,
+      "meanPayloadKiBPerPlayerSecond": 2.74,
+      "downBytesWithHandshake": 1008558,
+      "meanDownKiBPerPlayerSecond": 0.79,
+      "beforeHeapMB": 8,
+      "afterHeapMB": 9.5,
+      "finalDbMB": 0.09
+    },
+    {
+      "players": 60,
+      "msPerMove": 1100,
+      "compressedConnections": 60,
+      "admissionMs": 624.98,
+      "startup": {
+        "seconds": 0.63,
+        "cpuPctOneCore": 27.51,
+        "maxOneSecCpuPctOneCore": 0,
+        "peakRssMB": 54.57,
+        "peakHeapMB": 10.69,
+        "p99LoopIntervalMs": 116.26,
+        "maxLoopIntervalMs": 116.26
+      },
+      "measured": {
+        "seconds": 60.08,
+        "cpuPctOneCore": 9.09,
+        "maxOneSecCpuPctOneCore": 23.26,
+        "peakRssMB": 70.64,
+        "peakHeapMB": 12.7,
+        "p99LoopIntervalMs": 27.34,
+        "maxLoopIntervalMs": 319.03
+      },
+      "commands": 2965,
+      "confirmations": 2962,
+      "endedDuringSubmission": 3,
+      "settledMatches": 54,
+      "healthChecks": 24,
+      "errors": 0,
+      "latencyMs": {
+        "n": 2947,
+        "p50": 5.3,
+        "p95": 35.57,
+        "p99": 205.76,
+        "max": 321.17
+      },
+      "totalSentBytes": 10412753,
+      "meanPayloadKiBPerPlayerSecond": 2.73,
+      "downBytesWithHandshake": 3038975,
+      "meanDownKiBPerPlayerSecond": 0.79,
+      "beforeHeapMB": 8,
+      "afterHeapMB": 9.59,
+      "finalDbMB": 0.22
+    },
+    {
+      "players": 120,
+      "msPerMove": 1100,
+      "compressedConnections": 120,
+      "admissionMs": 488.04,
+      "startup": {
+        "seconds": 0.49,
+        "cpuPctOneCore": 50.05,
+        "maxOneSecCpuPctOneCore": 0,
+        "peakRssMB": 67.61,
+        "peakHeapMB": 10.53,
+        "p99LoopIntervalMs": 47.22,
+        "maxLoopIntervalMs": 47.22
+      },
+      "measured": {
+        "seconds": 60.03,
+        "cpuPctOneCore": 11.81,
+        "maxOneSecCpuPctOneCore": 37.61,
+        "peakRssMB": 81.46,
+        "peakHeapMB": 14.79,
+        "p99LoopIntervalMs": 35.03,
+        "maxLoopIntervalMs": 151.52
+      },
+      "commands": 5908,
+      "confirmations": 5905,
+      "endedDuringSubmission": 3,
+      "settledMatches": 110,
+      "healthChecks": 24,
+      "errors": 0,
+      "latencyMs": {
+        "n": 5905,
+        "p50": 8.1,
+        "p95": 49.58,
+        "p99": 129.49,
+        "max": 389.66
+      },
+      "totalSentBytes": 20834441,
+      "meanPayloadKiBPerPlayerSecond": 2.75,
+      "downBytesWithHandshake": 6070834,
+      "meanDownKiBPerPlayerSecond": 0.79,
+      "beforeHeapMB": 8,
+      "afterHeapMB": 9.67,
+      "finalDbMB": 0.41
+    },
+    {
+      "players": 200,
+      "msPerMove": 1100,
+      "compressedConnections": 200,
+      "admissionMs": 807.76,
+      "startup": {
+        "seconds": 0.81,
+        "cpuPctOneCore": 42.53,
+        "maxOneSecCpuPctOneCore": 0,
+        "peakRssMB": 76.87,
+        "peakHeapMB": 12.4,
+        "p99LoopIntervalMs": 64.16,
+        "maxLoopIntervalMs": 64.16
+      },
+      "measured": {
+        "seconds": 60.01,
+        "cpuPctOneCore": 13.99,
+        "maxOneSecCpuPctOneCore": 38.58,
+        "peakRssMB": 101.3,
+        "peakHeapMB": 18.67,
+        "p99LoopIntervalMs": 43.25,
+        "maxLoopIntervalMs": 269.48
+      },
+      "commands": 9867,
+      "confirmations": 9857,
+      "endedDuringSubmission": 10,
+      "settledMatches": 187,
+      "healthChecks": 24,
+      "errors": 0,
+      "latencyMs": {
+        "n": 9857,
+        "p50": 13.37,
+        "p95": 119.94,
+        "p99": 714.03,
+        "max": 1220.57
+      },
+      "totalSentBytes": 34787899,
+      "meanPayloadKiBPerPlayerSecond": 2.75,
+      "downBytesWithHandshake": 10146252,
+      "meanDownKiBPerPlayerSecond": 0.79,
+      "beforeHeapMB": 8,
+      "afterHeapMB": 9.77,
+      "finalDbMB": 0.66
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "started": "2026-12-19T22:21:23.585Z",
+  "scenarios": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "msg": "Lv.100, level 300 dead-end hint, return, retry, valid solution, final level cap"
+    },
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "msg": "speed clock frozen for 45 s, top loss after rises and restart (virtual clock)"
+    },
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "msg": "denied browser storage, system reduced motion, save warning and home"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "msg": "Lv.100, level 300 dead-end hint, return, retry, valid solution, final level cap"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "msg": "speed clock frozen for 45 s, top loss after rises and restart (virtual clock)"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "msg": "denied browser storage, system reduced motion, save warning and home"
+    }
+  ],
+  "finished": "2026-12-19T22:22:04.289Z"
+}

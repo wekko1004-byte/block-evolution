@@ -1,0 +1,483 @@
+{
+  "kind": "Offline seeded game-rule simulation. Neither browser nor real-player sessions.",
+  "rulesSHA256": "406aaeac054b15c0a92990d1869f63afc109117148f3c6d97357e7d2db170fe4",
+  "gamesPerPair": 100,
+  "seedOffset": 0,
+  "rules": {
+    "countdown": 3000,
+    "duration": 180000,
+    "overtime": 30000,
+    "grace": 25000,
+    "warning": 4000,
+    "spacing": 1200,
+    "minMove": 100,
+    "rematch": 45000
+  },
+  "policies": {
+    "novice": {
+      "ms": 3500,
+      "noise": 11,
+      "risk": 0.45,
+      "look": false,
+      "miss": 0.27
+    },
+    "regular": {
+      "ms": 2500,
+      "noise": 5,
+      "risk": 0.9,
+      "look": false,
+      "miss": 0.15
+    },
+    "careful": {
+      "ms": 1800,
+      "noise": 1.5,
+      "risk": 1.4,
+      "look": true,
+      "miss": 0.04
+    },
+    "fast": {
+      "ms": 950,
+      "noise": 4,
+      "risk": 1,
+      "look": true,
+      "miss": 0.08
+    }
+  },
+  "cases": {
+    "novice/novice": {
+      "games": 100,
+      "seats": 200,
+      "seconds": {
+        "mean": 122.98,
+        "min": 36.643,
+        "p10": 59.278,
+        "p25": 91.637,
+        "p50": 119.945,
+        "p75": 160.247,
+        "p90": 180,
+        "max": 180
+      },
+      "reasons": {
+        "blocked": 57,
+        "overflow": 23,
+        "time": 20
+      },
+      "winsBySeat": [
+        60,
+        40
+      ],
+      "score": {
+        "mean": 2195.61,
+        "min": 530,
+        "p10": 1070,
+        "p25": 1554,
+        "p50": 2178,
+        "p75": 2876,
+        "p90": 3300,
+        "max": 3802
+      },
+      "meanPerSeat": {
+        "moves": 34.83,
+        "lines": 11.08,
+        "maxCombo": 2.12,
+        "attack": 0.98,
+        "cancelled": 0.62,
+        "risen": 0.23,
+        "attacksAfterOpening": 0.51,
+        "countersAfterOpening": 0.19
+      },
+      "gamesWithAttackAfterOpeningPct": 66,
+      "gamesWithRisesPct": 34,
+      "counterPct": 63.27,
+      "thresholds": [
+        {
+          "score": 10000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 30000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 50000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 100000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        }
+      ]
+    },
+    "regular/regular": {
+      "games": 100,
+      "seats": 200,
+      "seconds": {
+        "mean": 141.1,
+        "min": 28.323,
+        "p10": 76.754,
+        "p25": 109.903,
+        "p50": 149.847,
+        "p75": 180,
+        "p90": 180,
+        "max": 210
+      },
+      "reasons": {
+        "time": 34,
+        "blocked": 42,
+        "overflow": 23,
+        "overtime": 1
+      },
+      "winsBySeat": [
+        56,
+        44
+      ],
+      "score": {
+        "mean": 3762.81,
+        "min": 580,
+        "p10": 1854,
+        "p25": 2834,
+        "p50": 4062,
+        "p75": 4768,
+        "p90": 5040,
+        "max": 5654
+      },
+      "meanPerSeat": {
+        "moves": 56.01,
+        "lines": 19.84,
+        "maxCombo": 2.51,
+        "attack": 1.53,
+        "cancelled": 0.99,
+        "risen": 0.41,
+        "attacksAfterOpening": 1.05,
+        "countersAfterOpening": 0.54
+      },
+      "gamesWithAttackAfterOpeningPct": 88,
+      "gamesWithRisesPct": 56,
+      "counterPct": 64.92,
+      "thresholds": [
+        {
+          "score": 10000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 30000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 50000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 100000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        }
+      ]
+    },
+    "careful/careful": {
+      "games": 100,
+      "seats": 200,
+      "seconds": {
+        "mean": 149.75,
+        "min": 39.207,
+        "p10": 81.378,
+        "p25": 116.529,
+        "p50": 180,
+        "p75": 180,
+        "p90": 180,
+        "max": 210
+      },
+      "reasons": {
+        "time": 53,
+        "overtime": 2,
+        "blocked": 37,
+        "overflow": 8
+      },
+      "winsBySeat": [
+        51,
+        49
+      ],
+      "score": {
+        "mean": 5763.33,
+        "min": 1430,
+        "p10": 2916,
+        "p25": 4368,
+        "p50": 6720,
+        "p75": 7062,
+        "p90": 7278,
+        "max": 8556
+      },
+      "meanPerSeat": {
+        "moves": 82.76,
+        "lines": 30.86,
+        "maxCombo": 2.72,
+        "attack": 2.19,
+        "cancelled": 1.64,
+        "risen": 0.49,
+        "attacksAfterOpening": 1.7,
+        "countersAfterOpening": 1.15
+      },
+      "gamesWithAttackAfterOpeningPct": 95,
+      "gamesWithRisesPct": 66,
+      "counterPct": 74.49,
+      "thresholds": [
+        {
+          "score": 10000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 30000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 50000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 100000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        }
+      ]
+    },
+    "fast/fast": {
+      "games": 100,
+      "seats": 200,
+      "seconds": {
+        "mean": 84.13,
+        "min": 15.755,
+        "p10": 32.44,
+        "p25": 45.653,
+        "p50": 71.384,
+        "p75": 113.73,
+        "p90": 160.423,
+        "max": 180
+      },
+      "reasons": {
+        "blocked": 81,
+        "time": 8,
+        "overflow": 11
+      },
+      "winsBySeat": [
+        49,
+        51
+      ],
+      "score": {
+        "mean": 6098.95,
+        "min": 930,
+        "p10": 2274,
+        "p25": 3332,
+        "p50": 5086,
+        "p75": 8330,
+        "p90": 11904,
+        "max": 14038
+      },
+      "meanPerSeat": {
+        "moves": 88.27,
+        "lines": 32.36,
+        "maxCombo": 2.73,
+        "attack": 2.24,
+        "cancelled": 1.97,
+        "risen": 0.14,
+        "attacksAfterOpening": 1.75,
+        "countersAfterOpening": 1.49
+      },
+      "gamesWithAttackAfterOpeningPct": 88,
+      "gamesWithRisesPct": 23,
+      "counterPct": 88.14,
+      "thresholds": [
+        {
+          "score": 10000,
+          "count": 31,
+          "pct": 15.5,
+          "meanSuccessfulSeconds": 135.36
+        },
+        {
+          "score": 30000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 50000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 100000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        }
+      ]
+    },
+    "regular/careful": {
+      "games": 100,
+      "seats": 200,
+      "seconds": {
+        "mean": 145.64,
+        "min": 49.094,
+        "p10": 68.295,
+        "p25": 119.478,
+        "p50": 164.236,
+        "p75": 180,
+        "p90": 180,
+        "max": 180
+      },
+      "reasons": {
+        "time": 42,
+        "overflow": 21,
+        "blocked": 37
+      },
+      "winsBySeat": [
+        24,
+        76
+      ],
+      "score": {
+        "mean": 4787.39,
+        "min": 1208,
+        "p10": 2396,
+        "p25": 3530,
+        "p50": 4904,
+        "p75": 6438,
+        "p90": 7080,
+        "max": 7392
+      },
+      "meanPerSeat": {
+        "moves": 69.22,
+        "lines": 25.6,
+        "maxCombo": 2.74,
+        "attack": 2.01,
+        "cancelled": 1.22,
+        "risen": 0.63,
+        "attacksAfterOpening": 1.52,
+        "countersAfterOpening": 0.75
+      },
+      "gamesWithAttackAfterOpeningPct": 91,
+      "gamesWithRisesPct": 73,
+      "counterPct": 60.45,
+      "thresholds": [
+        {
+          "score": 10000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 30000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 50000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        },
+        {
+          "score": 100000,
+          "count": 0,
+          "pct": 0,
+          "meanSuccessfulSeconds": null
+        }
+      ]
+    }
+  },
+  "overall": {
+    "games": 500,
+    "seats": 1000,
+    "seconds": {
+      "mean": 128.72,
+      "min": 15.755,
+      "p10": 57.586,
+      "p25": 88.552,
+      "p50": 134.25,
+      "p75": 180,
+      "p90": 180,
+      "max": 210
+    },
+    "reasons": {
+      "blocked": 254,
+      "overflow": 86,
+      "time": 157,
+      "overtime": 3
+    },
+    "winsBySeat": [
+      240,
+      260
+    ],
+    "score": {
+      "mean": 4521.62,
+      "min": 530,
+      "p10": 1732,
+      "p25": 2688,
+      "p50": 4234,
+      "p75": 6248,
+      "p90": 7222,
+      "max": 14038
+    },
+    "meanPerSeat": {
+      "moves": 66.21,
+      "lines": 23.95,
+      "maxCombo": 2.56,
+      "attack": 1.79,
+      "cancelled": 1.29,
+      "risen": 0.38,
+      "attacksAfterOpening": 1.3,
+      "countersAfterOpening": 0.82
+    },
+    "gamesWithAttackAfterOpeningPct": 85.6,
+    "gamesWithRisesPct": 50.4,
+    "counterPct": 71.88,
+    "thresholds": [
+      {
+        "score": 10000,
+        "count": 31,
+        "pct": 3.1,
+        "meanSuccessfulSeconds": 135.36
+      },
+      {
+        "score": 30000,
+        "count": 0,
+        "pct": 0,
+        "meanSuccessfulSeconds": null
+      },
+      {
+        "score": 50000,
+        "count": 0,
+        "pct": 0,
+        "meanSuccessfulSeconds": null
+      },
+      {
+        "score": 100000,
+        "count": 0,
+        "pct": 0,
+        "meanSuccessfulSeconds": null
+      }
+    ]
+  }
+}
