@@ -1,5 +1,7 @@
 # 方塊進化 V40
 
+**[手機直接試玩](https://block-evolution-v40.onrender.com/)** · [公開站連線紀錄](docs/release.md) · [五模式驗收](docs/acceptance.md)
+
 這是隔離試玩分支 `preview/v40`。原版仍在 `main`，開發前另有 [V30 備份分支](https://github.com/wekko1004-byte/block-evolution/tree/backup/v30-before-v40) 和原始提交 [8bf3a4f](https://github.com/wekko1004-byte/block-evolution/commit/8bf3a4f95ab8b519f69df580fccf49c28f6d658b)。
 
 ## 玩法

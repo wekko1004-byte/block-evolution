@@ -1,0 +1,138 @@
+{
+  "started": "2026-12-19T22:37:52.518Z",
+  "finished": "2026-12-19T22:37:58.124Z",
+  "origin": "https://block-evolution-v40.onrender.com",
+  "health": {
+    "status": "ok",
+    "version": 40,
+    "arena": true
+  },
+  "release": "d0f48d0fc7474168cbf96dcc085926e379a2fe8b",
+  "assets": [
+    {
+      "path": "/",
+      "bytes": 1422,
+      "sha256": "e7c24e958bb2648e6982620e7c80314bb9713cbdfe29404f42d368f1137559e8"
+    },
+    {
+      "path": "/app.js",
+      "bytes": 19454,
+      "sha256": "3a5cabce8295ea3742eb039d9b4d6e8842d936ba1edf21a73f2760cca77b9a01"
+    },
+    {
+      "path": "/art/icon-192.png",
+      "bytes": 13136,
+      "sha256": "743f7a12f30a78860172f51cf44e744fca3546f4356e8d9701b7e12d74ac4285"
+    },
+    {
+      "path": "/art/icon-512.png",
+      "bytes": 41895,
+      "sha256": "13905d8bc150eb46fa1598d99f323bd17ef826a90ecbffcd3c19023a1759fa4d"
+    },
+    {
+      "path": "/art/icon.png",
+      "bytes": 14606,
+      "sha256": "21450d8f8a4c8a4ae258e2b2bcd9d0166095bebf42fc94bc3d4790ffc367b9e1"
+    },
+    {
+      "path": "/art/icon.svg",
+      "bytes": 1154,
+      "sha256": "d4cb176cff69f6fa629c5fbf7a1bf6c1a13655fdc8017a2ed98eea8a6f52650c"
+    },
+    {
+      "path": "/art/modes.webp",
+      "bytes": 229544,
+      "sha256": "189d589dc295977db791255b46055981900a464ffc528f03a24920ce11dceab8"
+    },
+    {
+      "path": "/art/nav.webp",
+      "bytes": 44544,
+      "sha256": "908b9431c6d565dacb0bc0efee559f840788d88b689f516334902fe0104ec832"
+    },
+    {
+      "path": "/art/night.webp",
+      "bytes": 128970,
+      "sha256": "2536b2e682ee8c621af1ca6db443810d9ba6fd2b070e948db7aa57189c32818c"
+    },
+    {
+      "path": "/art/skills.webp",
+      "bytes": 179532,
+      "sha256": "aba76a81d91232b68a8727c917cfe62783e974df15180579996e67ea59fe865d"
+    },
+    {
+      "path": "/art/title.webp",
+      "bytes": 65988,
+      "sha256": "076c35b7b1feba7009ea7afe5193afa18cf6c644074f6df5a59f918558d3be94"
+    },
+    {
+      "path": "/art/worlds.webp",
+      "bytes": 212242,
+      "sha256": "36b84a53d3054a05f17e8d913e09e0685a5d5f57c7e5e74fde99f4243265d884"
+    },
+    {
+      "path": "/board.css",
+      "bytes": 6809,
+      "sha256": "cf5c4908849b71a1f2ef8a455da09688a649e2486f641e11dd2df357ced1bfb1"
+    },
+    {
+      "path": "/board.js",
+      "bytes": 51235,
+      "sha256": "c576d2bf12ed3553e8767fa98d5a1a96a54f5f162ee15ffdcab2b24c4d429ef4"
+    },
+    {
+      "path": "/duel.css",
+      "bytes": 16738,
+      "sha256": "99d5f9d7f0863bc8930d47e5310a2e54d5870a44c4bf265ae0088e502b7319a6"
+    },
+    {
+      "path": "/duel.js",
+      "bytes": 37438,
+      "sha256": "6227fe3dee42f2602f096ee9b8233cf23e223e09c7c5c60f6ad8819503f3ad3f"
+    },
+    {
+      "path": "/game.js",
+      "bytes": 14968,
+      "sha256": "5f631c7ff86fe0aafa6047063ef0f1ee2d6fc1b9dbad13b568fe65befd55d9b1"
+    },
+    {
+      "path": "/game.webmanifest",
+      "bytes": 562,
+      "sha256": "48a56559a5b5f221bf3bcaf4d8c12378b2e9e0fea68ae19eb608888b71f0ed1b"
+    },
+    {
+      "path": "/icons.js",
+      "bytes": 3608,
+      "sha256": "d83dc76d5edb0801d289c297c2d47bd4f2cc885932052cc7c23db472e866f710"
+    },
+    {
+      "path": "/index.html",
+      "bytes": 1422,
+      "sha256": "e7c24e958bb2648e6982620e7c80314bb9713cbdfe29404f42d368f1137559e8"
+    },
+    {
+      "path": "/solo.js",
+      "bytes": 64690,
+      "sha256": "2b6d88c06026424b956464160a3b6bf2c2f43c2dbdfcb93def378e4cafdbf4b5"
+    },
+    {
+      "path": "/sound.js",
+      "bytes": 21972,
+      "sha256": "564f03f790be5bbf23024d999f73239039a2091c8169f38b9281f02953321e02"
+    },
+    {
+      "path": "/style.css",
+      "bytes": 31930,
+      "sha256": "25c729afb4dac6bd6893b90d8f31c5f5e20199a2ff397759489eb6fa3365e005"
+    },
+    {
+      "path": "/sw.js",
+      "bytes": 1532,
+      "sha256": "6778d578cb32a3ed2e7e471893445512bffae6b450e634549a91b346f1678f4b"
+    }
+  ],
+  "production": {
+    "origin": "https://block-evolution.onrender.com",
+    "legacyCommit": "8bf3a4f95ab8b519f69df580fccf49c28f6d658b",
+    "sha256": "81849ffafe41dc5455a091c6c3f72e1f11f246e2f9af42227abb9e30fd8e17a6"
+  }
+}

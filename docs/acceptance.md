@@ -1,5 +1,7 @@
 # 方塊進化 V40 試玩驗收摘要
 
+**[V40 試玩網址](https://block-evolution-v40.onrender.com/)** · [公開站 WSS、檔案比對及限制](release.md)
+
 V40 使用獨立分支 `preview/v40`。正式站 [block-evolution.onrender.com](https://block-evolution.onrender.com/) 留在 V30。開發前已核對遠端分支、正式站 HTML 與本機內容，原始版為 `8bf3a4f95ab8b519f69df580fccf49c28f6d658b`，另存 [backup/v30-before-v40](https://github.com/wekko1004-byte/block-evolution/tree/backup/v30-before-v40)。
 
 **閱讀測試數據時，請把規則模擬、雙瀏覽器自動操作、公開站連線與手機實機分開看。** 本次沒有兩名真人參與的試玩樣本，也沒有實體手機結果。
@@ -34,6 +36,10 @@ V40 使用獨立分支 `preview/v40`。正式站 [block-evolution.onrender.com](
 - **競技**　移除魔王入口，將舊資料保留在紀錄中。正式對戰沒有 AI 補位。發牌加入小塊後，500 場中卡手結束的數量從 440 降至 254。預警從 5 秒降到 4 秒，50.4% 的對局有實際升列。另用未參與調參的種子驗證 1,000 場，平均 127.33 秒，50.4% 有實際升列。
 
 完整數據見 [V30 與 V40 對照](solo-versions.md)、[單機、技能與關卡驗收](solo.md) 和 [對戰規則實測](arena-acceptance.md)。
+
+## 公開站驗收
+
+[公開站單機驗收](ui-deployed.json)使用兩種引擎與 10 種尺寸，完成 737 次介面操作和 166 次落子，兩端均可離線重開四種單機模式。[公開站競技驗收](preview-online.json)中兩個獨立瀏覽器經加密 WebSocket 完成一局，含配對、雙消攻防、橫直旋轉、重整接回同一局、39 手、卡手判負、雙方積分 +16／−16、各一筆紀錄。這是自動化操作的測試身分。線上實測、下列本機操作及規則模擬分開記錄。
 
 ## 介面與單機瀏覽器驗收
 

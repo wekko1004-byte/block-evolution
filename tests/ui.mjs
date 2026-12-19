@@ -18,9 +18,16 @@ const sizes = [
   [568, 320],
   [844, 390],
 ];
-const server = await createService({ ARENA_DB: ':memory:' });
-await new Promise((resolve) => server.server.listen(0, '127.0.0.1', resolve));
-const url = 'http://127.0.0.1:' + server.server.address().port;
+// The remote variant visits only the dedicated trial origin. It never
+// joins its match queue. Profiles and downloads live in disposable contexts.
+const origin = process.env.PREVIEW_ORIGIN?.replace(/\/$/, '');
+if (origin && !/^https:\/\/block-evolution-v40[a-z0-9-]*\.onrender\.com$/.test(origin))
+  throw Error('Expected V40 trial origin');
+const server = origin ? null : await createService({ ARENA_DB: ':memory:' });
+if (server) await new Promise((resolve) => server.server.listen(0, '127.0.0.1', resolve));
+const url = origin || 'http://127.0.0.1:' + server.server.address().port;
+results.origin = origin || 'loopback';
+const browserConfig = origin && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {};
 const errors = [];
 await mkdir('test-results', { recursive: true });
 const legacy = {
@@ -45,7 +52,7 @@ const legacy = {
 };
 async function test(engine) {
   const name = engine.name();
-  const browser = await engine.launch();
+  const browser = await engine.launch(browserConfig);
   let p;
   try {
     results[name] = browser.version();
@@ -63,6 +70,7 @@ async function test(engine) {
         deviceScaleFactor: 1,
       });
       p.setDefaultTimeout(12000);
+      p.setDefaultNavigationTimeout(origin ? 105000 : 17000);
       p.on('pageerror', (e) => {
         errors.push(e.stack);
         console.error(e);
@@ -387,8 +395,11 @@ try {
   assert.deepEqual(errors, []);
   results.finished = new Date();
   if (process.argv.includes('--record'))
-    await writeFile('docs/ui-result.json', JSON.stringify(results, null, 2) + '\n');
+    await writeFile(
+      origin ? 'docs/ui-deployed.json' : 'docs/ui-result.json',
+      JSON.stringify(results, null, 2) + '\n',
+    );
   console.log('PASS', results.actions, results.moves);
 } finally {
-  await server.stop();
+  await server?.stop();
 }
