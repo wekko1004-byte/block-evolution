@@ -10,6 +10,8 @@ function choices(p) {
       const mask = Array(8).fill(0);
       if (p.s.some(([y, x]) => r + y > 7 || c + x > 7)) continue;
       for (const [y, x] of p.s) mask[r + y] |= 1 << (c + x);
+      mask.r = r;
+      mask.c = c;
       all.push(mask);
     }
   cache.set(p.id, all);
@@ -20,7 +22,9 @@ export function difficulty(M, parts, goal, kind, targets = []) {
   const poses = parts.map(choices);
   const usable = [0, 0, 0, 0],
     count = [0, 0, 0, 0];
-  let shortest = 4;
+  let shortest = 4,
+    solution;
+  const path = [];
   function visit(B, remaining, missing, met, last, marks) {
     const depth = 4 - pop[remaining];
     let won = false;
@@ -52,7 +56,13 @@ export function difficulty(M, parts, goal, kind, targets = []) {
             (kind === 'chain' && last && hits);
           const left = kind === 'targets' ? marks.filter((i) => T[i >> 3] & (1 << (i % 8))) : [];
           const done = kind === 'empty' ? empty : kind === 'targets' ? left.length === 0 : next <= 0 && ok;
-          if (done) shortest = Math.min(depth, shortest);
+          if (depth < shortest) {
+            path[depth - 1] = [i, z.r, z.c];
+            if (done) {
+              shortest = depth;
+              solution = path.slice(0, depth);
+            }
+          }
           const good = done || (depth < 3 && visit(T, remaining ^ (1 << i), next, ok, hits, left));
           if (depth === 1) {
             const rank = kind === 'targets' ? Math.min(3, marks.length - left.length) : Math.min(hits, 3);
@@ -73,7 +83,7 @@ export function difficulty(M, parts, goal, kind, targets = []) {
   const best = count.findLastIndex((n) => n > 0);
   const direct = usable[best] / count[best];
   const fraction = wins / total;
-  return { shortest, total, wins, direct, fraction };
+  return { shortest, total, wins, direct, fraction, solution };
 }
 
 if (process.argv[1]?.endsWith('solo-difficulty.mjs')) {

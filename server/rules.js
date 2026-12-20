@@ -43,6 +43,7 @@ for (const [i, shape] of BASE.entries()) {
   }
 }
 
+const SHORT = TIERS[0].filter((s) => s.length === 3);
 const COMPACT = TIERS[0].filter((s) => s.length <= 2);
 const RECTANGLES = TIERS.flat().filter((s) => {
   const h = 1 + Math.max(...s.map(([r]) => r));
@@ -77,24 +78,27 @@ function deal(p) {
     }
   }
   const weights = p.moves < 24 ? [72, 99, 100] : p.moves < 60 ? [62, 95, 100] : [52, 90, 99];
-  // In each three-hand cycle, two hands include a compact piece. One of
-  // those also offers a rectangle that can be saved for a multiple clear.
-  const relief = !opening && p.moves % 9 !== 0 ? random(p, 'deck', 3) : -1;
-  const burst = !opening && p.moves % 9 === 6 ? (relief + 1) % 3 : -1;
-  p.parts = Array.from({ length: 3 }, (_, i) => {
-    if (i === slot)
-      return piece([
-        [0, 0],
-        [0, 1],
-        [1, 0],
-        [1, 1],
-      ]);
-    if (i === relief) return piece(pick(COMPACT));
-    if (i === burst) return piece(pick(RECTANGLES));
+  // Reserve one small piece before rolling the other slots. The same three
+  // hands always cover a short bar or corner, a compact, and a compact with
+  // a rectangle. Selection must never depend on either side's board or tempo.
+  const selected = Array(3).fill(null);
+  const small = random(p, 'deck', opening ? 2 : 3);
+  if (opening) {
+    selected[slot] = RECTANGLES.find((s) => s.length === 4);
+    selected[(slot + 1 + small) % 3] = pick(COMPACT);
+  } else {
+    selected[small] = pick(p.moves % 9 === 0 ? SHORT : COMPACT);
+    if (p.moves % 9 === 6) selected[(small + 1) % 3] = pick(RECTANGLES);
+  }
+  for (let i = 0; i < selected.length; i++) {
+    if (selected[i]) continue;
     const v = random(p, 'deck', 100);
     const tier = v < weights[0] ? 0 : v < weights[1] ? 1 : v < weights[2] ? 2 : 3;
-    return piece(pick(TIERS[tier]));
-  });
+    const large = selected.some((s) => s && s.length >= 6);
+    const available = TIERS[tier].filter((s) => !selected.includes(s) && (!large || s.length < 6));
+    selected[i] = pick(available.length ? available : TIERS[0].filter((s) => !selected.includes(s)));
+  }
+  p.parts = selected.map(piece);
 }
 
 export function createGame(id, users, seed, now, rules = RULES) {

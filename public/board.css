@@ -1,4 +1,4 @@
-/* The shell owns the available rectangle. Board fits its square and reserve
+/* The shell owns the available rectangle. Board fits its field and reserve
    pieces inside it without relying on the browser's interpretation of vh. */
 .be-board {
   --be-tint: var(--accent, #7cc9ed);
@@ -21,7 +21,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: var(--be-size);
-  height: calc(var(--be-size) + var(--be-gap) + var(--be-hand));
+  height: calc(var(--be-height) + var(--be-gap) + var(--be-hand));
   touch-action: none;
 }
 /* Broad, pre-shaped contact shadows avoid rerasterizing CSS blur kernels on
@@ -38,7 +38,7 @@
   pointer-events: none;
 }
 .be-unit::before {
-  top: calc(var(--be-size) - var(--be-gap) * 0.85);
+  top: calc(var(--be-height) - var(--be-gap) * 0.85);
 }
 .be-unit::after {
   bottom: -4px;
@@ -49,7 +49,7 @@
   position: absolute;
   top: 0;
   width: 100%;
-  height: var(--be-size);
+  height: var(--be-height);
   border-radius: 5.2%;
   background:
     linear-gradient(132deg, #90bce549, transparent 28%, transparent 76%, #6885bd40),
@@ -219,7 +219,7 @@
 }
 .be-banner {
   position: absolute;
-  top: var(--be-size);
+  top: var(--be-height);
   left: 0;
   width: 100%;
   height: var(--be-gap);

@@ -11,6 +11,7 @@ import {
   place,
   fresh,
   PROFILE_KEY,
+  SPEED_ROWS,
   modeXPCap,
 } from '../public/solo.js';
 const service = await createService({ ARENA_DB: ':memory:' });
@@ -110,13 +111,14 @@ async function run(engine) {
     await p.clock.fastForward(45000);
     assert.equal(await p.locator('#countdown').innerText(), frozen);
     await tap('#resume');
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < SPEED_ROWS; i++) {
       await p.clock.fastForward(12100);
       if (await p.locator('#again').isVisible()) break;
     }
     await p.clock.fastForward(1200);
     await see('.result');
     assert.match(await p.locator('.total').innerText(), /頂端/);
+    assert.doesNotMatch(await p.locator('.result').innerText(), /連擊/);
     await tap('#again');
     await see('#countdown');
     await tap('[data-action=pause]');

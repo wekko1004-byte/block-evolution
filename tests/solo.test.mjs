@@ -6,6 +6,7 @@ import {
   LEGACY_KEY,
   PROFILE_KEY,
   RUN,
+  SPEED_ROWS,
   best,
   campaignHint,
   campaignPuzzle,
@@ -171,6 +172,35 @@ test('classic lets the player keep placing, without rises, skills, rescues or ch
   assert.equal(g.moves, 150);
 });
 
+test('skills that trigger on refill keep a playable route through the new hand', () => {
+  const p = fresh();
+  p.evoXP = modeXPCap;
+  for (let seed = 1; seed <= 36; seed++) {
+    const g = createGame('evolution', p, 1, Math.imul(seed, 0x9e3779b1));
+    g.runPending = false;
+    for (let hand = 0; hand < 10; hand++) {
+      const route = structuredClone(g.dealPlan);
+      assert.equal(route.length, 3);
+      for (const [j, step] of route.entries()) {
+        // Charge only at the refill boundary so the witnessed route can
+        // be replayed without a later skill changing the remaining pieces.
+        g.runPending = false;
+        g.runSkills =
+          j < 2
+            ? {}
+            : Object.fromEntries(
+                ['light', 'slide', 'gap', 'spin', 'mirror', 'reroll', 'trim', 'forge'].map((id) => [
+                  id,
+                  { level: 4, charge: 100 },
+                ]),
+              );
+        assert.ok(place(g, ...step));
+        assert.ok(!g.ended);
+      }
+    }
+  }
+});
+
 test('classic can occupy the top, but loses immediately on an unplayable remaining piece from round one', () => {
   const g = plain('classic');
   g.b = g.b.map((row, y) => row.map((_, x) => ((x + y) % 2 ? COLORS[1] : null)));
@@ -193,11 +223,102 @@ test('classic can occupy the top, but loses immediately on an unplayable remaini
   assert.equal(g.helpUsed, undefined);
 });
 
+test('only speed gets twelve rows and all are usable after the floor retreats', () => {
+  for (const mode of ['campaign', 'classic', 'evolution']) assert.equal(plain(mode).b.length, 8);
+  const g = plain('speed');
+  assert.equal(g.b.length, 12);
+  assert.equal(playHeight(g.b), 11);
+  g.b = Array.from({ length: SPEED_ROWS }, (_, r) =>
+    Array.from({ length: 8 }, (_, c) => (r < SPEED_ROWS - 2 && (r + c) % 2 ? COLORS[0] : null)),
+  );
+  const square = {
+    s: [
+      [0, 0],
+      [0, 1],
+      [1, 0],
+      [1, 1],
+    ],
+    color: COLORS[1],
+  };
+  g.parts = [square, null, null];
+  assert.ok(hasMove(g));
+  assert.equal(fits(square, SPEED_ROWS - 1, 6, g.b), false);
+  assert.ok(place(g, 0, SPEED_ROWS - 2, 6));
+  assert.equal(g.b[SPEED_ROWS - 1][7], square.color);
+});
+
+test('speed rewards successive clears after the visible combo counter is removed', () => {
+  const g = plain('speed');
+  g.parts = [one, one, one];
+  for (const i of [0, 1, 2]) {
+    g.b[playHeight(g.b) - 1].fill(COLORS[0], 1);
+    const fx = place(g, i, playHeight(g.b) - 1, 0);
+    assert.equal(g.combo, i + 1);
+    assert.equal(fx.gain, 400 + 14 * i);
+    assert.equal(fx.retreat, i === 0 ? 1 : 0);
+  }
+});
+
+test('speed starts at 12 seconds and cannot go below five seconds even at high scores', () => {
+  const g = plain('speed');
+  assert.equal(g.riseMs, 12000);
+  for (let step = 1; step <= 100; step++) {
+    g.b = Array.from({ length: SPEED_ROWS }, () => Array(8).fill(null));
+    g.score = step >= 60 ? 1000000 : 0;
+    risePush(g);
+    assert.equal(g.riseMs, Math.max(5000, 12000 - 310 * step));
+    assert.equal(g.ended, false);
+  }
+  const high = plain('speed');
+  high.score = 1000000;
+  risePush(high);
+  assert.equal(high.riseMs, 5000);
+});
+
+test('opening hands and speed forecasts vary without changing the announced pieces', () => {
+  const opens = new Set();
+  for (let seed = 0; seed < 240; seed++) {
+    const g = createGame('speed', fresh(), 1, Math.imul(seed, 0x9e3779b1));
+    const ids = g.parts.map((p) => p.id);
+    opens.add(ids.sort((a, b) => a - b).join(','));
+    assert.equal(g.dealClears, 1);
+    assert.ok(g.parts.some((part) => part.s.every(([r]) => r === 0)));
+    assert.equal(new Set(ids).size, 3);
+    for (let turn = 0; turn < 10; turn++) {
+      const next = structuredClone(g.nextParts);
+      assert.equal(new Set(next.map((p) => p.id)).size, 3);
+      assert.equal(next.filter((p) => p.s.length === 1).length, 1);
+      assert.ok(next.every((q) => q.id === 0 || !g.parts.some((p) => p.id === q.id)));
+      assert.ok(next.reduce((n, p) => n + p.s.length, 0) <= 11);
+      // Refresh the empty field between hands to isolate the deck.
+      for (let i = 0; i < 3; i++) {
+        g.b = Array.from({ length: SPEED_ROWS }, () => Array(8).fill(null));
+        assert.ok(place(g, i, 0, 0));
+      }
+      assert.deepEqual(g.parts, next);
+    }
+  }
+  assert.equal(opens.size, 12);
+});
+
+test('the initial evolution draft has a scoring and a space option, never a solo resonance', () => {
+  const p = fresh();
+  p.evoXP = modeXPCap;
+  const scoring = new Set(['bonus', 'guard', 'dual', 'heavy']);
+  for (let seed = 0; seed < 256; seed++) {
+    const g = createGame('evolution', p, 1, seed);
+    assert.equal(new Set(g.runOffers).size, 3);
+    assert.ok(!g.runOffers.includes('resonance'));
+    assert.ok(g.runOffers.some((x) => scoring.has(x)));
+    assert.ok(g.runOffers.some((x) => !scoring.has(x)));
+  }
+});
+
 test('a rise into the ceiling never clears a column, awards points or discards a top cell', () => {
   for (const first of [0, 1]) {
     const g = plain('speed');
-    g.b = Array.from({ length: 8 }, () => Array(8).fill(null));
-    for (let r = first; r < 8; r++) g.b[r][4] = COLORS[0];
+    g.b = Array.from({ length: SPEED_ROWS }, () => Array(8).fill(null));
+    for (let r = first; r < SPEED_ROWS; r++) g.b[r][4] = COLORS[0];
     g.score = 1234;
     g.lines = 11;
     g.combo = 3;
@@ -208,7 +329,7 @@ test('a rise into the ceiling never clears a column, awards points or discards a
     assert.equal(g.lines, 11);
     assert.equal(g.combo, 3);
     assert.deepEqual(g.nextParts, old.nextParts);
-    assert.equal(g.b.flat().filter((x) => x === COLORS[0]).length, 8 - first);
+    assert.equal(g.b.flat().filter((x) => x === COLORS[0]).length, SPEED_ROWS - first);
     const end = structuredClone(g);
     assert.ok(risePush(g).lost);
     assert.deepEqual(g, end);
@@ -219,7 +340,7 @@ test('solid speed floor rejects all placement, survives time, and never becomes 
   for (let i = 0; i < 32; i++) {
     const g = createGame('speed', fresh(), 1, Math.imul(i, 0x9e3779b1));
     const forecast = structuredClone(g.nextParts);
-    for (let h = 7; h >= 0; h--) {
+    for (let h = SPEED_ROWS - 1; h >= 0; h--) {
       assert.equal(playHeight(g.b), h);
       assert.equal(full(g.b).n, 0);
       assert.equal(g.score, 0);
@@ -236,7 +357,7 @@ test('solid speed floor rejects all placement, survives time, and never becomes 
       if (h === 0) break;
       const ms = g.riseMs;
       assert.equal(risePush(g).lost, h === 1);
-      assert.ok(g.riseMs <= ms && g.riseMs >= 3600);
+      assert.ok(g.riseMs <= ms && g.riseMs >= 5000);
     }
     assert.equal(g.reason, 'top');
   }
@@ -246,8 +367,8 @@ test('one through four line clears lower exactly the available layers, preservin
   for (const layers of [0, 1, 2, 3, 4])
     for (let n = 1; n <= 4; n++) {
       const g = plain('speed');
-      const height = 8 - layers;
-      g.b = Array.from({ length: 8 }, (_, i) => Array(8).fill(i < height ? null : WALL));
+      const height = SPEED_ROWS - layers;
+      g.b = Array.from({ length: SPEED_ROWS }, (_, i) => Array(8).fill(i < height ? null : WALL));
       for (let y = 0; y < n; y++) g.b[y].fill(COLORS[0], 1);
       // Avoid filling verticals when all playable rows would be filled.
       if (n === height) continue;
@@ -281,7 +402,8 @@ test('one through four line clears lower exactly the available layers, preservin
 test('a manual cross above the floor clears only gems and retreats two layers', () => {
   const g = plain('speed');
   risePush(g);
-  for (let y = 0; y < 6; y++) if (y !== 3) g.b[y][2] = COLORS[2];
+  const height = SPEED_ROWS - 2;
+  for (let y = 0; y < height; y++) if (y !== 3) g.b[y][2] = COLORS[2];
   g.b[3].fill(COLORS[1]);
   g.b[3][2] = null;
   g.parts = [one, one, one];
@@ -291,8 +413,8 @@ test('a manual cross above the floor clears only gems and retreats two layers', 
   assert.deepEqual(fx.cols, [2]);
   assert.equal(fx.n, 2);
   assert.equal(fx.retreat, 2);
-  assert.equal(fx.erased.length, 13);
-  assert.ok(fx.erased.every((id) => id < 48));
+  assert.equal(fx.erased.length, height + 7);
+  assert.ok(fx.erased.every((id) => id < height * 8));
   assert.ok(g.b.flat().every((v) => !v));
 });
 
@@ -302,7 +424,7 @@ test('the preview survives invalid drops, rises and retreats, then becomes the e
     const preview = structuredClone(g.nextParts);
     assert.equal(preview.length, 3);
     const before = structuredClone(g);
-    assert.equal(place(g, 0, 7, 0), null);
+    assert.equal(place(g, 0, SPEED_ROWS - 1, 0), null);
     assert.deepEqual(g, before);
     const rise = i % 3;
     for (let j = 0; j < rise; j++) risePush(g);
@@ -316,13 +438,15 @@ test('the preview survives invalid drops, rises and retreats, then becomes the e
     assert.equal(g.round, 2);
     assert.deepEqual(g.parts, preview);
     assert.notEqual(g.nextParts, g.parts);
-    assert.equal(playHeight(g.b), 7 - rise + 1);
+    assert.equal(playHeight(g.b), SPEED_ROWS - rise);
   }
 });
 
 test('speed relief uses a spent slot without replacing a held or announced piece', () => {
   const g = plain('speed');
-  g.b = g.b.map((row, r) => (r === 7 ? row : row.map((_, c) => (r > 1 && (r + c) % 2 ? COLORS[0] : null))));
+  g.b = g.b.map((row, r) =>
+    r === SPEED_ROWS - 1 ? row : row.map((_, c) => (r > 1 && (r + c) % 2 ? COLORS[0] : null)),
+  );
   const large = {
     id: 28,
     s: Array.from({ length: 9 }, (_, i) => [Math.floor(i / 3), i % 3]),

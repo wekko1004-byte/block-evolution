@@ -53,7 +53,7 @@ try {
         else
           g.parts.forEach((p, i) => {
             if (!p) return;
-            for (let r = 7; r >= 0; r--)
+            for (let r = g.b.length - 1; r >= 0; r--)
               for (let c = 0; c < 8; c++)
                 if (fits(p, r, c, g.b)) {
                   const b = g.b.map((row) => row.slice());

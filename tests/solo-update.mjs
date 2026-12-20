@@ -6,9 +6,9 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { extname } from 'node:path';
 import assert from 'node:assert/strict';
-import { PROFILE_KEY } from '../public/solo.js';
+import { PROFILE_KEY, SPEED_ROWS } from '../public/solo.js';
 
-const old = 'd0f48d0';
+const old = process.env.FROM_SPEED_VERSION ? '16f97e7' : 'd0f48d0';
 const mime = {
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -50,9 +50,12 @@ async function run(engine) {
     const tap = (sel) => page.locator(sel).first().tap();
     await page.goto(origin + '/?offline');
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
-    assert.match(await page.locator('[data-mode=classic]').innerText(), /步步上升/);
+    assert.match(
+      await page.locator('[data-mode=classic]').innerText(),
+      old === '16f97e7' ? /自在消線/ : /步步上升/,
+    );
     await tap('[data-mode=classic]');
-    await page.locator('#countdown').waitFor();
+    await page.locator(old === '16f97e7' ? '.be-grid' : '#countdown').waitFor();
     await tap('[data-slot="0"]');
     await page.locator('.be-stage').tap();
     await page.waitForFunction(() => Number(document.querySelector('#score').textContent) > 0);
@@ -85,6 +88,9 @@ async function run(engine) {
     await page.reload();
     await tap('[data-mode=speed]');
     assert.equal(await page.locator('.next-hand canvas').count(), 3);
+    assert.equal(await page.locator('#combo').count(), 0);
+    const grid = await page.locator('.be-stage').boundingBox();
+    assert.equal(Math.round((grid.height * 8) / grid.width), SPEED_ROWS);
     assert.deepEqual(errs, []);
     console.log(
       engine.name(),

@@ -1,6 +1,6 @@
 # 方塊進化 V40 試玩驗收摘要
 
-> 本頁記錄初版試玩站 `d0f48d0`。經典與極速已有更新，請見[最新規則和驗收](two-modes.md)。
+> 本頁記錄初版試玩站 `d0f48d0`。請見[最新五模式平衡與極速改版](balance-v40.md)。
 
 **[V40 試玩網址](https://block-evolution-v40.onrender.com/)** · [公開站 WSS、檔案比對及限制](release.md)
 

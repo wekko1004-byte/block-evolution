@@ -1802,3 +1802,109 @@ body[data-scene='speed'] #status.urgent {
     width: 26px;
   }
 }
+
+/* Speed keeps the score in the control row, leaving height for the field. */
+body[data-scene='speed'] .playing {
+  gap: clamp(4px, 0.75vh, 8px);
+}
+body[data-scene='speed'] .playing #status {
+  min-height: 0;
+  padding-block: clamp(5px, 0.8vh, 8px);
+  border-radius: 14px;
+}
+body[data-scene='speed'] .next-hand > span {
+  height: clamp(33px, 5vh, 44px);
+}
+body[data-scene='speed'] .next-hand canvas {
+  max-height: clamp(30px, 4.7vh, 41px);
+}
+.playing header h2.race-score {
+  font-family: -apple-system, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  justify-content: center;
+  gap: clamp(10px, 4vw, 22px);
+  white-space: nowrap;
+  line-height: 1;
+}
+.race-score span,
+.race-score small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.race-score strong {
+  font-size: clamp(23px, 7vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.race-score small {
+  color: #ffdc8c;
+  font-size: clamp(13px, 4vw, 17px);
+}
+.race-score strong[data-long] {
+  font-size: clamp(18px, 5.5vw, 24px);
+}
+.race-score b[data-long] {
+  font-size: clamp(12px, 3.6vw, 15px);
+}
+body[data-scene='speed'] #note {
+  min-height: 16px;
+  font-size: clamp(12px, 3.5vw, 14px);
+}
+@media (max-height: 755px) and (orientation: portrait) {
+  body[data-scene='speed'] #app {
+    padding-block: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-bottom));
+  }
+  body[data-scene='speed'] .playing {
+    gap: 3px;
+  }
+  body[data-scene='speed'] .playing header {
+    height: 44px;
+  }
+  body[data-scene='speed'] .playing #status {
+    padding-block: 3px;
+  }
+}
+@media (max-height: 530px) and (min-width: 535px) {
+  /* In landscape the hand uses the free space under the controls.
+     Keep it inside the same input surface to preserve capture while dragging. */
+  body[data-scene='speed'] .playing {
+    --controls-width: clamp(242px, 47vw, 350px);
+    --controls-gap: 12px;
+    --side-tray: clamp(55px, 24vh, 96px);
+    grid-template-columns: var(--controls-width) minmax(0, 1fr);
+    grid-template-rows: 1fr auto 1fr var(--side-tray);
+    column-gap: var(--controls-gap);
+  }
+  body[data-scene='speed'] #table .be-unit {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+  body[data-scene='speed'] #table .be-unit::before,
+  body[data-scene='speed'] #table .be-unit::after {
+    display: none;
+  }
+  body[data-scene='speed'] #table .be-field,
+  body[data-scene='speed'] #table .be-banner {
+    left: calc((100% - var(--be-size)) / 2);
+    width: var(--be-size);
+  }
+  body[data-scene='speed'] #table .be-tray {
+    width: var(--controls-width);
+    height: var(--side-tray);
+    left: calc(0px - var(--controls-width) - var(--controls-gap));
+  }
+  .playing header h2.race-score {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .race-score strong {
+    font-size: 22px;
+  }
+  .race-score small {
+    font-size: 13px;
+  }
+}

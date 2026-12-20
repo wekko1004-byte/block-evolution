@@ -102,7 +102,7 @@ async function test(engine) {
             let highest = -1;
             g.parts.forEach((part, i) => {
               if (!part) return;
-              for (let r = 7; r >= 0; r--)
+              for (let r = g.b.length - 1; r >= 0; r--)
                 for (let c = 0; c < 8; c++)
                   if (fits(part, r, c, g.b)) {
                     const b = g.b.map((row) => row.slice());

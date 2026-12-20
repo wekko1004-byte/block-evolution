@@ -2,7 +2,7 @@
 // preview must count exactly the same lines above the supports.
 export const WALL = 'wall';
 export function playHeight(b) {
-  let height = 8;
+  let height = b.length;
   while (height && b[height - 1][0] === WALL) height--;
   return height;
 }

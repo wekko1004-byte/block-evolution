@@ -201,17 +201,19 @@ export function dropPoint(gridOrRect, part, r, c, touch = false) {
 }
 
 function fits(b, part, r, c) {
-  return part.s.every(([y, x]) => r + y >= 0 && c + x >= 0 && r + y < 8 && c + x < 8 && !b[r + y][c + x]);
+  return part.s.every(
+    ([y, x]) => r + y >= 0 && c + x >= 0 && r + y < b.length && c + x < 8 && !b[r + y][c + x],
+  );
 }
 
 // Hysteresis keeps a hand steady at a seam. Nearby free alternatives must be
 // genuinely close to the pointer, so dropping on an occupied cell is harmless.
 function snap(b, part, h, w, y, x, previous) {
-  const r = clamp(Math.round(y), 0, 8 - h),
+  const r = clamp(Math.round(y), 0, b.length - h),
     c = clamp(Math.round(x), 0, 8 - w);
-  if (y < -0.76 || x < -0.76 || y > 8 - h + 0.76 || x > 8 - w + 0.76)
+  if (y < -0.76 || x < -0.76 || y > b.length - h + 0.76 || x > 8 - w + 0.76)
     return { valid: false, r: Math.round(y), c: Math.round(x) };
-  const yy = clamp(y, 0, 8 - h),
+  const yy = clamp(y, 0, b.length - h),
     xx = clamp(x, 0, 8 - w);
   if (
     previous?.valid &&
@@ -337,16 +339,25 @@ function plate(latched) {
 function drawField(ctx, b, targets, heat, previous) {
   // Work in cells, not physical pixels. Static layer never repaints on a drag.
   ctx.imageSmoothingQuality = 'high';
-  const backdrop = gradient(ctx, 1, 0, 7, 8, '#0a1c34', '#08162a');
+  const backdrop = gradient(ctx, 1, 0, 7, b.length, '#0a1c34', '#08162a');
   if (!previous) {
     ctx.fillStyle = backdrop;
-    ctx.fillRect(0, 0, 8, 8);
+    ctx.fillRect(0, 0, 8, b.length);
   }
-  const pocket = gradient(ctx, 1, 0, 7, 8, ['#1a3452', '#1f3d57', '#28405a'][heat], '#142b47', '#152b46');
-  const lips = Array.from({ length: 8 }, (_, r) =>
+  const pocket = gradient(
+    ctx,
+    1,
+    0,
+    7,
+    b.length,
+    ['#1a3452', '#1f3d57', '#28405a'][heat],
+    '#142b47',
+    '#152b46',
+  );
+  const lips = Array.from({ length: b.length }, (_, r) =>
     gradient(ctx, 0, r, 0, r + 1, '#01122e52', '#071e350a', '#ffffff04', '#8bb7ed14'),
   );
-  for (let r = 0; r < 8; r++)
+  for (let r = 0; r < b.length; r++)
     for (let c = 0; c < 8; c++) {
       const v = b[r][c],
         marked = targets.has(r * 8 + c);
@@ -392,7 +403,7 @@ function drawPreview(ctx, part, preview) {
   for (const [y, x] of part.s) {
     const col = c + x,
       row = r + y;
-    if (row < 0 || row >= 8 || col < 0 || col >= 8) continue;
+    if (row < 0 || row >= preview.rowCount || col < 0 || col >= 8) continue;
     rounded(ctx, col + 0.045, row + 0.045, 0.91, 0.91, 0.145);
     if (valid) {
       ctx.globalAlpha = hint ? 0.5 : 0.78;
@@ -456,7 +467,7 @@ const template = `
   <div class="be-unit">
     <div class="be-field">
       <div class="be-stage">
-        <canvas class="be-grid" aria-label="八乘八棋盤" role="img" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter Escape" tabindex="-1"></canvas>
+        <canvas class="be-grid" role="img" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter Escape" tabindex="-1"></canvas>
         <canvas class="be-fx" aria-hidden="true"></canvas>
       </div>
     </div>
@@ -480,6 +491,9 @@ export class Board {
     this.field = el('field');
     this.stage = el('stage');
     this.canvas = el('grid');
+    this.rows = options.rows ?? 8;
+    this.gridLabel = '棋盤，橫向 8 格，縱向 ' + this.rows + ' 格';
+    this.canvas.setAttribute('aria-label', this.gridLabel);
     this.overlay = el('fx');
     this.banner = el('banner');
     this.hand = el('tray');
@@ -554,32 +568,42 @@ export class Board {
     if (this.pointer && (width !== this.hostWidth || height !== this.hostHeight)) this.cancel();
     this.hostWidth = width;
     this.hostHeight = height;
-    const estimate = Math.min(width, height / 1.335);
-    const gap = clamp(Math.round(estimate * 0.061), 16, 28);
-    const hand = clamp(Math.round(estimate * 0.274), 52, 122);
-    const size = Math.max(8, Math.floor(Math.min(width, height - gap - hand)));
-    const pad = Math.max(2, Math.round(size * 0.022));
+    const aspect = this.rows / 8;
+    const compact = this.rows > 8 && height < width * (aspect + 0.335);
+    const estimate = Math.min(width, height / (aspect + (compact ? 0.28 : 0.335)));
+    const gap = clamp(Math.round(estimate * (compact ? 0.05 : 0.061)), compact ? 14 : 16, 28);
+    const hand = clamp(Math.round(estimate * (compact ? 0.23 : 0.274)), 52, 122);
+    // A side tray frees the full height except for the space needed to
+    // touch the last row with the piece lifted above the finger.
+    const side = !!getComputedStyle(this.host).getPropertyValue('--side-tray');
+    const available = side ? height - lift(Math.min(width / 8, height / this.rows)) - 6 : height - gap - hand;
+    const pad = Math.max(2, Math.round(Math.min(width, available / aspect) * 0.022));
+    // Only the interior grid grows. Padding remains uniform and every cell
+    // stays square, so drawing, taps and lifted drags use the same scale.
+    const size = Math.max(8, Math.floor(Math.min(width, (available - 2 * pad) / aspect + 2 * pad)));
+    const fieldHeight = (size - 2 * pad) * aspect + 2 * pad;
     const ratio = Math.min(window.devicePixelRatio || 1, this.economy ? 1.65 : 2.25);
-    const key = [size, gap, hand, ratio].join(',');
+    const key = [side, size, pad, gap, hand, ratio].join(',');
     if (key === this.sizeKey) return;
 
     this.cancel();
     this.sizeKey = key;
     this.size = size;
-    this.trayHeight = hand;
+    this.trayHeight = side ? this.hand.clientHeight : hand;
+    this.trayWidth = side ? this.hand.clientWidth : size;
     this.step = (size - 2 * pad) / 8;
     this.ratio = ratio;
-    for (const [name, value] of Object.entries({ size, gap, hand, padding: pad })) {
+    for (const [name, value] of Object.entries({ size, height: fieldHeight, gap, hand, padding: pad })) {
       this.unit.style.setProperty('--be-' + name, value + 'px');
     }
-    this.base = sizeCanvas(this.canvas, this.step * 8, this.step * 8, ratio, 8, 8);
+    this.base = sizeCanvas(this.canvas, this.step * 8, this.step * this.rows, ratio, 8, this.rows);
     this.fx = sizeCanvas(
       this.overlay,
       this.step * 8,
-      this.step * 8,
+      this.step * this.rows,
       Math.min(ratio, this.economy ? 1.25 : 1.8),
       8,
-      8,
+      this.rows,
     );
     if (this.state) {
       drawField(this.base, this.state.b, this.state.targets, this.heat);
@@ -633,7 +657,11 @@ export class Board {
     if (!this.size) return;
     if (!part) return;
     const { h, w } = dimensions(part);
-    const step = Math.min(this.step * 0.585, (this.size * 0.287) / w, (this.trayHeight * 0.8) / h);
+    const step = Math.min(
+      this.trayWidth === this.size ? this.step * 0.585 : Math.min(this.step * 0.8, this.trayWidth * 0.07),
+      (this.trayWidth * 0.287) / w,
+      (this.trayHeight * 0.8) / h,
+    );
     drawPart(canvas, part, this.ratio, step);
     canvas.style.width = step * w + 'px';
     canvas.style.height = step * h + 'px';
@@ -682,7 +710,7 @@ export class Board {
   showPreview(i, point, hint = false) {
     const { r, c, valid } = point;
     const lines = valid ? complete(compose(this.state.b, this.state.parts[i], r, c)) : { rows: [], cols: [] };
-    this.preview = { i, r, c, hint, valid, height: playHeight(this.state.b), ...lines };
+    this.preview = { i, r, c, hint, valid, rowCount: this.rows, height: playHeight(this.state.b), ...lines };
     if (this.selected != null) {
       this.canvas.setAttribute(
         'aria-label',
@@ -701,7 +729,7 @@ export class Board {
     if (!this.preview) return;
     if (this.preview.hint) this.slots[this.preview.i].classList.remove('is-selected');
     this.preview = null;
-    this.canvas.setAttribute('aria-label', '八乘八棋盤');
+    this.canvas.setAttribute('aria-label', this.gridLabel);
     this.renderOverlay();
   }
 
@@ -825,7 +853,7 @@ export class Board {
         col += weight * (point.c - rawX);
         row += weight * (point.r - rawY);
         opacity = '.29';
-      } else if (point && point.r < 8 && point.c < 8 && point.r + h > 0 && point.c + w > 0) {
+      } else if (point && point.r < this.rows && point.c < 8 && point.r + h > 0 && point.c + w > 0) {
         opacity = '.56';
       }
       const left = rect.left - unit.left + col * step;
@@ -930,7 +958,7 @@ export class Board {
     this.options.onPick?.(i);
     let r = 0,
       c = 0;
-    for (let j = 0; j < 64; j++)
+    for (let j = 0; j < this.rows * 8; j++)
       if (fits(this.state.b, p, j >> 3, j % 8)) {
         r = j >> 3;
         c = j % 8;
@@ -955,7 +983,7 @@ export class Board {
     const offset = moves[event.key];
     if (offset) {
       event.preventDefault();
-      const r = clamp(q.r + offset[0], 0, 8 - h),
+      const r = clamp(q.r + offset[0], 0, this.rows - h),
         c = clamp(q.c + offset[1], 0, 8 - w);
       this.showPreview(i, { r, c, valid: fits(this.state.b, p, r, c) });
     } else if (event.key === ' ' || event.key === 'Enter') {
@@ -1037,7 +1065,7 @@ export class Board {
     }
     if (fx.rise || fx.retreat) {
       this.riseAnim?.cancel();
-      const offset = fx.retreat ? -Math.min(25, 12.5 * fx.retreat) : 10;
+      const offset = (fx.retreat ? -100 * Math.min(2, fx.retreat) : 80) / this.rows;
       this.riseAnim = this.canvas.animate?.(
         [
           { transform: 'translateY(' + offset + '%)' },
@@ -1056,7 +1084,7 @@ export class Board {
     const combo = this.state.combo;
     this.banner.textContent = label;
     const gain = document.createElement('strong');
-    if (fx.n && combo > 1) {
+    if (fx.n && combo > 1 && !this.options.hideCombo) {
       const chain = document.createElement('b');
       chain.textContent = 'COMBO ×' + combo;
       this.banner.append(chain);
@@ -1100,7 +1128,7 @@ export class Board {
           this.economy = true;
           this.host.classList.add('be-economy');
           if (this.groups.length > 2) this.groups.shift();
-          this.fx = sizeCanvas(this.overlay, this.step * 8, this.step * 8, 1, 8, 8);
+          this.fx = sizeCanvas(this.overlay, this.step * 8, this.step * this.rows, 1, 8, this.rows);
           this.groups.forEach((group) => {
             group.shards.length = Math.min(24, group.shards.length);
           });
@@ -1117,7 +1145,7 @@ export class Board {
   renderOverlay(now = performance.now()) {
     if (!this.fx || (!this.hasOverlay && !this.preview && !this.groups.length)) return;
     this.lastFxDraw = now;
-    this.fx.clearRect(0, 0, 8, 8);
+    this.fx.clearRect(0, 0, 8, this.rows);
     const ctx = this.fx;
     for (let i = this.groups.length - 1; i >= 0; i--) {
       const group = this.groups[i];
@@ -1150,7 +1178,7 @@ function makeBurst(previous, state, fx, quiet, economy) {
   let filled = placed.length ? compose(previous.b, part, fx.r, fx.c) : previous.b;
   if (n && !placed.length && fx.rise) {
     // Only clearable rows (e.g. arena garbage) can have a rise effect with hits.
-    filled = [...previous.b.slice(1), previous.riseNext || state.b[7]];
+    filled = [...previous.b.slice(1), previous.riseNext || state.b[state.b.length - 1]];
   }
   const height = playHeight(filled);
   const full = n ? complete(filled) : { rows: [], cols: [] };
@@ -1182,7 +1210,7 @@ function makeBurst(previous, state, fx, quiet, economy) {
   for (const id of ids) {
     const r = id >> 3,
       c = id % 8;
-    if (r < 0 || c < 0 || r >= 8 || c >= 8) continue;
+    if (r < 0 || c < 0 || r >= filled.length || c >= 8) continue;
     const skin = skinIndex(filled[r][c] || part?.color);
     const delay = quiet ? 0 : Math.hypot(c + 0.5 - x, r + 0.5 - y) * (n >= 4 ? 25 : n === 1 ? 11 : 16);
     const special = !rows.includes(r) && !cols.includes(c);
@@ -1232,6 +1260,7 @@ function makeBurst(previous, state, fx, quiet, economy) {
     land,
     shards,
     height,
+    rowCount: filled.length,
     rise: fx.rise,
   };
 }
@@ -1300,7 +1329,7 @@ function paintBurst(ctx, g, ms, alpha, quiet, economy) {
     for (const cell of cells) ctx.fillRect(cell.c + 0.05, cell.r + 0.05, 0.9, 0.9);
     ctx.fillStyle = '#c4f5ff';
     for (const cell of land) ctx.fillRect(cell.c + 0.05, cell.r + 0.05, 0.9, 0.9);
-    if (g.rise) ctx.fillRect(0, 7, 8, 1);
+    if (g.rise) ctx.fillRect(0, g.rowCount - 1, 8, 1);
     ctx.restore();
     return;
   }
@@ -1323,7 +1352,7 @@ function paintBurst(ctx, g, ms, alpha, quiet, economy) {
   if (g.rise && ms < 190) {
     ctx.fillStyle = '#ffc781';
     ctx.globalAlpha = alpha * 0.25 * (1 - ms / 190);
-    ctx.fillRect(0, 7, 8, 1);
+    ctx.fillRect(0, g.rowCount - 1, 8, 1);
   }
   for (const cell of cells) {
     const t = (ms - cell.delay) / 137;

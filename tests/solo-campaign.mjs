@@ -287,12 +287,91 @@ function build() {
     used.add(best[0].join(','));
     book.push(best);
   }
+  saveBook(retune(book));
+}
+
+// Keep the same level number, layout, targets and goal. Only substitute a
+// repeated or second oversized piece when a different hand can be proved
+// at the same minimum depth with comparable opening options.
+function retune(book) {
+  return book.map((row, index) => {
+    const [M, ids, , goal, kind, targets] = row;
+    const large = (id) => shapes[id].length >= 6;
+    if (new Set(ids).size === 3 && ids.filter(large).length <= 1) return row;
+    const solve = (hand) =>
+      difficulty(
+        M,
+        hand.map((id) => ({ id, s: shapes[id] })),
+        goal,
+        kind,
+        targets,
+      );
+    const ref = solve(ids);
+    let best = row,
+      cost = Infinity;
+    for (const [slot, old] of ids.entries()) {
+      if (ids.indexOf(old) === ids.lastIndexOf(old) && !large(old)) continue;
+      const seen = new Set(ids);
+      for (let id = 1; id < shapes.length; id++) {
+        if (seen.has(id) || Math.abs(shapes[id].length - shapes[old].length) > 2) continue;
+        const hand = ids.slice();
+        hand[slot] = id;
+        if (hand.filter(large).length > 1) continue;
+        const next = solve(hand);
+        if (!next.wins || next.shortest !== ref.shortest || (ref.direct > 0 && !next.direct)) continue;
+        const delta =
+          Math.abs(next.fraction - ref.fraction) * 18 +
+          Math.abs(next.direct - ref.direct) * 2 +
+          Math.abs(shapes[id].length - shapes[old].length) * 0.25;
+        if (delta < cost && delta <= 2.5) {
+          cost = delta;
+          best = row.slice();
+          best[1] = hand;
+          best[2] = next.solution;
+        }
+      }
+    }
+    // A repeated shape can be essential to the original proof. Search
+    // combinations of equal or similar total area if a single swap failed.
+    if (best === row || new Set(best[1]).size < 3) {
+      const area = (hand) => hand.reduce((n, id) => n + shapes[id].length, 0);
+      const initial = area(ids);
+      const tried = new Set();
+      for (const keep of new Set(ids))
+        for (let a = 1; a < shapes.length; a++)
+          for (let b = a + 1; b < shapes.length; b++) {
+            if (a === keep || b === keep) continue;
+            const hand = [keep, a, b].sort((a, b) => a - b);
+            const tiles = Math.abs(area(hand) - initial);
+            const signature = hand.join(',');
+            if (tiles > 2 || hand.filter(large).length > 1 || tried.has(signature)) continue;
+            tried.add(signature);
+            const next = solve(hand);
+            if (!next.wins || next.shortest !== ref.shortest || (ref.direct > 0 && !next.direct)) continue;
+            const delta =
+              Math.abs(next.fraction - ref.fraction) * 10 +
+              Math.abs(next.direct - ref.direct) * 2 +
+              tiles * 0.2;
+            if (delta < cost && delta <= 3) {
+              cost = delta;
+              best = row.slice();
+              best[1] = hand;
+              best[2] = next.solution;
+            }
+          }
+    }
+    if (best !== row) console.log('rebalanced', index + 1, ids, 'to', best[1]);
+    return best;
+  });
+}
+function saveBook(book) {
   const head = readFileSync(source, 'utf8').split('const BOOK = [')[0];
   const lines = book.map((row) => '  ' + JSON.stringify(row) + ',').join('\n');
   writeFileSync(source, head + 'const BOOK = [\n' + lines + '\n];\n');
 }
 
 if (process.argv[2] === '--build') build();
+if (process.argv[2] === '--retune') saveBook(retune(table()));
 const {
   createGame,
   place,

@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { chromium, webkit } from 'playwright';
+import { SPEED_ROWS } from '../public/solo.js';
 import { createService } from '../server/index.js';
 
 const remote = process.env.PREVIEW_ORIGIN?.replace(/\/$/, '');
@@ -70,7 +71,7 @@ async function check(engine) {
         let best = -Infinity;
         for (const [i, part] of g.parts.entries()) {
           if (!part) continue;
-          for (let r = 0; r < 8; r++)
+          for (let r = 0; r < g.b.length; r++)
             for (let c = 0; c < 8; c++) {
               if (!window.canFit(part, r, c, g.b)) continue;
               const b = g.b.map((row) => row.slice());
@@ -122,7 +123,7 @@ async function check(engine) {
       await p.evaluate(async () => {
         for (let f = 0; f < 4; f++) await new Promise(requestAnimationFrame);
       });
-      await fit('.be-grid,.be-tray button,#note,.playing header,.scoreboard');
+      await fit('.be-grid,.be-tray button,#note,.playing header,.scoreboard,.race-score');
       if (mode === 'speed') {
         await fit('#countdown,.incoming,.next-hand,.next-hand>span,.next-hand canvas');
         await p.evaluate(() => {
@@ -172,7 +173,8 @@ async function check(engine) {
     await tap('[data-mode=speed]');
     await p.locator('.next-hand').waitFor();
     const before = await view();
-    assert.equal(before.height, 7);
+    assert.equal(before.height, SPEED_ROWS - 1);
+    assert.equal(await p.locator('#combo,.scoreboard').count(), 0);
     assert.equal(before.faces.length, 3);
     assert.equal(before.next.length, 3);
     await tap('[data-action=pause]');
@@ -185,7 +187,7 @@ async function check(engine) {
     await p.waitForFunction(() => game.riseCount === 1, null, { timeout: 18000 });
     info.firstRiseAfterResume = (Date.now() - since) / 1000;
     const raised = await view();
-    assert.equal(raised.height, 6);
+    assert.equal(raised.height, SPEED_ROWS - 2);
     assert.equal(raised.score, 0);
     assert.equal(raised.lines, 0);
     assert.deepEqual(raised.parts, before.parts);
@@ -202,7 +204,7 @@ async function check(engine) {
     await p.waitForTimeout(375);
     const after = await view();
     assert.ok(after.lines >= 1);
-    assert.equal(after.height, Math.min(8, raised.height + after.lines));
+    assert.equal(after.height, Math.min(SPEED_ROWS, raised.height + after.lines));
     assert.deepEqual(after.parts, before.next);
     assert.deepEqual(after.slots, before.faces);
     info.speed = {
@@ -220,6 +222,7 @@ async function check(engine) {
     await tap('#quit');
     await tap('[data-mode=classic]');
     assert.equal(await p.locator('#status,#countdown,.next-hand,#runInfo').count(), 0);
+    assert.equal(await p.locator('#combo').count(), 1);
     await checkSizes('classic');
     for (let hand = 0; hand < 12; hand++) {
       const plan = (await view()).plan;

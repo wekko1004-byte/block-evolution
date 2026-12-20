@@ -53,19 +53,30 @@ export function playSolo(host, mode, level, ui) {
   host.innerHTML = `<section class="playing">
   <header class="row">
    ${tool('pause', '暫停遊戲')}
-   <h2>${icon(mode, 23)}${puzzle ? '第 ' + level + ' 關' : title}</h2>
+   ${
+     speed
+       ? `<h2 class="race-score"><span>${icon('speed', 21)}<strong id="score">0</strong></span>
+     <small>${icon('crown', 15)}<b id="high"></b></small></h2>`
+       : `<h2>${icon(mode, 23)}${puzzle ? '第 ' + level + ' 關' : title}</h2>`
+   }
    ${puzzle ? tool('hint', '提示') : tool('options', '設定', 'settings')}
   </header>
-  <div class="scoreboard">
+  ${
+    speed
+      ? ''
+      : `<div class="scoreboard">
    <div><small>${icon('crown', 17)}${puzzle ? '本關最佳' : '最佳'}</small><b id="high"></b></div>
    <div class="score"><small>得分</small><strong id="score">0</strong></div>
    <div><small>連擊</small><b id="combo">× 0</b></div>
-  </div>
+  </div>`
+  }
   ${mode === 'classic' ? '' : '<div id="status" class="panel"></div>'}
   <div id="table"></div>
   <div id="note" role="status"></div>
  </section>`;
   const board = new Board($('table'), {
+    rows: g.b.length,
+    hideCombo: speed,
     onPick: () => notify('pick'),
     onMove: move,
     onCancel: () => sound.play('return'),
@@ -109,7 +120,7 @@ export function playSolo(host, mode, level, ui) {
       $('note').classList.toggle('danger', danger);
       if (danger) note('即將觸頂！請在上升前消線');
       else if (g.helpUsed === g.moves) note('卡手了，已在空位補一格');
-      else if (height < 8) note('障礙 ' + (8 - height) + ' 層　·　每消一線退一層');
+      else if (height < g.b.length) note('障礙 ' + (g.b.length - height) + ' 層　·　每消一線退一層');
       else note('障礙已清空　·　已消除 ' + num(g.lines) + ' 線');
     } else if (!g.moves) note('拖曳方塊，填滿橫線或直線');
     else note('已消除 ' + num(g.lines) + ' 線');
@@ -121,7 +132,14 @@ export function playSolo(host, mode, level, ui) {
     write('score', num(g.score));
     $('high').toggleAttribute('data-long', Math.max(g.score, high) >= 100000);
     $('score').toggleAttribute('data-long', g.score >= 100000);
-    write('combo', '× ' + g.combo);
+    if (speed) {
+      $('score')
+        .closest('h2')
+        .setAttribute(
+          'aria-label',
+          '極速模式，得分 ' + num(g.score) + '，最佳 ' + num(Math.max(g.score, high)),
+        );
+    } else write('combo', '× ' + g.combo);
     if (fx?.gain && !reduced()) {
       pulse?.cancel();
       pulse = $('score').animate(
@@ -159,7 +177,7 @@ export function playSolo(host, mode, level, ui) {
     defaultNote();
     if (fx?.auto?.length) note(fx.auto.map((a) => runDef(a.id).name).join('、') + ' 發動', 1750);
     if (fx?.retreat && !g.ended && !$('note').classList.contains('danger'))
-      note('退下 ' + fx.retreat + ' 層　·　剩餘 ' + (8 - playHeight(g.b)) + ' 層', 1050);
+      note('退下 ' + fx.retreat + ' 層　·　剩餘 ' + (g.b.length - playHeight(g.b)) + ' 層', 1050);
     if (g.ended) finish();
     else if (g.runPending) choice();
   }
@@ -248,7 +266,7 @@ export function playSolo(host, mode, level, ui) {
     const back = () => pause();
     modal(
       `<div class="row sheet-head"><h2>已暫停</h2>${tool('close', '繼續遊戲')}</div>
-    <div class="stats panel">${label(g.score, '得分')}${label(g.lines, '消除線數')}${label(g.maxCombo, '最高連擊')}</div>
+    <div class="stats panel">${label(g.score, '得分')}${label(g.lines, '消除線數')}${speed ? label(g.moves, '放置次數') : label(g.maxCombo, '最高連擊')}</div>
     <div class="stack"><button id="resume" class="primary">${icon('play', 19)}繼續遊戲</button>
     ${evo ? '<button class="secondary" id="skillsNow">本局技能</button>' : ''}
     <button class="secondary" id="prefs">${icon('settings', 19)}設定</button>
@@ -340,7 +358,7 @@ export function playSolo(host, mode, level, ui) {
         `<div class="mode-banner" style="--pos:${index * 25}%"><small>${puzzle ? '第 ' + level + ' 關' : title}</small><h2>${heading}</h2></div>
     <div class="total"><strong>${num(g.score)}</strong>
     <div>${evo ? '<b>+' + num(earned) + ' EXP</b>　' : ''}${!won && !voluntary ? endReason[g.reason] || '本局結算' : record ? '刷新最佳紀錄' : '最佳 ' + num(Math.max(high, g.score))}</div></div>
-    <div class="stats">${label(g.lines, '消除線數')}${label(g.maxCombo, '最高連擊')}${evo ? label(g.used, '技能施放') : speed ? label(g.riseCount, '上升層數') : label(g.moves, '使用步數')}</div>
+    <div class="stats">${label(g.lines, '消除線數')}${speed ? label(g.moves, '放置次數') : label(g.maxCombo, '最高連擊')}${evo ? label(g.used, '技能施放') : speed ? label(g.riseCount, '上升層數') : label(g.moves, '使用步數')}</div>
     ${
       evo
         ? `<div class="info-box">${after.level > before.level ? '<b class="level-up">等級提升　Lv. ' + before.level + ' → ' + after.level + '</b>' : ''}${progress(after)}

@@ -1,21 +1,21 @@
 # 方塊進化 V40
 
-**[手機直接試玩](https://block-evolution-v40.onrender.com/)** · [公開站連線紀錄](docs/release.md) · [五模式驗收](docs/acceptance.md)
+**[手機直接試玩](https://block-evolution-v40.onrender.com/)** · [公開站連線紀錄](docs/release.md) · [最新平衡驗收](docs/balance-v40.md)
 
 這是隔離試玩分支 `preview/v40`。原版仍在 `main`，開發前另有 [V30 備份分支](https://github.com/wekko1004-byte/block-evolution/tree/backup/v30-before-v40) 和原始提交 [8bf3a4f](https://github.com/wekko1004-byte/block-evolution/commit/8bf3a4f95ab8b519f69df580fccf49c28f6d658b)。
 
-[經典與極速最新規則和測試](docs/two-modes.md)
+[五模式發牌平衡、極速 12 排與 5 秒升層實測](docs/balance-v40.md)
 
 ## 玩法
 
-把方塊拖入 8 × 8 棋盤，拼滿整行或整列消除。可先點手牌再點落點。鍵盤用 Tab 選牌，Enter 拿取或放下，方向鍵移動，Esc 取消或暫停。手牌抬起時會預覽即將消除的線。
+極速使用 8 欄 × 12 排，其餘模式為 8 × 8。把方塊拖入棋盤，拼滿整行或整列消除。可先點手牌再點落點。鍵盤用 Tab 選牌，Enter 拿取或放下，方向鍵移動，Esc 取消或暫停。手牌抬起時會預覽即將消除的線。
 
 | 模式 | 規則 |
 | --- | --- |
 | 進化模式 | 開局與局內升級三選一。17 種技能會充能自動施放，結算累積永久經驗與各技能熟練度 |
 | 經典模式 | 自由放置、消線與連擊。不限時，手上所有方塊都放不下時結束 |
 | 競技對戰 | 兩位玩家在不同裝置進入「尋找對手」。採同牌序，三分鐘決勝，平手再打 30 秒。人數不足時會持續等待，可取消 |
-| 極速模式 | 倒數從 12 秒逐漸縮至 3.6 秒。每次升一層鎖格，每消一線退一層，升到頂端判負。上方預告下一組三塊 |
+| 極速模式 | 開局 12 秒，最快每 5 秒升一層。鎖格不能放牌，每消一線退一層，升到頂端判負。上方預告下一組三塊 |
 | 解謎冒險 | 十章共 300 關，有消線、標記、十字、多消、連消、清空六種目標。燈泡會依目前棋盤提供下一步 |
 
 ### 存檔
@@ -65,7 +65,7 @@ npm run test:paced
 
 完整瀏覽器測試含正常 180 秒計時與延長賽，需保留執行時間。只做網路操作抽查可用 `npm run test:quick`。另有以正常節奏遊玩的長局測試 `npm run test:paced`。存檔遷移測試與 V30 對照測試需要 Git 歷史。測試預設使用隔離的本機服務，沒有在公開配對池啟動常駐機器人。
 
-- [五模式驗收摘要與限制](docs/acceptance.md)
+- [初版五模式驗收摘要與限制](docs/acceptance.md)
 - [V30 及 V40 同策略比較](docs/solo-versions.md) · [單機分布、技能組合與解謎](docs/solo.md)
 - [棋盤與手勢](docs/board.md) · [音訊及觸覺](docs/sound.md)
 - [雙瀏覽器實戰](docs/multi-browser.md) · [對戰規則和平衡](docs/arena-acceptance.md) · [協定](docs/arena-api.md) · [容量和成本](docs/arena-capacity.md)

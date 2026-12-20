@@ -4,6 +4,7 @@ import { sound } from './sound.js';
 import { duel, resumeDuel } from './duel.js';
 import {
   RUN,
+  SPEED_ROWS,
   runDef,
   masteryThresholds,
   modeProgress,
@@ -23,7 +24,7 @@ const modes = {
   evolution: ['進化模式', '技能養成'],
   classic: ['經典模式', '自在消線'],
   arena: ['競技對戰', '真人 1 對 1'],
-  speed: ['極速模式', '消線退層'],
+  speed: ['極速模式', SPEED_ROWS + ' 排消線'],
   campaign: ['解謎冒險', '300 關挑戰'],
 };
 const tool = (id, name, sym = id) =>
@@ -325,7 +326,8 @@ function guide() {
    classic: '不限時。自由安排每組三塊的順序，直到手上剩下的方塊都放不下。',
    arena: '三分鐘真人對戰。多線消除能攻擊，收到警告時消除可防禦。',
    speed:
-     '灰色障礙不能放牌。倒數歸零升一層，升到頂端就結束。填滿可用區的橫線或直線，每消一線就退一層。上方預告下一組三塊，卡手時空位會補單格。',
+     SPEED_ROWS +
+     ' 排棋盤，底層灰色障礙不能放牌。每 12 秒升一層，逐漸加快到每 5 秒一層，觸頂就結束。填滿可用區的橫線或直線，每消一線就退一層。上方預告下一組三塊，卡手時空位會補單格。',
    campaign: '在指定步數內達成目標。十字要同時消除橫直線，連消需連續兩手消除。',
  })
    .map(([m, s]) => `<div>${icon(m)}<p><b>${modes[m][0]}</b>${s}</p></div>`)

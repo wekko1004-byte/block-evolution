@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { writeFileSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { dealAudit } from './deal-audit.mjs';
 import { RULES, createGame, move, nextTime, advance } from '../server/rules.js';
 
 const args = Object.fromEntries(process.argv.slice(2).map((pair) => pair.split('=')));
@@ -104,8 +105,10 @@ function choose(p, policy, random) {
   return { i: slot, r, c };
 }
 
+const audits = args.audit ? [dealAudit(), dealAudit()] : [];
 function run(seed, pair) {
   const game = createGame('model', [{}, {}], seed, 0, rules);
+  audits.forEach((a, i) => a.add(game.players[i], true));
   const stats = [0, 1].map(() => ({ at: {}, attacksAfterOpening: 0, countersAfterOpening: 0, risen: 0 }));
   const rand = [rng(seed ^ 0xa70de1), rng(seed ^ 0x56a93f)];
   const clock = [rng(seed ^ 0xa5150c), rng(seed ^ 0xb00b1e)];
@@ -126,6 +129,7 @@ function run(seed, pair) {
     const command = { id: game.id, seq: p.moves + 1, ...choose(p, policies[pair[i]], rand[i]) };
     const result = move(game, i, command, now, rules);
     assert.ok(!result.error);
+    if (p.moves % 3 === 0) audits[i]?.add(p, false);
     if (p.moves > 1) {
       stats[i].attacksAfterOpening += result.event.attack;
       stats[i].countersAfterOpening += result.event.cancelled;
@@ -246,5 +250,6 @@ const report = {
   cases,
   overall: summarize(all),
 };
+if (args.audit) report.deals = audits.map((a) => a.data);
 console.log(JSON.stringify(report.overall));
 if (args.out) writeFileSync(args.out, JSON.stringify(report, null, 2) + '\n');

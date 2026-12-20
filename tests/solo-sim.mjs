@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import * as modern from '../public/solo.js';
 import { playHeight } from '../public/lines.js';
+import { dealAudit } from './deal-audit.mjs';
 import { loadV30 } from './solo-v30.mjs';
 
 const thresholds = [10000, 30000, 50000, 100000];
@@ -26,6 +27,7 @@ const {
 } = reference || modern;
 const n = Math.max(1, Number(args.n || 120));
 const start = performance.now();
+const audits = {};
 const round = (n) => Math.round(n * 100) / 100;
 const mean = (values) => (values.length ? round(values.reduce((a, b) => a + b, 0) / values.length) : null);
 const rate = (part, total) => round((100 * part) / total);
@@ -62,17 +64,17 @@ function seedFor(index) {
   return (0x4012fa58 ^ Math.imul(0x9e3779b1, index + 1)) >>> 0;
 }
 
-const pop = Array.from({ length: 256 }, (_, n) => n.toString(2).split('1').length - 1);
+const pop = Array.from({ length: 1 << 12 }, (_, n) => n.toString(2).split('1').length - 1);
 const weights = [0, 0.05, 0.3, 0.9, 1.8, 3, 5, 7, 0];
 const cache = new Map();
-function placements(p) {
-  const id = p.id ?? p.s.map(([r, c]) => r * 8 + c).join(',');
+function placements(p, height) {
+  const id = height + '/' + (p.id ?? p.s.map(([r, c]) => r * 8 + c).join(','));
   if (cache.has(id)) return cache.get(id);
   const all = [];
-  for (let r = 0; r < 8; r++)
+  for (let r = 0; r < height; r++)
     for (let c = 0; c < 8; c++) {
-      const rows = Array(8).fill(0);
-      if (p.s.some(([y, x]) => r + y > 7 || c + x > 7)) continue;
+      const rows = Array(height).fill(0);
+      if (p.s.some(([y, x]) => r + y >= height || c + x > 7)) continue;
       for (const [y, x] of p.s) rows[r + y] |= 1 << (c + x);
       all.push({ r, c, rows });
     }
@@ -80,13 +82,15 @@ function placements(p) {
   return all;
 }
 function legal(board, z) {
-  for (let y = 0; y < 8; y++) if (board[y] & z.rows[y]) return false;
+  for (let y = 0; y < board.length; y++) if (board[y] & z.rows[y]) return false;
   return true;
 }
 const policies = {
   novice: { noise: 11, miss: 0.27, rank: 6, think: 3.5, look: false },
   steady: { noise: 5, miss: 0.15, rank: 4, think: 2.5, look: false },
   careful: { noise: 1.5, miss: 0.04, rank: 2, think: 2.0, look: true },
+  fast: { noise: 4, miss: 0.08, rank: 3, think: 1.35, look: true },
+  forecast: { noise: 4, miss: 0.08, rank: 3, think: 1.35, look: true, forecast: true },
   planner: { noise: 0, miss: 0, rank: 1, think: 2.0, beam: 8 },
 };
 // Score only cells in the visible playing field. Packed 255 support rows
@@ -102,7 +106,7 @@ function project(B, z, height) {
   }
   for (let y = 0; y < height; y++) T[y] = T[y] === 255 ? 0 : T[y] & ~cols;
   const lines = pop[cols] + pop[rows];
-  const retreat = Math.min(8 - height, lines);
+  const retreat = Math.min(B.length - height, lines);
   for (let step = 0; step < retreat; step++) {
     T.pop();
     T.unshift(0);
@@ -121,7 +125,7 @@ function plan(g, B, width) {
     for (const state of beam)
       for (let i = 0; i < 3; i++)
         if (state.active & (1 << i)) {
-          for (const z of placements(g.parts[i])) {
+          for (const z of placements(g.parts[i], B.length)) {
             if (!legal(state.B, z)) continue;
             const { T, lines, nextHeight } = project(state.B, z, state.height);
             const reward = state.reward + lines * 26 + (lines ? 4 : 0);
@@ -129,7 +133,7 @@ function plan(g, B, width) {
             for (let r = 0; r < nextHeight; r++) {
               const m = T[r];
               if (m) {
-                value -= pressure * [34, 14, 6, 3, 2, 1, 0.4, 0][r] * (1 + (8 - pop[m]) / 10);
+                value -= pressure * [34, 14, 6, 3, 2, 1, 0.4, 0][Math.min(r, 7)] * (1 + (8 - pop[m]) / 10);
                 value += weights[pop[m]] + pop[m & (m >> 1)];
                 if (r) value += pop[m & T[r - 1]];
               }
@@ -159,7 +163,7 @@ function choose(g, policy, rand) {
   const all = [];
   for (const [i, p] of g.parts.entries()) {
     if (!p) continue;
-    for (const z of placements(p)) {
+    for (const z of placements(p, B.length)) {
       if (!legal(B, z)) continue;
       const { T, cols, rows, lines, nextHeight } = project(B, z, height);
       const col = [0, 0, 0, 0, 0, 0, 0, 0];
@@ -169,16 +173,28 @@ function choose(g, policy, rand) {
         if (!m) continue;
         for (let x = 0; x < 8; x++) col[x] += (m >> x) & 1;
         value += weights[pop[m]] + pop[m & (m >> 1)] * 0.75;
-        value -= pressure * [26, 12, 6, 3, 2, 1, 0.5, 0][y];
+        value -= pressure * [26, 12, 6, 3, 2, 1, 0.5, 0][Math.min(y, 7)];
       }
-      for (let x = 0; x < 8; x++) value += weights[col[x]];
+      for (let x = 0; x < 8; x++) value += weights[Math.floor((8 * col[x]) / Math.max(8, nextHeight))];
       for (let y = 1; y < nextHeight; y++) value += pop[T[y - 1] & T[y]] * 0.75;
       if (
         policy.look &&
         g.parts.some((v, j) => v && j !== i) &&
-        !g.parts.some((v, j) => v && j !== i && placements(v).some((a) => legal(T, a)))
+        !g.parts.some((v, j) => v && j !== i && placements(v, B.length).some((a) => legal(T, a)))
       )
         value -= 500;
+      if (policy.forecast && g.parts.filter(Boolean).length === 1) {
+        // On the final drop of a hand, preserve multiple landing options
+        // for the two larger pieces that are already visible in the HUD.
+        for (const future of g.nextParts) {
+          if (future.s.length === 1) continue;
+          let room = 0;
+          for (const z of placements(future, B.length)) {
+            if (legal(T, z) && ++room === 3) break;
+          }
+          value += room ? room : -12;
+        }
+      }
       if (g.mode === 'campaign') {
         for (const k of g.targets) if (rows & (1 << (k >> 3)) || cols & (1 << (k % 8))) value += 70;
         if (g.kind === 'cross' && cols && rows) value += 80;
@@ -204,6 +220,15 @@ function simulate(
   const p = profile || fresh();
   for (let l = 1; l < evo; l++) p.evoXP += modeProgress(p.evoXP).need;
   const g = createGame(mode, p, level, seed);
+  if (!reference && mode === 'speed' && args.rows) {
+    // Change only the empty space above the initial floor for a matched-seed
+    // height comparison. Policies never consult the opening solution.
+    const rows = Number(args.rows);
+    assert.ok([8, 10, 11, 12].includes(rows));
+    g.b.splice(0, g.b.length - 1, ...Array.from({ length: rows - 1 }, () => Array(8).fill(null)));
+  }
+  const audit = args.audit && !reference && !proof && !skills ? (audits[mode] ??= dealAudit()) : null;
+  audit?.add(g, true);
   let elapsed = mode === 'campaign' ? 3 + timing() * 4 : 0;
   let next = g.riseMs / 1000;
   const milestones = {};
@@ -246,7 +271,9 @@ function simulate(
     const { i, r, c } = answer
       ? { i: answer[g.moves][0], r: answer[g.moves][1], c: answer[g.moves][2] }
       : choose(g, policy, rand);
+    const roundBefore = g.round;
     const result = place(g, i, r, c);
+    if (g.round !== roundBefore) audit?.add(g, false);
     assert.ok(result, 'legal move rejected');
     assert.ok(!g.ended || g.reason !== 'stuck' || !hasMove(g), 'incorrect failure');
     record();
@@ -318,6 +345,8 @@ const report = {
       .update(readFileSync(new URL('../public/solo.js', import.meta.url)))
       .update(readFileSync(new URL('../public/lines.js', import.meta.url)))
       .digest('hex'),
+  offset: Number(args.offset || 0),
+  speedRows: reference ? 8 : Number(args.rows || modern.SPEED_ROWS),
   seed: '0x4012fa58',
   n,
   modes: {},
@@ -358,7 +387,7 @@ if (['all', 'modes', 'v30', 'pair'].includes(test)) {
     const all = [];
     report.modes[mode] = { tiers: {} };
     for (const [j, tier] of ['novice', 'steady', 'careful'].entries()) {
-      const trials = repeat((i) => simulate(mode, i + j * 10000, { tier }));
+      const trials = repeat((i) => simulate(mode, i + j * 10000 + Number(args.offset || 0), { tier }));
       all.push(...trials);
       const summary = summarize(trials);
       report.modes[mode].tiers[tier] = summary;
@@ -425,6 +454,13 @@ if (['all', 'builds', 'skills'].includes(test)) {
     }
   }
 }
+if (test === 'forecast') {
+  for (const tier of ['fast', 'forecast']) {
+    const summary = summarize(repeat((i) => simulate('speed', i + 40000, { tier, limit: 1500 })));
+    report.modes[tier] = summary;
+    log('speed:' + tier, summary);
+  }
+}
 if (test === 'planner') {
   for (const mode of ['classic', 'speed']) {
     const summary = summarize(repeat((i) => simulate(mode, i + 30000, { tier: 'planner', limit: 1500 })));
@@ -464,5 +500,6 @@ if (test === 'career') {
   report.totalGames = cohorts.reduce((a, x) => a + x.games, 0);
   console.log('career', report.career, 'games', report.totalGames);
 }
+if (args.audit) report.deals = Object.fromEntries(Object.entries(audits).map(([mode, a]) => [mode, a.data]));
 console.log('simulation wall time s', round((performance.now() - start) / 1000));
 if (args.out) writeFileSync(args.out, JSON.stringify(report, null, 2) + '\n');

@@ -48,13 +48,18 @@ function solve(game, seat, slot, n, combo = 0) {
   return { id: game.id, seq: p.moves + 1, i: slot, r: 0, c: 0 };
 }
 
-test('500 deterministic deals across 24 moves, unaffected by attacks, with an opening double clear', () => {
+test('500 deterministic decks across 24 moves, unaffected by attacks, with an opening double clear', () => {
   for (let seed = 0; seed < 500; seed++) {
     const game = gameFor(seed);
     const [a, b] = game.players;
     assert.deepEqual(a.b, b.b);
     for (let step = 0; step < 24; step++) {
       assert.deepEqual(a.parts, b.parts);
+      if (step % 3 === 0) {
+        assert.equal(new Set(a.parts.map((part) => String(part.s))).size, 3);
+        assert.ok(a.parts.some((part) => part.s.length <= 3));
+        assert.ok(a.parts.filter((part) => part.s.length >= 6).length <= 1);
+      }
       const now = game.start + step * 150;
       for (const [i, p] of game.players.entries()) {
         if (step !== 0) p.b = empty();

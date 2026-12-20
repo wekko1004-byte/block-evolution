@@ -31,7 +31,7 @@ function usage() {
 function legal(g) {
   for (let i = 0; i < 3; i++)
     if (g.parts[i]) {
-      for (let r = 7; r >= 0; r--)
+      for (let r = g.b.length - 1; r >= 0; r--)
         for (let c = 0; c < 8; c++) {
           if (fits(g.parts[i], r, c, g.b)) return [i, r, c];
         }
