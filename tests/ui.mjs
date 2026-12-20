@@ -300,16 +300,18 @@ async function test(engine) {
     await tap('#stopChoice');
     log('evolution upgrade, auto skill, pause, preferences, voluntary XP and replay');
     await tap(mode('classic'));
-    for (let i = 0; i < 19; i++) await put();
-    assert.equal(await p.evaluate(() => window.__g.riseCount), 1);
+    for (let i = 0; i < 19; i++) await put(await p.evaluate(() => window.__g.dealPlan[window.__g.moves % 3]));
+    assert.equal(await p.evaluate(() => window.__g.riseCount), 0);
+    assert.equal(await p.locator('#status,#runInfo,#countdown').count(), 0);
     await shot('classic');
     await p.keyboard.press('Escape');
     await visible('#resume');
     await p.keyboard.press('Escape');
     await p.locator('#overlay').waitFor({ state: 'hidden' });
     await leave();
-    log('classic rise plus keyboard pause');
+    log('classic 19 moves without a rise or challenges, keyboard pause');
     await tap(mode('speed'));
+    assert.equal(await p.locator('.next-hand canvas').count(), 3);
     await put();
     await click('options');
     const t = await p.locator('#countdown').innerText();
@@ -337,6 +339,7 @@ async function test(engine) {
         if (m === 'evolution') await tap('[data-pick]');
         await fitsScreen('.be-grid');
         await fitsScreen('.be-tray button');
+        if (m === 'speed') await fitsScreen('.next-hand canvas');
         if (m === 'campaign') {
           await put('solution');
           if (!(await p.evaluate(() => window.__g.ended))) await leave();

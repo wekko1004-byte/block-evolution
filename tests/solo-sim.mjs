@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import * as modern from '../public/solo.js';
+import { playHeight } from '../public/lines.js';
 import { loadV30 } from './solo-v30.mjs';
 
 const thresholds = [10000, 30000, 50000, 100000];
@@ -88,13 +89,33 @@ const policies = {
   careful: { noise: 1.5, miss: 0.04, rank: 2, think: 2.0, look: true },
   planner: { noise: 0, miss: 0, rank: 1, think: 2.0, beam: 8 },
 };
+// Score only cells in the visible playing field. Packed 255 support rows
+// still prohibit placement, but give no reward on their own.
+function project(B, z, height) {
+  const T = B.slice();
+  let cols = 255,
+    rows = 0;
+  for (let y = 0; y < height; y++) {
+    T[y] |= z.rows[y];
+    cols &= T[y];
+    if (T[y] === 255) rows |= 1 << y;
+  }
+  for (let y = 0; y < height; y++) T[y] = T[y] === 255 ? 0 : T[y] & ~cols;
+  const lines = pop[cols] + pop[rows];
+  const retreat = Math.min(8 - height, lines);
+  for (let step = 0; step < retreat; step++) {
+    T.pop();
+    T.unshift(0);
+  }
+  return { T, cols, rows, lines, nextHeight: height + retreat };
+}
 // Separate perfect-information stress reference using visible pieces only.
 // A bounded beam keeps eight successors, selecting one drop, then replanning
 // after every real server-independent move or timed rise.
 function plan(g, B, width) {
   const active = g.parts.reduce((a, p, i) => (p ? a | (1 << i) : a), 0);
-  const pressure = g.mode === 'speed' || g.riseIn <= 3 ? 2 : 1;
-  let beam = [{ B, active, reward: 0 }];
+  const pressure = g.mode === 'speed' || g.riseIn <= 3 ? 2 : g.mode === 'classic' ? 0 : 1;
+  let beam = [{ B, active, reward: 0, height: playHeight(g.b) }];
   for (let depth = 0; depth < pop[active]; depth++) {
     const next = [];
     for (const state of beam)
@@ -102,20 +123,11 @@ function plan(g, B, width) {
         if (state.active & (1 << i)) {
           for (const z of placements(g.parts[i])) {
             if (!legal(state.B, z)) continue;
-            const T = state.B.slice();
-            let cols = 255,
-              rows = 0;
-            for (let y = 0; y < 8; y++) {
-              T[y] |= z.rows[y];
-              cols &= T[y];
-              if (T[y] === 255) rows++;
-            }
-            const lines = pop[cols] + rows,
-              reward = state.reward + lines * 26 + (lines ? 4 : 0);
+            const { T, lines, nextHeight } = project(state.B, z, state.height);
+            const reward = state.reward + lines * 26 + (lines ? 4 : 0);
             let value = reward;
-            for (let r = 0; r < 8; r++) {
-              const m = T[r] === 255 ? 0 : T[r] & ~cols;
-              T[r] = m;
+            for (let r = 0; r < nextHeight; r++) {
+              const m = T[r];
               if (m) {
                 value -= pressure * [34, 14, 6, 3, 2, 1, 0.4, 0][r] * (1 + (8 - pop[m]) / 10);
                 value += weights[pop[m]] + pop[m & (m >> 1)];
@@ -123,7 +135,7 @@ function plan(g, B, width) {
               }
             }
             const action = state.action || { i, r: z.r, c: z.c };
-            next.push({ action, B: T, active: state.active ^ (1 << i), reward, value });
+            next.push({ action, B: T, height: nextHeight, active: state.active ^ (1 << i), reward, value });
           }
         }
     if (!next.length) break;
@@ -133,6 +145,7 @@ function plan(g, B, width) {
   return beam[0].action;
 }
 function choose(g, policy, rand) {
+  const height = playHeight(g.b);
   const B = g.b.map((row) => row.reduce((m, tile, i) => (tile ? m | (1 << i) : m), 0));
   if (policy.beam) return plan(g, B, policy.beam);
   const pressure =
@@ -148,19 +161,10 @@ function choose(g, policy, rand) {
     if (!p) continue;
     for (const z of placements(p)) {
       if (!legal(B, z)) continue;
-      const T = B.slice();
-      let cols = 255,
-        rows = 0;
-      for (let y = 0; y < 8; y++) {
-        T[y] |= z.rows[y];
-        cols &= T[y];
-        if (T[y] === 255) rows |= 1 << y;
-      }
-      const lines = pop[cols] + pop[rows];
+      const { T, cols, rows, lines, nextHeight } = project(B, z, height);
       const col = [0, 0, 0, 0, 0, 0, 0, 0];
       let value = 38 * lines + p.s.length * 1.25 + rand() * policy.noise;
-      for (let y = 0; y < 8; y++) {
-        T[y] = T[y] === 255 ? 0 : T[y] & ~cols;
+      for (let y = 0; y < nextHeight; y++) {
         const m = T[y];
         if (!m) continue;
         for (let x = 0; x < 8; x++) col[x] += (m >> x) & 1;
@@ -168,7 +172,7 @@ function choose(g, policy, rand) {
         value -= pressure * [26, 12, 6, 3, 2, 1, 0.5, 0][y];
       }
       for (let x = 0; x < 8; x++) value += weights[col[x]];
-      for (let y = 1; y < 8; y++) value += pop[T[y - 1] & T[y]] * 0.75;
+      for (let y = 1; y < nextHeight; y++) value += pop[T[y - 1] & T[y]] * 0.75;
       if (
         policy.look &&
         g.parts.some((v, j) => v && j !== i) &&
@@ -261,7 +265,7 @@ function simulate(
     seconds: round(elapsed),
     xp: xp.earned,
     combo: g.maxCombo,
-    challenges: g.challengeCount,
+    challenges: g.challengeCount ?? 0,
     rises: g.riseCount,
     uses: g.uses,
     milestones,
@@ -312,6 +316,7 @@ const report = {
     reference?.hash ||
     createHash('sha256')
       .update(readFileSync(new URL('../public/solo.js', import.meta.url)))
+      .update(readFileSync(new URL('../public/lines.js', import.meta.url)))
       .digest('hex'),
   seed: '0x4012fa58',
   n,
@@ -346,8 +351,9 @@ function log(name, summary) {
   );
 }
 const test = args.test || 'all';
-if (['all', 'modes', 'v30'].includes(test)) {
+if (['all', 'modes', 'v30', 'pair'].includes(test)) {
   for (const mode of ['classic', 'speed', 'evolution']) {
+    if (test === 'pair' && mode === 'evolution') continue;
     if (args.only && args.only !== mode) continue;
     const all = [];
     report.modes[mode] = { tiers: {} };

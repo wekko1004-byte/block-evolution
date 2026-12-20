@@ -16,6 +16,7 @@ const sizes = [
   [844, 390],
 ];
 const js = await readFile(new URL('../public/board.js', import.meta.url), 'utf8');
+const lines = await readFile(new URL('../public/lines.js', import.meta.url), 'utf8');
 const css = await readFile(new URL('../public/board.css', import.meta.url), 'utf8');
 const soundSource = await readFile(new URL('../public/sound.js', import.meta.url), 'utf8');
 const markup = `<!doctype html><html lang="zh-Hant">
@@ -34,6 +35,7 @@ body{display:grid;place-items:center}
 async function setup(page) {
   await page.route('https://board.invalid/**', (route) => {
     const path = new URL(route.request().url()).pathname;
+    if (path === '/lines.js') return route.fulfill({ body: lines, contentType: 'text/javascript' });
     if (path === '/sound.js') return route.fulfill({ body: soundSource, contentType: 'text/javascript' });
     if (path === '/board.js') return route.fulfill({ body: js, contentType: 'text/javascript' });
     if (path === '/board.css') return route.fulfill({ body: css, contentType: 'text/css' });

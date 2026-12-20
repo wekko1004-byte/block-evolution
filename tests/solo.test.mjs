@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { playHeight, WALL } from '../public/lines.js';
 import {
   COLORS,
   LEGACY_KEY,
@@ -141,78 +142,200 @@ test('crossing clear counts both axes, removes intersections once and supplies p
   }
 });
 
-test('a classic rise happens after the last placement and its line clear', () => {
+test('classic lets the player keep placing, without rises, skills, rescues or challenge bonuses', () => {
   const g = plain('classic');
-  g.parts = [one, one, one];
-  g.riseIn = 1;
-  g.b[0] = Array(8).fill(COLORS[1]);
-  g.b[0][7] = null;
-  const row = g.riseNext.slice();
-  const result = place(g, 0, 0, 7);
-  assert.equal(g.ended, false);
-  assert.equal(g.riseCount, 1);
-  assert.equal(g.riseIn, g.riseEvery);
-  assert.ok(result.rise);
-  assert.deepEqual(g.b[7], row);
-  assert.equal(result.n, 1);
-  g.riseIn = 1;
-  place(g, 1, 0, 0);
-  assert.equal(g.reason, 'top');
-});
-
-test('speed loses on an occupied ceiling, never merely by a stalled hand', () => {
-  const g = plain('speed');
-  g.parts = [one, null, null];
-  let pushes = 0;
-  while (!g.ended && pushes++ < 100) {
-    const old = g.riseMs;
-    const result = risePush(g);
-    assert.equal(result.lost, g.reason === 'top');
-    assert.ok(g.riseMs <= old && g.riseMs >= 3600);
-    assert.ok(g.riseNext.filter((v) => !v).length >= 2);
-  }
-  assert.equal(g.reason, 'top');
-  const end = structuredClone(g);
-  assert.ok(risePush(g).lost);
-  assert.deepEqual(g, end);
-  const blocked = plain('speed');
-  blocked.b = Array.from({ length: 8 }, (_, r) =>
-    Array.from({ length: 8 }, (_, c) => (r && (r + c) % 2 ? COLORS[0] : null)),
-  );
-  blocked.parts = [
-    { id: 28, s: Array.from({ length: 9 }, (_, i) => [Math.floor(i / 3), i % 3]), color: COLORS[0] },
-    null,
-    null,
-  ];
-  assert.equal(risePush(blocked).lost, false);
-  assert.ok(hasMove(blocked) && blocked.parts[0].id === 0);
-});
-
-test('classic challenges have a real three-drop solution without a rise mid-hand', () => {
-  let checked = 0;
-  for (let seed = 0; seed < 12; seed++) {
-    const g = createGame('classic', fresh(), 1, seed);
-    while (!g.ended && g.round <= 40) {
-      const challenge = g.challengeRound === g.round;
-      const start = g.lines;
-      const indices = new Set();
-      if (challenge) {
-        checked++;
-        assert.ok(g.riseIn > 3);
-        assert.ok(g.parts.every((p) => p.s.length >= 3));
-      }
-      for (const [i, r, c] of g.dealPlan) {
-        assert.ok(!indices.has(i) && fits(g.parts[i], r, c, g.b));
-        indices.add(i);
-        const result = place(g, i, r, c);
-        assert.ok(result);
-        if (challenge) assert.equal(result.rise, false);
-      }
-      assert.equal(indices.size, 3);
-      if (challenge) assert.ok(g.lines > start);
+  assert.equal(g.b.flat().filter(Boolean).length, 0);
+  for (let hand = 0; hand < 50; hand++) {
+    const before = structuredClone(g);
+    assert.equal(risePush(g).raised, false);
+    assert.deepEqual(g, before);
+    for (const move of g.dealPlan) {
+      const nCells = g.parts[move[0]].s.length;
+      const fx = place(g, ...move);
+      assert.ok(fx);
+      const n = fx.n;
+      const expected =
+        nCells * 10 +
+        (n
+          ? Math.round((100 * n + 30 * (n - 1) ** 2) * (1 + 0.14 * Math.min(18, g.combo - 1))) +
+            (g.b.flat().some(Boolean) ? 0 : 240)
+          : 0);
+      assert.equal(fx.gain, expected);
+      assert.equal(fx.retreat, 0);
+      assert.equal(g.ended, false);
+      assert.equal(g.riseCount, 0);
+      assert.equal(g.helpUsed, undefined);
+      assert.equal(g.runPending, false);
     }
   }
-  assert.ok(checked >= 36);
+  assert.equal(g.moves, 150);
+});
+
+test('classic can occupy the top, but loses immediately on an unplayable remaining piece from round one', () => {
+  const g = plain('classic');
+  g.b = g.b.map((row, y) => row.map((_, x) => ((x + y) % 2 ? COLORS[1] : null)));
+  const pair = {
+    id: 1,
+    s: [
+      [0, 0],
+      [0, 1],
+    ],
+    color: COLORS[1],
+  };
+  g.parts = [one, one, pair];
+  assert.ok(place(g, 0, 0, 0));
+  assert.equal(g.ended, false);
+  assert.ok(place(g, 1, 7, 7));
+  assert.equal(g.reason, 'stuck');
+  assert.equal(hasMove(g), false);
+  assert.deepEqual(g.parts, [null, null, pair]);
+  assert.equal(g.riseCount, 0);
+  assert.equal(g.helpUsed, undefined);
+});
+
+test('a rise into the ceiling never clears a column, awards points or discards a top cell', () => {
+  for (const first of [0, 1]) {
+    const g = plain('speed');
+    g.b = Array.from({ length: 8 }, () => Array(8).fill(null));
+    for (let r = first; r < 8; r++) g.b[r][4] = COLORS[0];
+    g.score = 1234;
+    g.lines = 11;
+    g.combo = 3;
+    const old = structuredClone(g);
+    assert.deepEqual(risePush(g), { lost: true, raised: first === 1 });
+    assert.equal(g.reason, 'top');
+    assert.equal(g.score, 1234);
+    assert.equal(g.lines, 11);
+    assert.equal(g.combo, 3);
+    assert.deepEqual(g.nextParts, old.nextParts);
+    assert.equal(g.b.flat().filter((x) => x === COLORS[0]).length, 8 - first);
+    const end = structuredClone(g);
+    assert.ok(risePush(g).lost);
+    assert.deepEqual(g, end);
+  }
+});
+
+test('solid speed floor rejects all placement, survives time, and never becomes a scoring line', () => {
+  for (let i = 0; i < 32; i++) {
+    const g = createGame('speed', fresh(), 1, Math.imul(i, 0x9e3779b1));
+    const forecast = structuredClone(g.nextParts);
+    for (let h = 7; h >= 0; h--) {
+      assert.equal(playHeight(g.b), h);
+      assert.equal(full(g.b).n, 0);
+      assert.equal(g.score, 0);
+      assert.equal(g.lines, 0);
+      assert.deepEqual(g.nextParts, forecast);
+      assert.equal(g.ended, h === 0);
+      assert.ok(
+        g.b
+          .slice(h)
+          .flat()
+          .every((v) => v === WALL),
+      );
+      assert.equal(fits(one, h, 0, g.b), false);
+      if (h === 0) break;
+      const ms = g.riseMs;
+      assert.equal(risePush(g).lost, h === 1);
+      assert.ok(g.riseMs <= ms && g.riseMs >= 3600);
+    }
+    assert.equal(g.reason, 'top');
+  }
+});
+
+test('one through four line clears lower exactly the available layers, preserving all other cells and timing', () => {
+  for (const layers of [0, 1, 2, 3, 4])
+    for (let n = 1; n <= 4; n++) {
+      const g = plain('speed');
+      const height = 8 - layers;
+      g.b = Array.from({ length: 8 }, (_, i) => Array(8).fill(i < height ? null : WALL));
+      for (let y = 0; y < n; y++) g.b[y].fill(COLORS[0], 1);
+      // Avoid filling verticals when all playable rows would be filled.
+      if (n === height) continue;
+      const marker = height - 1;
+      g.b[marker][1] = COLORS[4];
+      g.parts = [{ s: Array.from({ length: n }, (_, y) => [y, 0]), color: COLORS[2] }, one, one];
+      if (n + 1 === height) g.b[marker][1] = null;
+      const ms = g.riseMs;
+      const x = place(g, 0, 0, 0);
+      const retreat = Math.min(layers, n);
+      assert.equal(x.n, n);
+      assert.equal(x.retreat, retreat);
+      assert.equal(g.lines, n);
+      assert.equal(g.riseMs, ms);
+      assert.equal(x.erased.length, 8 * n);
+      assert.equal(playHeight(g.b), height + retreat);
+      if (n + 1 < height) assert.equal(g.b[marker + retreat][1], COLORS[4]);
+      assert.ok(
+        g.b
+          .slice(height + retreat)
+          .flat()
+          .every((v) => v === WALL),
+      );
+      const score = g.score;
+      assert.equal(risePush(g).lost, false);
+      assert.equal(playHeight(g.b), height + retreat - 1);
+      assert.equal(g.score, score);
+    }
+});
+
+test('a manual cross above the floor clears only gems and retreats two layers', () => {
+  const g = plain('speed');
+  risePush(g);
+  for (let y = 0; y < 6; y++) if (y !== 3) g.b[y][2] = COLORS[2];
+  g.b[3].fill(COLORS[1]);
+  g.b[3][2] = null;
+  g.parts = [one, one, one];
+  assert.equal(full(g.b).n, 0);
+  const fx = place(g, 0, 3, 2);
+  assert.deepEqual(fx.rows, [3]);
+  assert.deepEqual(fx.cols, [2]);
+  assert.equal(fx.n, 2);
+  assert.equal(fx.retreat, 2);
+  assert.equal(fx.erased.length, 13);
+  assert.ok(fx.erased.every((id) => id < 48));
+  assert.ok(g.b.flat().every((v) => !v));
+});
+
+test('the preview survives invalid drops, rises and retreats, then becomes the exact next hand', () => {
+  for (let i = 0; i < 96; i++) {
+    const g = createGame('speed', fresh(), 1, Math.imul(i, 0x9e3779b1));
+    const preview = structuredClone(g.nextParts);
+    assert.equal(preview.length, 3);
+    const before = structuredClone(g);
+    assert.equal(place(g, 0, 7, 0), null);
+    assert.deepEqual(g, before);
+    const rise = i % 3;
+    for (let j = 0; j < rise; j++) risePush(g);
+    const clears = g.dealClears;
+    for (const [slot, r, c] of g.dealPlan) {
+      assert.deepEqual(g.nextParts, preview);
+      assert.ok(place(g, slot, r - rise, c));
+    }
+    assert.ok(g.lines > 0);
+    assert.equal(g.lines, clears);
+    assert.equal(g.round, 2);
+    assert.deepEqual(g.parts, preview);
+    assert.notEqual(g.nextParts, g.parts);
+    assert.equal(playHeight(g.b), 7 - rise + 1);
+  }
+});
+
+test('speed relief uses a spent slot without replacing a held or announced piece', () => {
+  const g = plain('speed');
+  g.b = g.b.map((row, r) => (r === 7 ? row : row.map((_, c) => (r > 1 && (r + c) % 2 ? COLORS[0] : null))));
+  const large = {
+    id: 28,
+    s: Array.from({ length: 9 }, (_, i) => [Math.floor(i / 3), i % 3]),
+    color: COLORS[0],
+  };
+  g.parts = [one, large, null];
+  const preview = structuredClone(g.nextParts);
+  assert.ok(place(g, 0, 2, 0));
+  assert.equal(g.ended, false);
+  assert.ok(hasMove(g));
+  assert.equal(g.parts[0].id, 0);
+  assert.deepEqual(g.parts[1], large);
+  assert.deepEqual(g.nextParts, preview);
 });
 
 test('level-gated draft, valid substitutions and mastery grants', () => {

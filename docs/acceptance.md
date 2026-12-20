@@ -1,5 +1,7 @@
 # 方塊進化 V40 試玩驗收摘要
 
+> 本頁記錄初版試玩站 `d0f48d0`。經典與極速已有更新，請見[最新規則和驗收](two-modes.md)。
+
 **[V40 試玩網址](https://block-evolution-v40.onrender.com/)** · [公開站 WSS、檔案比對及限制](release.md)
 
 V40 使用獨立分支 `preview/v40`。正式站 [block-evolution.onrender.com](https://block-evolution.onrender.com/) 留在 V30。開發前已核對遠端分支、正式站 HTML 與本機內容，原始版為 `8bf3a4f95ab8b519f69df580fccf49c28f6d658b`，另存 [backup/v30-before-v40](https://github.com/wekko1004-byte/block-evolution/tree/backup/v30-before-v40)。

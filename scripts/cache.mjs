@@ -16,6 +16,7 @@ const urls = new Set(files.map(name => new URL(name, self.registration.scope).hr
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache =>
     cache.addAll([...urls].map(url => new Request(url, {cache: 'no-cache'})))
+      .then(() => self.skipWaiting())
   ))
 })
 self.addEventListener('activate', event => {

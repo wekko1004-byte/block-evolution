@@ -1,4 +1,5 @@
-import { Board, gem } from './board.js';
+import { Board, previewPart } from './board.js';
+import { playHeight } from './lines.js';
 import { icon } from './icons.js';
 import { sound } from './sound.js';
 import {
@@ -47,6 +48,7 @@ export function playSolo(host, mode, level, ui) {
   let resultTimer,
     flashTimer,
     pulse,
+    previewHand,
     warning = false;
   host.innerHTML = `<section class="playing">
   <header class="row">
@@ -59,7 +61,7 @@ export function playSolo(host, mode, level, ui) {
    <div class="score"><small>得分</small><strong id="score">0</strong></div>
    <div><small>連擊</small><b id="combo">× 0</b></div>
   </div>
-  <div id="status" class="panel"></div>
+  ${mode === 'classic' ? '' : '<div id="status" class="panel"></div>'}
   <div id="table"></div>
   <div id="note" role="status"></div>
  </section>`;
@@ -101,10 +103,16 @@ export function playSolo(host, mode, level, ui) {
             ? '本局進化經驗　+' + num(Math.min(room, earnedModeXP(g))) + ' EXP'
             : '每 200 分獲得 1 點進化經驗',
       );
-    } else if (g.b[0].some(Boolean)) note('頂排有方塊，升列前請先清空');
-    else if (g.challengeRound === g.round && !g.challengeWon) note('突發挑戰　本輪消線 +450');
-    else if (!g.moves) note('拖曳方塊，填滿橫線或直線');
-    else note('已消除 ' + num(g.lines) + ' 線　·　上升 ' + num(g.riseCount) + ' 列');
+    } else if (speed) {
+      const height = playHeight(g.b);
+      const danger = g.b[0].some(Boolean) || g.b[1].some(Boolean);
+      $('note').classList.toggle('danger', danger);
+      if (danger) note('即將觸頂！請在上升前消線');
+      else if (g.helpUsed === g.moves) note('卡手了，已在空位補一格');
+      else if (height < 8) note('障礙 ' + (8 - height) + ' 層　·　每消一線退一層');
+      else note('障礙已清空　·　已消除 ' + num(g.lines) + ' 線');
+    } else if (!g.moves) note('拖曳方塊，填滿橫線或直線');
+    else note('已消除 ' + num(g.lines) + ' 線');
   }
   function render(fx) {
     board.update(g, fx);
@@ -137,40 +145,40 @@ export function playSolo(host, mode, level, ui) {
           runInfo(resume);
         }
       };
-    } else {
-      if (!status.firstChild || fx?.rise)
-        status.innerHTML = `<div class="row incoming"><span>${icon(speed ? 'clock' : 'grid', 19)}<b id="countdown"></b></span>
-   <div class="next-row" aria-label="下一列預覽">${g.riseNext.map((c) => (c ? gem(c) : '<i></i>')).join('')}</div></div>
-   ${bar(g.riseIn, g.riseEvery)}`;
+    } else if (speed) {
+      if (!status.firstChild)
+        status.innerHTML = `<div class="incoming"><span>${icon('clock', 18)}<b id="countdown"></b></span>${bar(1, 1)}</div>
+   <div class="next-hand" role="group" aria-label="下一組三塊"><small>下一組</small>
+   ${'<span><canvas role="img"></canvas></span>'.repeat(3)}</div>`;
+      if (previewHand !== g.nextParts) {
+        previewHand = g.nextParts;
+        status.querySelectorAll('canvas').forEach((canvas, i) => previewPart(canvas, previewHand[i], i));
+      }
       updateClock();
     }
     defaultNote();
     if (fx?.auto?.length) note(fx.auto.map((a) => runDef(a.id).name).join('、') + ' 發動', 1750);
-    if (fx?.challenge) {
-      note('挑戰成功　+450', 1700);
-      sound.play('skill');
-    }
+    if (fx?.retreat && !g.ended && !$('note').classList.contains('danger'))
+      note('退下 ' + fx.retreat + ' 層　·　剩餘 ' + (8 - playHeight(g.b)) + ' 層', 1050);
     if (g.ended) finish();
     else if (g.runPending) choice();
   }
   function move(i, r, c) {
     if (!active || paused || g.ended || g.runPending) return;
-    const offered = g.challengeRound === g.round && !g.challengeWon;
+    // A delayed timer callback must not grant a last move past the ceiling.
+    if (speed && performance.now() - lastTick >= remaining) {
+      tick();
+      if (g.ended || document.hidden) return;
+    }
     const fx = place(g, i, r, c);
     if (!fx) {
       board.cancel();
       sound.play('return');
       return;
     }
-    fx.challenge = offered && fx.n > 0;
-    if (fx.riseRemoved) {
-      fx.n += fx.riseRemoved;
-      fx.erased.push(...fx.riseHits);
-    }
     sound.play('drop');
     if (fx.n) notify('clear', g.combo, fx.n);
     else sound.buzz('drop');
-    if (fx.rise) notify('rise');
     if (fx.auto.length) sound.play('skill');
     render({ ...fx, i, r, c });
   }
@@ -195,11 +203,10 @@ export function playSolo(host, mode, level, ui) {
     }
   }
   function updateClock() {
-    const left = speed ? Math.max(0, remaining) : g.riseIn;
-    write('countdown', speed ? (left / 1000).toFixed(1) + ' 秒升列' : left + ' 手升列');
-    $('status').querySelector('.bar i').style.width =
-      Math.min(100, (left / (speed ? g.riseMs : g.riseEvery)) * 100) + '%';
-    const urgent = left <= (speed ? 3000 : 3);
+    const left = Math.max(0, remaining);
+    write('countdown', (Math.ceil(left / 100) / 10).toFixed(1) + ' 秒升層');
+    $('status').querySelector('.bar i').style.width = Math.min(100, (left / g.riseMs) * 100) + '%';
+    const urgent = left <= 3000;
     $('status').classList.toggle('urgent', urgent);
     if (urgent && !warning) notify('alarm');
     warning = urgent;
@@ -213,9 +220,9 @@ export function playSolo(host, mode, level, ui) {
     if (remaining <= 0) {
       const event = risePush(g);
       remaining = g.riseMs;
+      warning = false;
       if (!event.lost) notify('rise');
-      if (event.removed) notify('clear', 1, event.removed);
-      render({ rise: !event.lost, n: event.removed, erased: event.hits, gain: event.removed * 100 });
+      render({ rise: event.raised, n: 0 });
     } else updateClock();
   }
   function suspend() {
@@ -333,7 +340,7 @@ export function playSolo(host, mode, level, ui) {
         `<div class="mode-banner" style="--pos:${index * 25}%"><small>${puzzle ? '第 ' + level + ' 關' : title}</small><h2>${heading}</h2></div>
     <div class="total"><strong>${num(g.score)}</strong>
     <div>${evo ? '<b>+' + num(earned) + ' EXP</b>　' : ''}${!won && !voluntary ? endReason[g.reason] || '本局結算' : record ? '刷新最佳紀錄' : '最佳 ' + num(Math.max(high, g.score))}</div></div>
-    <div class="stats">${label(g.lines, '消除線數')}${label(g.maxCombo, '最高連擊')}${evo ? label(g.used, '技能施放') : puzzle ? label(g.moves, '使用步數') : label(g.riseCount, '上升列數')}</div>
+    <div class="stats">${label(g.lines, '消除線數')}${label(g.maxCombo, '最高連擊')}${evo ? label(g.used, '技能施放') : speed ? label(g.riseCount, '上升層數') : label(g.moves, '使用步數')}</div>
     ${
       evo
         ? `<div class="info-box">${after.level > before.level ? '<b class="level-up">等級提升　Lv. ' + before.level + ' → ' + after.level + '</b>' : ''}${progress(after)}

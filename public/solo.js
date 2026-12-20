@@ -1,5 +1,7 @@
 // Shared deterministic single-player rules. No DOM, clocks, or network access
 // during moves. The caller owns the speed clock, pause and visual effects.
+import { full, playHeight, WALL } from './lines.js';
+export { full };
 export const COLORS = ['#169bf4', '#ab43ee', '#ffc53a', '#f24767', '#42cb62', '#ff9728'];
 Object.freeze(COLORS);
 const MODES = ['classic', 'evolution', 'speed', 'campaign'];
@@ -77,16 +79,6 @@ export function fits(p, r, c, B) {
   );
 }
 
-export function full(B) {
-  const rows = [],
-    cols = [];
-  for (let i = 0; i < 8; i++) {
-    if (B[i].every(Boolean)) rows.push(i);
-    if (B.every((r) => r[i])) cols.push(i);
-  }
-  return { rows, cols, n: rows.length + cols.length };
-}
-
 function clear(B, f) {
   const erased = [];
   for (const r of f.rows)
@@ -94,8 +86,9 @@ function clear(B, f) {
       B[r][c] = null;
       erased.push(8 * r + c);
     }
+  const height = playHeight(B);
   for (const c of f.cols)
-    for (let r = 0; r < 8; r++)
+    for (let r = 0; r < height; r++)
       if (B[r][c]) {
         B[r][c] = null;
         erased.push(8 * r + c);
@@ -144,10 +137,8 @@ function moveMasks(M, z) {
   return { out, n: pop[rows] + pop[cols], rows, cols };
 }
 
-const heightRisk = [34, 14, 7, 4, 2, 1, 0.5, 0];
 // Lower occupancy and contiguous holes give future pieces somewhere to go.
-// In rising modes, an almost full top row can be safer than a single stray cell.
-function quality(M, pressure = 0) {
+function quality(M) {
   let score = 0;
   for (let r = 0; r < 8; r++) {
     const m = M[r];
@@ -156,12 +147,11 @@ function quality(M, pressure = 0) {
     const adj = (empty << 1) | (empty >> 1) | (r ? 255 ^ M[r - 1] : 0) | (r < 7 ? 255 ^ M[r + 1] : 0);
     score -= pop[m] + pop[empty & ~adj] * 4;
     score += Math.max(0, pop[m] - 4) * 1.5;
-    if (pressure) score -= pressure * heightRisk[r] * (1 + pop[empty] / 12);
   }
   return score;
 }
 
-function strongest(M, id, pressure) {
+function strongest(M, id) {
   let best = null,
     value = -Infinity,
     options = 0;
@@ -170,7 +160,7 @@ function strongest(M, id, pressure) {
     if (!legal(M, z)) continue;
     options++;
     const mask = project(M, z, out);
-    const candidate = 28 * (pop[mask >> 8] + pop[mask & 255]) + quality(out, pressure);
+    const candidate = 28 * (pop[mask >> 8] + pop[mask & 255]) + quality(out);
     if (candidate > value) {
       best = z;
       value = candidate;
@@ -179,8 +169,7 @@ function strongest(M, id, pressure) {
   return best && { ...moveMasks(M, best), ...best, id, value, options };
 }
 
-// A challenge is valid only if an actual sequence places every piece and
-// clears at least one line. The evaluator follows each placement's clears.
+// Follow the suggested ordering on a scratch board, including all line clears.
 function verifyPlan(M, parts, plan) {
   let n = 0;
   for (const [i, r, c] of plan) {
@@ -191,28 +180,6 @@ function verifyPlan(M, parts, plan) {
     n += v.n;
   }
   return n;
-}
-
-// If the leading row is fragmented, a matching bar opens a route through
-// the next rise. This is chosen at deal time, never mid-drag.
-function leadingGap(M, row) {
-  let left = 0,
-    size = 0;
-  for (let c = 0; c < 8;) {
-    if (M[row] & (1 << c)) {
-      c++;
-      continue;
-    }
-    const start = c;
-    while (c < 8 && !(M[row] & (1 << c))) c++;
-    if (c - start > size) {
-      size = Math.min(5, c - start);
-      left = start;
-    }
-  }
-  const id = byKey.get(key(Array.from({ length: size }, (_, i) => [0, i])));
-  const z = spots[id].find((a) => a.r === row && a.c === left);
-  return { id, ...z, ...moveMasks(M, z) };
 }
 
 function opening(g) {
@@ -232,20 +199,42 @@ function opening(g) {
     offset += 1 + Math.max(...s.map((a) => a[1]));
     return corner;
   });
-  g.dealClears = verifyPlan(masks(g.b), g.parts, g.dealPlan);
+  // For speed the empty-board solution will be lifted one row above the floor.
+  g.dealClears = verifyPlan(g.mode === 'speed' ? Array(8).fill(0) : masks(g.b), g.parts, g.dealPlan);
+}
+
+// One small piece gives every new speed hand a legal starting point. Commit
+// the whole next hand before showing it. Playing or moving the floor never
+// changes the order, colours or orientation of the announced pieces.
+const speedShapes = shapes.filter(({ s }) => s.length >= 3 && s.length <= 6);
+const dominoes = shapes.filter(({ type }) => type === 1);
+const speedBasics = shapes.filter(({ type }) => [1, 2, 3, 5, 10].includes(type));
+function speedHand(g) {
+  const a = pick(g, rand(g) < 0.5 ? dominoes : speedBasics);
+  const b = pick(
+    g,
+    speedShapes.filter((shape) => shape.type !== a.type && shape.s.length + a.s.length <= 10),
+  );
+  const colors = shuffle(g, COLORS.slice());
+  return shuffle(g, [piece(g, 0, colors[0]), piece(g, a.id, colors[1]), piece(g, b.id, colors[2])]);
 }
 
 function deal(g) {
   g.round++;
-  const M0 = masks(g.b),
-    occupied = count(M0);
-  const speed = g.mode === 'speed',
-    classic = g.mode === 'classic';
-  if (g.round === 1 && !speed) return opening(g);
-  const imminent = classic && g.riseIn <= 3;
-  const pressure = speed || imminent ? 2 : classic ? 0.6 : 0;
-  const difficulty = Math.min(1, Math.max(0, (g.round - 3) / (speed ? 20 : 35)));
-  const challenge = classic && !imminent && g.round >= g.nextChallenge && occupied >= 10 && occupied < 43;
+  if (g.mode === 'speed') {
+    if (g.round === 1) {
+      opening(g);
+      for (const step of g.dealPlan) step[1]--; // one locked row at the start
+    } else {
+      g.parts = g.nextParts;
+      g.dealPlan = [];
+    }
+    g.nextParts = speedHand(g);
+    return;
+  }
+  if (g.round === 1) return opening(g);
+  const M0 = masks(g.b);
+  const difficulty = Math.min(1, Math.max(0, (g.round - 3) / 35));
   let M = M0;
   const plan = [],
     parts = [];
@@ -253,37 +242,20 @@ function deal(g) {
     const opts = [];
     for (const shape of shapes) {
       const size = shape.s.length;
-      if (size === 9 && (g.round <= 4 || speed)) continue;
-      const v = strongest(M, shape.id, pressure);
+      if (size === 9 && g.round <= 4) continue;
+      const v = strongest(M, shape.id);
       if (!v) continue;
       const repeated = parts.some((p) => p.id === shape.id);
       let score = v.value + Math.min(5, size) * 2 - (repeated ? 8 : 0);
       if (size === 1 && count(M) < 35) score -= 22;
-      if (challenge) {
-        score += Math.min(size, 7) * 3 - Math.log2(v.options + 1) * 5;
-      } else {
-        score += Math.log2(v.options + 1) * (2.2 - 3.5 * difficulty);
-        if (size >= 6) score += -5 + 13 * difficulty;
-      }
+      score += Math.log2(v.options + 1) * (2.2 - 3.5 * difficulty);
+      if (size >= 6) score += -5 + 13 * difficulty;
       v.score = score;
       opts.push(v);
     }
     opts.sort((a, b) => b.score - a.score);
-    // Reject placements that introduce new danger when the floor is due.
-    const safe = imminent && opts.filter((o) => !o.out[0]);
-    const group = safe?.length ? safe : opts;
-    let breadth = Math.floor(6 + 8 * difficulty);
-    if (challenge) breadth = 5;
-    if (count(M) > 40 || speed) breadth = 4;
-    if (imminent && M[0]) breadth = 2;
-    let v;
-    const top = M.findIndex(Boolean);
-    if (!challenge && top >= 0 && (speed ? top <= 2 : classic && (top === 0 || (imminent && top === 1)))) {
-      const finishers = group.filter((o) => !o.out[top] && o.n > 0 && !(imminent && top === 1 && o.out[0]));
-      if (finishers.length) v = pick(g, finishers.slice(0, 3));
-      else if (top === 0 || imminent || rand(g) < 0.8) v = leadingGap(M, top);
-    }
-    v ||= pick(g, group.slice(0, breadth));
+    const breadth = count(M) > 40 ? 4 : Math.floor(6 + 8 * difficulty);
+    const v = pick(g, opts.slice(0, breadth));
     parts.push(piece(g, v.id));
     plan.push([step, v.r, v.c]);
     M = v.out;
@@ -292,35 +264,10 @@ function deal(g) {
   g.parts = order.map((i) => parts[i]);
   g.dealPlan = plan.map(([i, r, c]) => [order.indexOf(i), r, c]);
   g.dealClears = verifyPlan(M0, g.parts, g.dealPlan);
-  if (challenge && g.dealClears && parts.every((p) => p.s.length >= 3)) {
-    g.challengeRound = g.round;
-    g.challengeCount++;
-    g.challengeWon = false;
-    g.nextChallenge = g.round + 6 + Math.floor(rand(g) * 5);
-  }
-}
-
-function nextRow(g) {
-  const holes = g.mode === 'classic' ? (g.riseCount < 3 ? 4 : 3) : g.riseCount < 6 ? 3 : 2;
-  const start = Math.floor(rand(g) * (9 - holes));
-  const row = Array.from({ length: 8 }, (_, c) => (c >= start && c < start + holes ? null : pick(g, COLORS)));
-  if (g.riseCount >= 4 && rand(g) < 0.45) {
-    const other = pick(
-      g,
-      row.map((v, i) => (v ? i : -1)).filter((i) => i >= 0),
-    );
-    [row[start], row[other]] = [row[other], row[start]];
-  }
-  return row;
 }
 
 function pace(g) {
-  if (g.mode === 'speed') {
-    g.riseMs = Math.max(3600, 12000 - 310 * g.riseCount - Math.floor(g.score / 5000) * 250);
-  } else {
-    g.riseEvery = g.riseIn =
-      g.riseCount === 0 ? 18 : g.riseCount < 4 ? 15 : g.riseCount < 9 ? 12 : g.riseCount < 15 ? 9 : 6;
-  }
+  g.riseMs = Math.max(3600, 12000 - 310 * g.riseCount - Math.floor(g.score / 5000) * 250);
 }
 
 function finish(g, reason) {
@@ -331,13 +278,17 @@ function finish(g, reason) {
 
 function checkMove(g) {
   if (g.ended || hasMove(g)) return;
-  // Speed tests height and timing. A stalled hand is rescued, never a
-  // last-second reshuffle of the piece a player is currently dragging.
-  if (
-    g.mode === 'speed' ||
-    (g.mode !== 'campaign' && g.round <= 4 && !g.helpUsed) ||
-    (g.mode === 'classic' && g.round <= 22 && (!g.helpUsed || g.moves - g.helpUsed >= 12))
-  ) {
+  if (g.mode === 'speed' && playHeight(g.b)) {
+    // A relief tile occupies an already spent slot. Never substitute a piece
+    // in either hand. All new hands carry a single, so a slot must be free.
+    const i = g.parts.findIndex((p) => !p);
+    if (i >= 0) {
+      g.parts[i] = piece(g, 0, COLORS[2]);
+      g.helpUsed = g.moves;
+      return;
+    }
+  }
+  if (g.mode === 'evolution' && g.round <= 4 && !g.helpUsed) {
     const i = g.parts.findIndex(Boolean);
     if (i >= 0 && count(masks(g.b)) < 64) {
       g.parts[i] = piece(g, 0, g.parts[i].color);
@@ -348,23 +299,32 @@ function checkMove(g) {
   finish(g, 'stuck');
 }
 
+// Only the timer can raise the floor. No line search, scoring, combo change
+// or redraw of a queued hand on this path, even at the ceiling.
 export function risePush(g) {
-  if (g.ended || !g.riseNext) return { lost: g.reason === 'top', hits: [], removed: 0 };
+  if (g.mode !== 'speed' || g.ended) return { lost: g.reason === 'top', raised: false };
   if (g.b[0].some(Boolean)) {
     finish(g, 'top');
-    return { lost: true, hits: [], removed: 0 };
+    return { lost: true, raised: false };
   }
   g.b.shift();
-  g.b.push(g.riseNext);
+  g.b.push(Array(8).fill(WALL));
   g.riseCount++;
   pace(g);
-  g.riseNext = nextRow(g);
-  const f = full(g.b),
-    hits = clear(g.b, f);
-  g.lines += f.n;
-  g.score += f.n * 100;
-  if (g.parts.some(Boolean)) checkMove(g);
-  return { lost: false, hits, removed: f.n };
+  if (g.b[0].some(Boolean)) finish(g, 'top');
+  else checkMove(g);
+  return { lost: g.reason === 'top', raised: true };
+}
+
+// Lower the entire surviving field without applying gravity to individual
+// gems. Excess clears score normally but cannot prepay the next rise.
+function lowerFloor(g, lines) {
+  const retreat = Math.min(lines, 8 - playHeight(g.b));
+  for (let i = 0; i < retreat; i++) {
+    g.b.pop();
+    g.b.unshift(Array(8).fill(null));
+  }
+  return retreat;
 }
 
 // Evolution. Base unlock levels match V30. Delayed abilities hold their
@@ -495,7 +455,7 @@ function transform(g, id, level) {
     candidates = [];
   const value = (shapeId) => {
     if (!cache.has(shapeId)) {
-      const v = strongest(M, shapeId, 0);
+      const v = strongest(M, shapeId);
       cache.set(shapeId, v ? v.value + Math.log2(v.options + 1) * 3 : -1000);
     }
     return cache.get(shapeId);
@@ -838,14 +798,7 @@ export function createGame(
     dual: 0,
     dualWait: 0,
     riseCount: 0,
-    riseIn: 0,
-    riseEvery: 0,
     riseMs: 0,
-    riseNext: null,
-    challengeRound: 0,
-    challengeCount: 0,
-    challengeWon: false,
-    nextChallenge: 6,
     targets: [],
   };
   if (mode === 'campaign') {
@@ -867,9 +820,8 @@ export function createGame(
       targets: p.targets,
     });
   } else {
-    if (mode === 'classic' || mode === 'speed') {
-      if (mode === 'speed') g.b[7] = nextRow(g);
-      g.riseNext = nextRow(g);
+    if (mode === 'speed') {
+      g.b[7].fill(WALL);
       pace(g);
     }
     deal(g);
@@ -898,12 +850,8 @@ export function place(g, i, r, c) {
     g.comboGrace = g.mode === 'campaign' ? 0 : g.mode === 'evolution' ? 1 : 2;
     g.lines += f.n;
     const multiplier = 1 + Math.min(g.combo - 1, 18) * 0.14;
-    if (g.mode === 'classic' && g.challengeRound === g.round && !g.challengeWon) {
-      g.score += 450;
-      g.challengeWon = true;
-    }
     if (g.mode === 'speed') g.score += 50 * f.n;
-    if (g.mode !== 'campaign' && !g.b.some((row) => row.some(Boolean))) g.score += 240;
+    if (g.mode !== 'campaign' && !g.b.some((row) => row[0] !== WALL && row.some(Boolean))) g.score += 240;
     g.score += Math.round((100 * f.n + 30 * (f.n - 1) ** 2) * multiplier * (1 + g.bonus / 100));
     g.bonus = 0;
     if (g.dual && (f.n >= 2 || ++g.dualWait >= 3)) {
@@ -913,18 +861,10 @@ export function place(g, i, r, c) {
   } else if (g.comboGrace > 0) g.comboGrace--;
   else if (g.guard && g.combo) g.guard--;
   else g.combo = 0;
-  let rise = false,
-    riseHits = [],
-    riseRemoved = 0,
-    auto = [];
+  const retreat = g.mode === 'speed' && f.n ? lowerFloor(g, f.n) : 0;
+  let auto = [];
   if (g.mode === 'campaign') puzzleStep(g, f, erased);
   else {
-    if (g.mode === 'classic' && --g.riseIn <= 0) {
-      const push = risePush(g);
-      rise = !push.lost;
-      riseHits = push.hits;
-      riseRemoved = push.removed;
-    }
     if (!g.ended && !g.parts.some(Boolean)) deal(g);
     if (g.mode === 'evolution') auto = advance(g, f.n);
   }
@@ -936,9 +876,7 @@ export function place(g, i, r, c) {
     n: f.n,
     rows: f.rows,
     cols: f.cols,
-    rise,
-    riseHits,
-    riseRemoved,
+    retreat,
     auto,
   };
 }

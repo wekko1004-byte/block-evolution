@@ -1,5 +1,7 @@
 # V40 試玩站上線與連線驗收
 
+> 本頁記錄初版試玩站 `d0f48d0`。經典與極速已有更新，請見[最新規則和驗收](two-modes.md)。
+
 **[手機直接試玩](https://block-evolution-v40.onrender.com/)** · [正式站 V30](https://block-evolution.onrender.com/) · [部署版本 d0f48d0](https://github.com/wekko1004-byte/block-evolution/commit/d0f48d0fc7474168cbf96dcc085926e379a2fe8b)
 
 ## 兩支手機如何對戰

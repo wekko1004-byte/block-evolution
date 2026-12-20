@@ -1,5 +1,6 @@
 // V40. The renderer owns only snapshots of game state. All validation and
 // scoring remain in the rules engine (or the match server).
+import { full as complete, playHeight, WALL } from './lines.js';
 const skins = [
   // Legacy ID, icy glint, sky, face, body, reflected light, shadow
   ['#169bf4', '#daffff', '#90daff', '#55b5f7', '#2d77d8', '#52def7', '#254191'],
@@ -236,15 +237,6 @@ function snap(b, part, h, w, y, x, previous) {
   return result;
 }
 
-function complete(b) {
-  const rows = [],
-    cols = [];
-  for (let i = 0; i < 8; i++) {
-    if (b[i].every(Boolean)) rows.push(i);
-    if (b.every((row) => row[i])) cols.push(i);
-  }
-  return { rows, cols };
-}
 function compose(b, p, r, c) {
   const copy = b.map((row) => row.slice());
   if (p && fits(b, p, r, c)) for (const [dy, dx] of p.s) copy[r + dy][c + dx] = p.color || p.c;
@@ -267,6 +259,12 @@ function drawPart(canvas, part, ratio, step) {
   ctx.imageSmoothingQuality = 'high';
   for (const [r, c] of part.s) paintGem(ctx, part.color || part.c, c, r, 1);
 }
+export function previewPart(canvas, part, i) {
+  const { w } = dimensions(part);
+  drawPart(canvas, part, 1, 36);
+  canvas.style.setProperty('--cells', w);
+  canvas.setAttribute('aria-label', describe(i, part));
+}
 function stampTarget(ctx, c, r) {
   ctx.save();
   ctx.translate(c + 0.5, r + 0.48);
@@ -284,6 +282,57 @@ function stampTarget(ctx, c, r) {
   ctx.fillStyle = '#ffea99';
   ctx.fill();
   ctx.restore();
+}
+// Matte gunmetal, inset bolts and brass latches distinguish solid floor
+// segments from both normal gems and the arena's grey, clearable gems.
+const plates = [];
+function plate(latched) {
+  const id = +latched;
+  if (plates[id]) return plates[id];
+  const image = document.createElement('canvas');
+  image.width = image.height = 128;
+  const p = image.getContext('2d');
+  p.scale(1.28, 1.28);
+  const frame = (x, y, w, h, ...stops) => {
+    bevel(p, x, y, w, h, 9, 4);
+    p.fillStyle = gradient(p, x, y, x, y + h, ...stops);
+    p.fill();
+  };
+  frame(1, 2, 98, 97, '#a2b1c6', '#475672', '#213150', '#111d32');
+  frame(3, 6, 94, 87, '#6a7b92', '#465871', '#34425b');
+  frame(11, 15, 78, 68, '#1c2b43', '#3c4a62', '#53657d');
+  frame(13, 18, 74, 63, '#304057', '#384861', '#25354c');
+  if (latched) {
+    p.strokeStyle = '#f1c77f';
+    p.lineWidth = 6;
+    p.beginPath();
+    p.arc(50, 44, 11, Math.PI, 0);
+    p.lineTo(61, 51);
+    p.lineTo(39, 51);
+    p.lineTo(39, 44);
+    p.stroke();
+    rounded(p, 31, 45, 38, 26, 5);
+    p.fillStyle = gradient(p, 0, 45, 0, 71, '#ffdfa6', '#d8a567');
+    p.fill();
+    p.fillStyle = '#4b423b';
+    rounded(p, 47, 52, 6, 11, 2);
+    p.fill();
+  } else {
+    for (const x of [26, 44, 62]) {
+      polygon(p, [x - 7, 64, x + 7, 34, x + 16, 34, x + 2, 64]);
+      p.fillStyle = '#71829977';
+      p.fill();
+    }
+  }
+  for (const x of [10, 90])
+    for (const y of [14, 83]) {
+      p.fillStyle = '#a9b9cc99';
+      p.fillRect(x - 2, y - 2, 4, 5);
+      p.fillStyle = '#1a293e';
+      p.fillRect(x - 2, y - 3, 4, 4);
+    }
+  plates[id] = image;
+  return image;
 }
 function drawField(ctx, b, targets, heat, previous) {
   // Work in cells, not physical pixels. Static layer never repaints on a drag.
@@ -306,7 +355,8 @@ function drawField(ctx, b, targets, heat, previous) {
         ctx.fillStyle = backdrop;
         ctx.fillRect(c, r, 1, 1);
       }
-      if (v) paintGem(ctx, v, c, r, 1);
+      if (v === WALL) ctx.drawImage(plate(c === 1 || c === 6), c, r, 1, 1);
+      else if (v) paintGem(ctx, v, c, r, 1);
       else {
         rounded(ctx, c + 0.035, r + 0.035, 0.93, 0.93, 0.125);
         ctx.fillStyle = pocket;
@@ -333,7 +383,7 @@ function drawPreview(ctx, part, preview) {
       ctx.stroke();
     }
     for (const col of cols) {
-      rounded(ctx, col + 0.045, 0.045, 0.91, 7.91, 0.15);
+      rounded(ctx, col + 0.045, 0.045, 0.91, preview.height - 0.09, 0.15);
       ctx.fill();
       ctx.stroke();
     }
@@ -632,7 +682,7 @@ export class Board {
   showPreview(i, point, hint = false) {
     const { r, c, valid } = point;
     const lines = valid ? complete(compose(this.state.b, this.state.parts[i], r, c)) : { rows: [], cols: [] };
-    this.preview = { i, r, c, hint, valid, ...lines };
+    this.preview = { i, r, c, hint, valid, height: playHeight(this.state.b), ...lines };
     if (this.selected != null) {
       this.canvas.setAttribute(
         'aria-label',
@@ -985,12 +1035,13 @@ export class Board {
         { duration: fx.n >= 4 ? 170 : 124 },
       );
     }
-    if (fx.rise) {
+    if (fx.rise || fx.retreat) {
       this.riseAnim?.cancel();
+      const offset = fx.retreat ? -Math.min(25, 12.5 * fx.retreat) : 10;
       this.riseAnim = this.canvas.animate?.(
         [
-          { transform: 'translateY(10%)' },
-          { transform: 'translateY(-.45%)', offset: 0.82 },
+          { transform: 'translateY(' + offset + '%)' },
+          { transform: fx.retreat ? 'translateY(.45%)' : 'translateY(-.45%)', offset: 0.82 },
           { transform: 'translateY(0)' },
         ],
         { duration: 168, easing: 'ease-out' },
@@ -1097,18 +1148,18 @@ function makeBurst(previous, state, fx, quiet, economy) {
   }
   const n = fx.n || 0;
   let filled = placed.length ? compose(previous.b, part, fx.r, fx.c) : previous.b;
-  if (!placed.length && fx.rise) {
-    // A timed rise can independently complete a column. Its cleared cells
-    // belong to the shifted board, including the formerly previewed bottom row.
+  if (n && !placed.length && fx.rise) {
+    // Only clearable rows (e.g. arena garbage) can have a rise effect with hits.
     filled = [...previous.b.slice(1), previous.riseNext || state.b[7]];
   }
+  const height = playHeight(filled);
   const full = n ? complete(filled) : { rows: [], cols: [] };
   const rows = Array.isArray(fx.rows) ? fx.rows : full.rows;
   const cols = Array.isArray(fx.cols) ? fx.cols : full.cols;
   const ids = new Set(fx.erased || []);
   for (const auto of fx.auto || []) for (const id of auto.erased || []) ids.add(id);
   for (const r of rows) for (let x = 0; x < 8; x++) ids.add(r * 8 + x);
-  for (const c of cols) for (let y = 0; y < 8; y++) ids.add(y * 8 + c);
+  for (const c of cols) for (let y = 0; y < height; y++) ids.add(y * 8 + c);
   if (!ids.size && !placed.length && !fx.rise) return null;
   const locations = placed.length ? placed : [...ids];
   let x = 4,
@@ -1159,7 +1210,7 @@ function makeBurst(previous, state, fx, quiet, economy) {
     }
     index++;
   }
-  if (!fx.rise)
+  if (!fx.rise && !fx.retreat)
     for (const id of placed) {
       const r = id >> 3,
         c = id % 8,
@@ -1180,6 +1231,7 @@ function makeBurst(previous, state, fx, quiet, economy) {
     cells,
     land,
     shards,
+    height,
     rise: fx.rise,
   };
 }
@@ -1311,7 +1363,16 @@ function paintBurst(ctx, g, ms, alpha, quiet, economy) {
       ribbon(ctx, 4, row + 0.5, false, 8, (ms - (n >= 4 ? order++ * 30 : 0)) / 258, n, alpha);
     }
     for (const col of cols) {
-      ribbon(ctx, col + 0.5, 4, true, 8, (ms - (n >= 4 ? order++ * 30 : 0)) / 258, n, alpha);
+      ribbon(
+        ctx,
+        col + 0.5,
+        g.height / 2,
+        true,
+        g.height,
+        (ms - (n >= 4 ? order++ * 30 : 0)) / 258,
+        n,
+        alpha,
+      );
     }
     if (n >= 2 && (!rows.length || !cols.length)) {
       ribbon(ctx, x, y, !!rows.length, Math.min(4.5, 1.3 + n * 0.8), ms / 221, n, alpha * 0.76);
