@@ -86,13 +86,24 @@ async function check(engine) {
       }
       if (!move) return null;
       const [i, r, c] = move;
-      const pos = window.target(document.querySelector('.be-grid'), g.parts[i], r, c);
-      return { ...pos, i, moves: g.moves };
+      return { i, r, c, moves: g.moves };
     }, move);
     assert.ok(loc);
     await tap('[data-slot="' + loc.i + '"]');
-    await p.touchscreen.tap(loc.x, loc.y);
+    // A WebKit rotation may finish while the tray tap is being dispatched.
+    // Read the target from the board the user now sees, not the previous frame.
+    const point = await p.evaluate(({ i, r, c }) => {
+      const g = window.game;
+      if (!window.canFit(g.parts[i], r, c, g.b)) throw Error('Planned cell is no longer free');
+      return window.target(document.querySelector('.be-grid'), g.parts[i], r, c);
+    }, loc);
+    await p.touchscreen.tap(point.x, point.y);
     await p.waitForFunction((m) => window.game.moves === m + 1, loc.moves);
+    assert.deepEqual(
+      await p.evaluate(() => [window.fx.i, window.fx.r, window.fx.c]),
+      [loc.i, loc.r, loc.c],
+      name + ' landed outside the selected cells on move ' + (loc.moves + 1),
+    );
   };
   const fit = async (sel) => {
     const faults = await p.locator(sel).evaluateAll((ns) =>
@@ -118,11 +129,14 @@ async function check(engine) {
     assert.deepEqual(faults, [], sel + ' clipped on ' + JSON.stringify(p.viewportSize()) + ' ' + faults);
   };
   const checkSizes = async (mode) => {
+    let portrait;
     for (const [width, height] of sizes) {
       await p.setViewportSize({ width, height });
+      await p.waitForFunction(([w, h]) => innerWidth === w && innerHeight === h, [width, height]);
       await p.evaluate(async () => {
         for (let f = 0; f < 4; f++) await new Promise(requestAnimationFrame);
       });
+      if (width === 414) portrait = await p.locator('.be-stage').boundingBox();
       await fit('.be-grid,.be-tray button,#note,.playing header,.scoreboard,.race-score');
       if (mode === 'speed') {
         await fit('#countdown,.incoming,.next-hand,.next-hand>span,.next-hand canvas');
@@ -146,7 +160,16 @@ async function check(engine) {
       if ([320, 414, 568].includes(width)) await shot(mode + '-' + width);
     }
     await p.setViewportSize({ width: 414, height: 896 });
-    await p.waitForTimeout(155);
+    // A fixed sleep used to let us calculate a tap from landscape dimensions
+    // while the page had already started transitioning back to portrait.
+    await p.waitForFunction((initial) => {
+      const frame = document.querySelector('.be-stage').getBoundingClientRect();
+      return (
+        innerWidth === 414 &&
+        innerHeight === 896 &&
+        ['x', 'y', 'width', 'height'].every((k) => Math.abs(initial[k] - frame[k]) < 1)
+      );
+    }, portrait);
   };
   try {
     p.on('pageerror', (e) => info.errors.push(e.message));
