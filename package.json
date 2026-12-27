@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server/index.js",
     "build": "node scripts/cache.mjs",
-    "test": "node scripts/cache.mjs --check && node --test tests/solo.test.mjs tests/arena-rules.test.js tests/arena-network.test.js && node tests/arena-static.mjs",
+    "test": "node scripts/cache.mjs --check && node --test tests/solo.test.mjs tests/arena-rules.test.js tests/arena-casual.test.js tests/arena-network.test.js && node tests/arena-static.mjs",
     "test:ui": "node tests/ui.mjs",
     "test:board": "node tests/board.mjs",
     "test:audio": "node tests/sound.mjs && node tests/sound-game.mjs",
@@ -18,6 +18,9 @@
     "test:campaign": "node tests/solo-campaign.mjs && node tests/solo-difficulty.mjs",
     "test:solo": "node tests/solo-sim.mjs n=120",
     "test:arena": "node tests/arena-balance.mjs n=100",
+    "test:practice": "node tests/computer-balance.mjs n=24",
+    "test:casual": "node tests/casual-browser.mjs",
+    "test:forecast": "node tests/arena-forecast.mjs",
     "test:perf": "node --expose-gc tests/solo-perf.mjs && node tests/board.mjs --perf",
     "test:capacity": "node tests/arena-load.mjs",
     "test:browser": "npm run test:ui && npm run test:edges && npm run test:controls && npm run test:migration && npm run test:board && npm run test:audio && npm run test:multiplayer && node tests/multi-browser.js --touch && npm run test:delay && npm run test:preview",

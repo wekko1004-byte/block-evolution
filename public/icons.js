@@ -1,5 +1,7 @@
 // Original single-stroke icons. All controls provide their own localized names.
 const paths = {
+  robot: 'M12 3v3M4 9l3-3h10l3 3v8l-3 3H7l-3-3zM2 11v4m20-4v4M9 11v2m6-2v2m-5 3q2 1.5 4 0',
+  copy: 'M9 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM16 4V3H4a1 1 0 0 0-1 1v12h1',
   settings:
     'M10 2h4l.6 2.6 2.1 1.2 2.6-.8 2 3.5-2 1.8v3.4l2 1.8-2 3.5-2.6-.8-2.1 1.2L14 22h-4l-.6-2.6-2.1-1.2-2.6.8-2-3.5 2-1.8v-3.4l-2-1.8 2-3.5 2.6.8 2.1-1.2z M15.5 12a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0',
   close: 'M6 6l12 12M6 18 18 6',

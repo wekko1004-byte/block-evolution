@@ -266,7 +266,7 @@ class Client {
       () => this.sent.length > prev,
       this.tag + ' drag ' + JSON.stringify({ i, r, c, start, target }),
     );
-    assert.deepEqual(this.sent.at(-1), { type: 'move', id, seq: me.moves + 1, i, r, c });
+    assert.deepEqual(this.sent.at(-1), { type: 'move', id, seq: me.moves + 1, i, r, c, rises: me.rises });
     await until(() => this.snapshot.me.moves === me.moves + 1, this.tag + ' server accepts move');
     this.lastMove = Date.now();
   }
@@ -443,6 +443,8 @@ async function controls([a, b]) {
   await a.tap('rules');
   await a.page.locator('.duel-rules').waitFor();
   await a.tap('close');
+  await a.tap('humanOnly');
+  assert.equal(await a.page.locator('[data-duel=humanOnly]').getAttribute('aria-checked'), 'true');
   await a.tap('queue');
   await a.screen('queue');
   if (quick)
@@ -451,6 +453,8 @@ async function controls([a, b]) {
   await a.tap('cancel');
   await a.screen('lobby');
   await until(() => a.cancelled, 'cancellation ack');
+  await a.tap('humanOnly');
+  assert.equal(await a.page.locator('[data-duel=humanOnly]').getAttribute('aria-checked'), 'false');
   assert.equal(a.profile.history.length, 0);
   const nickname = b.profile.name;
   await b.page.close();
@@ -649,7 +653,7 @@ async function tapCell(player, move, valid = true) {
     return;
   }
   await until(() => player.snapshot.me.moves === me.moves + 1, player.tag + ' tap move');
-  assert.deepEqual(player.sent.at(-1), { type: 'move', id, seq: me.moves + 1, i, r, c });
+  assert.deepEqual(player.sent.at(-1), { type: 'move', id, seq: me.moves + 1, i, r, c, rises: me.rises });
   player.lastMove = Date.now();
   evidence.counters.touchMoves++;
 }

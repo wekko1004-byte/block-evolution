@@ -324,3 +324,29 @@ test('full 30-record profile survives wire transfer and fresh storage without in
   const resumed = await new Client(fresh, { perMessageDeflate: false }).login(identity);
   assert.deepEqual(resumed.profile, receipt.profile);
 });
+
+test('a delayed placement never lands on a different board after an incoming row, even if it fits', async (t) => {
+  const service = await start(t, { ARENA_WARNING_MS: '250' });
+  const { a, b, state } = await begin(service);
+  const early = { ...opening(state), r: 1, rises: 0 };
+  a.send('move', opening(state));
+  const alert = await b.wait('state', (s) => s.me.pending.length > 0);
+  assert.equal(alert.me.rises, 0);
+  const updated = await b.wait('state', (s) => s.event?.type === 'rise');
+  assert.equal(updated.me.rises, 1);
+  // Even though this square still fits at row 1, it was aimed at the old board.
+  b.send('move', early);
+  assert.equal((await b.wait('error')).code, 'board_changed');
+  const unchanged = await b.wait('state', (s) => !s.event);
+  assert.deepEqual(unchanged.me, updated.me);
+  assert.equal(unchanged.me.moves, 0);
+  b.send('move', { ...early, rises: 1 });
+  const confirmed = await b.wait('state', (s) => s.me.moves === 1);
+  assert.equal(confirmed.me.score, 40);
+  assert.equal(confirmed.me.parts[early.i], null);
+  assert.equal(confirmed.me.rises, 1);
+  const other = await a.wait('state', (s) => s.op.moves === 1);
+  assert.deepEqual(other.op.b, confirmed.me.b);
+  b.send('leave', { id: state.id });
+  await Promise.all([a.wait('result'), b.wait('result')]);
+});

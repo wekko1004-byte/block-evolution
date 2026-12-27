@@ -1,6 +1,6 @@
 # 方塊進化 V40 試玩驗收摘要
 
-> 本頁記錄初版試玩站 `d0f48d0`。請見[最新五模式平衡與極速改版](balance-v40.md)。
+> 以下是初版測試資料。新版支援真人排位、好友房和電腦練習，詳見[競技對戰改版與驗收](competitive-v40.md)及[五模式平衡](balance-v40.md)。
 
 **[V40 試玩網址](https://block-evolution-v40.onrender.com/)** · [公開站 WSS、檔案比對及限制](release.md)
 

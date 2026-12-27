@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { createHash, createHmac, timingSafeEqual, randomBytes, randomInt } from 'node:crypto';
 import { dirname } from 'node:path';
 import { mkdirSync } from 'node:fs';
+import { adaptRating, computerLevel } from './computer.js';
 
 // Only a digest is stored. A public name is neither unique nor an identity.
 const digest = (token) => createHash('sha256').update(token).digest('hex');
@@ -50,7 +51,8 @@ function visible(p, self) {
   return {
     name,
     rating,
-    rank: rank(rating),
+    rank: p.ai ? computerLevel(rating) : rank(rating),
+    ai: Boolean(p.ai),
     b,
     parts: self ? p.parts : [],
     score,
@@ -63,6 +65,7 @@ function visible(p, self) {
     connected,
     reconnectUntil,
     moves,
+    rises: p.rises ?? 0,
   };
 }
 
@@ -70,6 +73,7 @@ export function snapshot(game, i, now, event) {
   const { id, start, end, overtime, players } = game;
   const message = {
     type: 'state',
+    kind: game.kind || 'ranked',
     id,
     start,
     end,
@@ -114,11 +118,21 @@ export class Ladder {
         PRIMARY KEY(key, id)
       );
       CREATE INDEX IF NOT EXISTS history_recent ON history(key, at DESC);
+      CREATE TABLE IF NOT EXISTS casual (
+        key TEXT NOT NULL REFERENCES players(key),
+        kind TEXT NOT NULL CHECK(kind IN ('friend','practice')),
+        data TEXT NOT NULL,
+        PRIMARY KEY(key,kind)
+      );
       CREATE TABLE IF NOT EXISTS active (id TEXT PRIMARY KEY, game TEXT NOT NULL);
     `);
     this.insert = db.prepare('INSERT INTO players(key,name) VALUES(?,?)');
     this.get = db.prepare('SELECT name,rating,wins,losses,draws FROM players WHERE key=?');
     this.renameStmt = db.prepare('UPDATE players SET name=? WHERE key=?');
+    this.getCasual = db.prepare('SELECT data FROM casual WHERE key=? AND kind=?');
+    this.saveCasual = db.prepare(
+      'INSERT INTO casual(key,kind,data) VALUES(?,?,?) ON CONFLICT(key,kind) DO UPDATE SET data=excluded.data',
+    );
     this.profileHistory = db.prepare(
       'SELECT record FROM history WHERE key=? ORDER BY at DESC, rowid DESC LIMIT 30',
     );
@@ -146,11 +160,23 @@ export class Ladder {
     return this.get.get(key);
   }
 
+  casual(key, kind, rating) {
+    const saved = this.getCasual.get(key, kind);
+    if (saved) return JSON.parse(saved.data);
+    const stats = { wins: 0, losses: 0, draws: 0, history: [] };
+    if (kind === 'practice') {
+      stats.rating = Math.min(1800, Math.max(500, rating));
+      stats.calibrated = 0;
+    }
+    return stats;
+  }
+
   profile(key) {
     const user = this.user(key);
     if (!user) return null;
     const history = this.profileHistory.all(key).map((row) => JSON.parse(row.record));
-    return { ...user, rank: rank(user.rating), history };
+    const practice = this.casual(key, 'practice', user.rating);
+    return { ...user, rank: rank(user.rating), history, practice, friend: this.casual(key, 'friend') };
   }
 
   // Optional portable receipt for disposable filesystems. A valid receipt can
@@ -181,6 +207,10 @@ export class Ladder {
     try {
       this.insert.run(key, name);
       this.updateRating.run(rating - 1000, wins, losses, draws, key);
+      // Original V40 receipts contain only the ranked profile.
+      for (const kind of ['practice', 'friend']) {
+        if (profile[kind]?.history.length) this.saveCasual.run(key, kind, JSON.stringify(profile[kind]));
+      }
       for (const record of history.reverse()) {
         this.addRecord.run(key, record.id, record.at, JSON.stringify(record));
       }
@@ -236,11 +266,11 @@ export class Ladder {
   settle(game, { winner, reason }, now) {
     // Consume the active match, save BOTH records, and replace the reconnect
     // receipts in a single transaction. A repeated settlement is a no-op.
-    const { players, id } = game;
+    const { players, id, kind = 'ranked' } = game;
     // Repeated instant surrender must not produce ladder points. A surrender
     // before playing the opening tray still counts as a loss in the record.
     const early = reason === 'forfeit' && players[1 - winner].moves < 3;
-    const deltas = early ? [0, 0] : elo(players[0].rating, players[1].rating, winner);
+    const deltas = early || kind !== 'ranked' ? [0, 0] : elo(players[0].rating, players[1].rating, winner);
     this.db.exec('BEGIN IMMEDIATE');
     try {
       if (this.removeGame.run(id).changes !== 1) {
@@ -248,13 +278,14 @@ export class Ladder {
         return null;
       }
       const receipts = players.map((p, i) => {
+        if (p.ai) return null;
         const op = players[1 - i];
         const result = winner === null ? 'draw' : winner === i ? 'win' : 'loss';
         const delta = deltas[i];
         const record = {
           id,
           at: now,
-          opponent: op.name,
+          opponent: op.ai ? '電腦 · ' + computerLevel(op.rating) : op.name,
           result,
           score: p.score,
           opScore: op.score,
@@ -266,6 +297,7 @@ export class Ladder {
         };
         const receipt = {
           type: 'result',
+          kind,
           id,
           now,
           me: visible(p, true),
@@ -274,15 +306,36 @@ export class Ladder {
           reason,
           delta,
         };
-        this.addRecord.run(p.key, id, now, JSON.stringify(record));
-        this.trimHistory.run(p.key);
-        this.updateRating.run(
-          delta,
-          Number(result === 'win'),
-          Number(result === 'loss'),
-          Number(result === 'draw'),
-          p.key,
-        );
+        if (kind !== 'ranked') {
+          const stats = this.casual(p.key, kind, p.rating);
+          stats.history = [record, ...stats.history.slice(0, 9)];
+          stats[result === 'win' ? 'wins' : result === 'loss' ? 'losses' : 'draws']++;
+          if (op.ai && p.moves >= 3 && result !== 'draw' && reason !== 'disconnect' && reason !== 'forfeit') {
+            stats.rating = adaptRating(
+              op.rating,
+              {
+                result,
+                moves: p.moves,
+                score: p.score,
+                lines: p.lines,
+                duration: Math.max(0, now - game.start),
+              },
+              stats.calibrated,
+            );
+            stats.calibrated++;
+          }
+          this.saveCasual.run(p.key, kind, JSON.stringify(stats));
+        } else {
+          this.addRecord.run(p.key, id, now, JSON.stringify(record));
+          this.trimHistory.run(p.key);
+          this.updateRating.run(
+            delta,
+            Number(result === 'win'),
+            Number(result === 'loss'),
+            Number(result === 'draw'),
+            p.key,
+          );
+        }
         this.setUnacked.run(JSON.stringify(receipt), p.key);
         return { ...receipt, profile: this.profile(p.key) };
       });

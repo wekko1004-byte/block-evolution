@@ -8,7 +8,11 @@ import { extname } from 'node:path';
 import assert from 'node:assert/strict';
 import { PROFILE_KEY, SPEED_ROWS } from '../public/solo.js';
 
-const old = process.env.FROM_SPEED_VERSION ? '16f97e7' : 'd0f48d0';
+const old = process.env.FROM_BALANCE_VERSION
+  ? '0758da8'
+  : process.env.FROM_SPEED_VERSION
+    ? '16f97e7'
+    : 'd0f48d0';
 const mime = {
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -52,10 +56,10 @@ async function run(engine) {
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     assert.match(
       await page.locator('[data-mode=classic]').innerText(),
-      old === '16f97e7' ? /自在消線/ : /步步上升/,
+      old === 'd0f48d0' ? /步步上升/ : /自在消線/,
     );
     await tap('[data-mode=classic]');
-    await page.locator(old === '16f97e7' ? '.be-grid' : '#countdown').waitFor();
+    await page.locator(old === 'd0f48d0' ? '#countdown' : '.be-grid').waitFor();
     await tap('[data-slot="0"]');
     await page.locator('.be-stage').tap();
     await page.waitForFunction(() => Number(document.querySelector('#score').textContent) > 0);
@@ -81,6 +85,7 @@ async function run(engine) {
     await page.reload();
     await page.locator('.hub').waitFor();
     assert.match(await page.locator('[data-mode=classic]').innerText(), /自在消線/);
+    assert.match(await page.locator('[data-mode=arena]').innerText(), /即時 1 對 1/);
     assert.equal(await page.evaluate((k) => localStorage.getItem(k), PROFILE_KEY), save);
     await tap('[data-mode=classic]');
     assert.equal(await page.locator('#countdown,#status').count(), 0);

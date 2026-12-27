@@ -1,7 +1,7 @@
 import { playSolo } from './game.js';
 import { icon } from './icons.js';
 import { sound } from './sound.js';
-import { duel, resumeDuel } from './duel.js';
+import { duel, inviteCode, resumeDuel } from './duel.js';
 import {
   RUN,
   SPEED_ROWS,
@@ -23,7 +23,7 @@ const num = (n) => number.format(n);
 const modes = {
   evolution: ['進化模式', '技能養成'],
   classic: ['經典模式', '自在消線'],
-  arena: ['競技對戰', '真人 1 對 1'],
+  arena: ['競技對戰', '即時 1 對 1'],
   speed: ['極速模式', SPEED_ROWS + ' 排消線'],
   campaign: ['解謎冒險', '300 關挑戰'],
 };
@@ -224,7 +224,10 @@ window.addEventListener('storage', (e) => {
   profile = mergeProfiles(profile, loadProfile());
   if (scene === 'home' && overlay.hidden) home();
 });
-if (resumeDuel()) arena();
+window.addEventListener('hashchange', () => {
+  if (scene === 'home' && overlay.hidden && inviteCode()) arena();
+});
+if (resumeDuel() || inviteCode()) arena();
 else home();
 
 function settings(back = hide) {
@@ -324,7 +327,8 @@ function guide() {
  <div class="tips">${Object.entries({
    evolution: '每 200 分累積 1 點永久經驗。局內升級時三選一，放置與消除會為技能充能，充滿後自動施放。',
    classic: '不限時。自由安排每組三塊的順序，直到手上剩下的方塊都放不下。',
-   arena: '三分鐘真人對戰。多線消除能攻擊，收到警告時消除可防禦。',
+   arena:
+     '雙消以上可攻擊，收到警告時消線可防禦。優先配對真人，等候 8 秒可由電腦補位。好友對戰和電腦練習不計段位。',
    speed:
      SPEED_ROWS +
      ' 排棋盤，底層灰色障礙不能放牌。每 12 秒升一層，逐漸加快到每 5 秒一層，觸頂就結束。填滿可用區的橫線或直線，每消一線就退一層。上方預告下一組三塊，卡手時空位會補單格。',

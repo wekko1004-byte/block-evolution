@@ -112,7 +112,8 @@ function distribution(xs) {
   const q = (f) => round(sorted[Math.floor(f * (sorted.length - 1))]);
   return { n: xs.length, p50: q(0.5), p95: q(0.95), p99: q(0.99), max: q(1) };
 }
-async function cohort(players, seconds, ms, compress) {
+async function cohort(players, seconds, ms, compress, practice) {
+  const humansPerGame = practice ? 1 : 2;
   const path = await mkdtemp(join(process.cwd(), 'tests', 'arena-load-'));
   const server = fork(fileURLToPath(import.meta.url), ['--isolated', join(path, 'load.sqlite')], {
     execArgv: ['--expose-gc'],
@@ -146,7 +147,9 @@ async function cohort(players, seconds, ms, compress) {
       commands = 0,
       confirmations = 0,
       live = false,
-      drops = 0;
+      drops = 0,
+      changed = 0,
+      aiMoves = 0;
     const admission = performance.now();
     for (let id = 0; id < players; id++) {
       const socket = new WebSocket(wsUrl, { origin: http, perMessageDeflate: compress });
@@ -179,6 +182,8 @@ async function cohort(players, seconds, ms, compress) {
             hello++;
             break;
           case 'state':
+            if (practice !== packet.op.ai) errors.push('wrong opponent type');
+            if (practice && packet.event?.type === 'move' && packet.event.who === 'op') aiMoves++;
             if (!peer.current || peer.current.id !== packet.id) {
               starts.add(packet.id);
               peer.next = now + Math.max(0, packet.start - Date.now()) + (id / players) * ms + 50;
@@ -206,14 +211,26 @@ async function cohort(players, seconds, ms, compress) {
             break;
           }
           case 'error':
+            if (
+              packet.code === 'board_changed' &&
+              peer.pending &&
+              peer.current?.me.rises > peer.pending.rises
+            ) {
+              // Exactly one rejected in-flight command, verified by the
+              // authority's rise event. Replan against the new board.
+              changed++;
+              peer.pending = null;
+              peer.next = now + 150;
+              break;
+            }
             if (packet.code !== 'not_in_match') errors.push(packet.code);
             break;
         }
       });
     }
     await until(() => hello === players);
-    for (const peer of clients) peer.send('queue');
-    await until(() => starts.size === players / 2);
+    for (const peer of clients) peer.send(practice ? 'practice' : 'queue');
+    await until(() => starts.size === players / humansPerGame);
     const admissionMs = round(performance.now() - admission);
     const startup = await metrics('measure');
     const initialBytes = bytes;
@@ -237,8 +254,8 @@ async function cohort(players, seconds, ms, compress) {
         const cmd = choose(me);
         if (!cmd) continue;
         const seq = me.moves + 1;
-        peer.pending = { at: performance.now(), seq };
-        peer.send('move', { id, seq, ...cmd });
+        peer.pending = { at: performance.now(), seq, rises: me.rises };
+        peer.send('move', { id, seq, rises: me.rises, ...cmd });
         commands++;
         peer.next = now + ms;
       }
@@ -267,7 +284,7 @@ async function cohort(players, seconds, ms, compress) {
         peer.send('leave', { id });
       }
     }
-    await until(() => results.size === 2 * starts.size);
+    await until(() => results.size === humansPerGame * starts.size);
     stopping = true;
     for (const peer of clients) peer.socket.close();
     await until(() => clients.every((c) => c.socket.readyState === WebSocket.CLOSED));
@@ -276,7 +293,7 @@ async function cohort(players, seconds, ms, compress) {
     const memory = await metrics('stop');
     await exit;
     assert.deepEqual(errors, []);
-    assert.equal(commands, confirmations + drops);
+    assert.equal(commands, confirmations + drops + changed);
     const db = new DatabaseSync(join(path, 'load.sqlite'), { readOnly: true });
     const persistence = db
       .prepare(
@@ -288,10 +305,24 @@ async function cohort(players, seconds, ms, compress) {
     `,
       )
       .get();
+    if (practice) {
+      const practiceStats = db
+        .prepare(
+          `
+        SELECT sum(json_extract(data,'$.wins')+json_extract(data,'$.losses')+json_extract(data,'$.draws')) AS settled,
+        max(json_array_length(data,'$.history')) AS retained
+        FROM casual WHERE kind='practice'`,
+        )
+        .get();
+      assert.equal(practiceStats.settled, results.size);
+      assert.ok(practiceStats.retained <= 10);
+      persistence.practice = practiceStats;
+      assert.ok(aiMoves > 0);
+    }
     db.close();
     assert.equal(persistence.players, players);
     assert.equal(persistence.live, 0);
-    assert.equal(persistence.results, results.size);
+    assert.equal(persistence.results, practice ? 0 : results.size);
     assert.ok(persistence.largestHistory <= 30);
     return {
       players,
@@ -303,7 +334,9 @@ async function cohort(players, seconds, ms, compress) {
       commands,
       confirmations,
       endedDuringSubmission: drops,
-      settledMatches: results.size / 2,
+      boardChangedDuringSubmission: changed,
+      settledMatches: results.size / humansPerGame,
+      aiMoves,
       persistence,
       healthChecks: healthChecks.length,
       errors: errors.length,
@@ -330,7 +363,7 @@ if (process.argv[2] === '--isolated') {
     ms = Number(args.ms || 1100);
   assert.ok(seconds >= 10 && ms >= 150);
   const digests = {};
-  for (const file of ['rules.js', 'ladder.js', 'hub.js', 'index.js']) {
+  for (const file of ['rules.js', 'ladder.js', 'hub.js', 'index.js', 'computer.js', '../public/lines.js']) {
     digests[file] = createHash('sha256')
       .update(await readFile(new URL('../server/' + file, import.meta.url)))
       .digest('hex');
@@ -338,13 +371,14 @@ if (process.argv[2] === '--isolated') {
   const report = {
     kind: 'Local WebSocket clients, isolated Node authority + SQLite. Not Render, browser or human sessions.',
     node: process.version,
+    mode: args.practice === 'true' ? 'practice' : 'ranked',
     rules: 'Production clock, distinct guest credentials, one independent database per cohort',
     files: digests,
     cohorts: [],
   };
   for (const players of (args.players || '20,60,120,200').split(',').map(Number)) {
     assert.ok(players >= 2 && !(players % 2) && players <= 200);
-    const result = await cohort(players, seconds, ms, args.compress !== 'false');
+    const result = await cohort(players, seconds, ms, args.compress !== 'false', args.practice === 'true');
     console.log(JSON.stringify(result));
     report.cohorts.push(result);
     if (args.out) await writeFile(args.out, JSON.stringify(report, null, 2) + '\n');

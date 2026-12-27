@@ -709,8 +709,10 @@ export class Board {
 
   showPreview(i, point, hint = false) {
     const { r, c, valid } = point;
+    const before = this.preview?.n || 0;
     const lines = valid ? complete(compose(this.state.b, this.state.parts[i], r, c)) : { rows: [], cols: [] };
     this.preview = { i, r, c, hint, valid, rowCount: this.rows, height: playHeight(this.state.b), ...lines };
+    if (before !== (lines.n || 0)) this.options.onPreview?.();
     if (this.selected != null) {
       this.canvas.setAttribute(
         'aria-label',
@@ -727,8 +729,10 @@ export class Board {
 
   clearPreview() {
     if (!this.preview) return;
+    const hadLines = !!this.preview.n;
     if (this.preview.hint) this.slots[this.preview.i].classList.remove('is-selected');
     this.preview = null;
+    if (hadLines) this.options.onPreview?.();
     this.canvas.setAttribute('aria-label', this.gridLabel);
     this.renderOverlay();
   }

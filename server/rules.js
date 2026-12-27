@@ -1,5 +1,8 @@
 // Only the authority deals pieces, applies hits and computes the clock or result.
 // Each player's independent deck advances on refill, never on an attack.
+import { planAttack } from '../public/lines.js';
+export { power } from '../public/lines.js';
+
 export const RULES = Object.freeze({
   countdown: 3000,
   duration: 180000,
@@ -112,6 +115,7 @@ export function createGame(id, users, seed, now, rules = RULES) {
       reconnectUntil: null,
       b: Array.from({ length: 8 }, () => Array(8).fill(null)),
       moves: 0,
+      rises: 0,
       score: 0,
       lines: 0,
       combo: 0,
@@ -164,11 +168,6 @@ function clear(b) {
   return { n, erased: [...ids] };
 }
 
-export function power(n, combo) {
-  if (n < 2) return 0;
-  return Math.min(n - 1, 3) + Number(combo >= 3);
-}
-
 function consume(p, rules) {
   const hit = p.pending[0];
   if (--hit.rows === 0) p.pending.shift();
@@ -176,14 +175,9 @@ function consume(p, rules) {
 }
 
 function exchange(p, op, n, now, rules) {
-  let attack = power(n, p.combo);
-  let defence = n === 1 ? 1 : attack;
-  let cancelled = 0;
-  while (p.pending.length && defence-- > 0) {
-    consume(p, rules);
-    cancelled++;
-  }
-  attack = Math.max(0, attack - cancelled);
+  const incoming = p.pending.reduce((total, hit) => total + hit.rows, 0);
+  const { attack, cancelled } = planAttack(n, p.combo, incoming);
+  for (let i = 0; i < cancelled; i++) consume(p, rules);
   p.attack += attack;
   p.cancelled += cancelled;
   if (attack > 0) {
@@ -199,7 +193,11 @@ function exchange(p, op, n, now, rules) {
 export function move(game, who, cmd, now, rules = RULES) {
   const p = game.players[who];
   const { id, seq, i, r, c } = cmd;
-  if (id !== game.id || seq !== p.moves + 1) return { error: 'stale' };
+  if (id !== game.id) return { error: 'stale' };
+  // A move may still fit after a row arrived in transit, yet describe a
+  // different placement. Deployed V40 clients without the field remain valid.
+  if (cmd.rises !== undefined && cmd.rises !== (p.rises ?? 0)) return { error: 'board_changed' };
+  if (seq !== p.moves + 1) return { error: 'stale' };
   if (now < game.start) return { error: 'not_started' };
   if (now >= game.end || !p.connected) return { error: 'not_in_match' };
   if (p.lastMove !== null && now - p.lastMove < rules.minMove) return { error: 'rate' };
@@ -224,6 +222,7 @@ export function move(game, who, cmd, now, rules = RULES) {
 
 function rise(p, who, rules) {
   if (p.b[0].some(Boolean)) return { loss: 'overflow' };
+  p.rises = (p.rises ?? 0) + 1;
   const { gap } = p.pending[0];
   consume(p, rules);
   p.b.shift();

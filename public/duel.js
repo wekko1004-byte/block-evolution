@@ -1,10 +1,23 @@
 import { Board, paintGem } from './board.js';
 import { icon } from './icons.js';
 import { sound } from './sound.js';
+import { planAttack } from './lines.js';
 
 const tokenKey = 'block-evolution-arena-v40';
 const resumeKey = 'block-evolution-active-v40';
+const humanOnlyKey = 'block-evolution-arena-human-only-v40';
+const modes = { ranked: '真人排位', friend: '好友對戰', practice: '電腦練習' };
 const outcomes = { win: '勝利', loss: '落敗', draw: '和局' };
+export const inviteCode = () => location.hash.match(/^#room=([1-9]\d{5})$/)?.[1];
+function takeInvite() {
+  const code = inviteCode();
+  if (code) {
+    try {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    } catch {}
+  }
+  return code;
+}
 const ranks = [
   ['青銅', 0, '#f1ae79', '#af5f45'],
   ['白銀', 1000, '#c3dffa', '#708fc7'],
@@ -105,6 +118,32 @@ function crest(rank) {
   </svg>`;
 }
 
+// A separate emblem keeps computer practice visually distinct from ranked play.
+function computerBadge() {
+  return `<svg aria-hidden="true" viewBox="0 0 178 132" class="duel-crest">
+    <defs>
+      <linearGradient id="duel-alloy" x2=".28" y2="1">
+        <stop stop-color="#ecfcff"/><stop offset=".45" stop-color="#a2dee9"/>
+        <stop offset=".87" stop-color="#5195b4"/><stop offset="1" stop-color="#b0eff2"/>
+      </linearGradient>
+      <linearGradient id="duel-glass" x2=".25" y2="1">
+        <stop stop-color="#386787"/><stop offset=".7" stop-color="#122b4e"/><stop offset="1" stop-color="#173e61"/>
+      </linearGradient>
+    </defs>
+    <path d="M89 19v18" stroke="#95dbe6" stroke-width="7"/>
+    <path d="m89 4 10 10-10 10-10-10Z" fill="#ff9978" stroke="#ffd9ac" stroke-width="2"/>
+    <path d="m89 4 10 10H79Z" fill="#ffd4a5"/>
+    <path fill="url(#duel-alloy)" d="m42 50-17 8v30l17 7zm94 0 17 8v30l-17 7z"/>
+    <path d="M56 33h66l18 19v43l-19 19H57L38 95V52Z" fill="#386183" stroke="#153955" stroke-width="3"/>
+    <path d="M56 30h66l18 18v43l-19 18H57L38 91V48Z" fill="url(#duel-alloy)" stroke="#d1f6ff" stroke-width="1.5"/>
+    <rect x="47" y="43" width="84" height="51" rx="17" stroke="#285271" stroke-width="3" fill="url(#duel-glass)"/>
+    <path d="M55 56q4-8 11-8h27" fill="none" stroke="#97c6df" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    <path stroke-linecap="round" stroke-width="10" stroke="#89fff2" d="M69 63v10m40-10v10"/>
+    <path d="M82 79q7 8 14 0" fill="none" stroke="#89fff2" stroke-linecap="round" stroke-width="4"/>
+    <path d="M13 38h19M22 29v18m121 57h17m-8-8v16" stroke-linecap="round" stroke="#a5e6ff" stroke-width="3"/>
+  </svg>`;
+}
+
 function action(id, label, glyph, cls = 'secondary', attrs = '') {
   return `<button type="button" data-duel="${id}" class="${cls}" ${attrs}>${glyph ? icon(glyph, 20) : ''}${label}</button>`;
 }
@@ -118,17 +157,43 @@ function heading() {
     ${action('rules', '規則', '', 'duel-link')}</div>`;
 }
 
-function record(row) {
+function record(row, ranked) {
   return `<li>
     <b class="duel-${row.result}">${outcomes[row.result]}</b>
     <span>${text(row.opponent)}</span>
     <strong>${num(row.score)} <em>·</em> ${num(row.opScore)}</strong>
-    <em class="duel-${row.result}">${delta(row.delta)}</em>
+    ${ranked ? `<em class="duel-${row.result}">${delta(row.delta)}</em>` : ''}
   </li>`;
 }
 
-function lobby(profile) {
-  const { rank, name, rating, wins, losses, draws, history = [] } = profile || {};
+function winRate(wins, total) {
+  return total ? Math.round((100 * wins) / total) + '%' : '—';
+}
+
+function historyView(profile, tab) {
+  const ranked = tab === 'ranked';
+  const source = ranked ? profile : profile?.[tab];
+  const { wins = 0, losses = 0, draws = 0, history = [] } = source || {};
+  const total = wins + losses + draws;
+  const summary =
+    !ranked && profile && total
+      ? `<div class="duel-practice-summary">${num(total)} 局　${num(wins)} 勝 <span>勝率 <b>${winRate(wins, total)}</b></span></div>`
+      : '';
+  const empty = `完成${modes[tab]}後，在這裡查看戰績。`;
+  return (
+    summary +
+    (history.length
+      ? `<ol>${history.map((row) => record(row, ranked)).join('')}</ol>`
+      : `<div class="duel-empty">${icon('trophy', 24)}<span>${profile ? empty : '連線後顯示戰績'}</span></div>`)
+  );
+}
+
+function policy(humanOnly, wait) {
+  return humanOnly || !wait ? '只搜尋真人，可隨時取消' : `優先配真人，${wait} 秒後由同級電腦補位`;
+}
+
+function lobby(profile, humanOnly, tab, wait) {
+  const { rank, name, rating, wins, losses, draws } = profile || {};
   const total = wins + losses + draws;
   const tier = ranks.findIndex((r) => r[0] === rank);
   const next = ranks[tier + 1];
@@ -149,38 +214,72 @@ function lobby(profile) {
           </div>
         </div>
         <div class="duel-stats">
-          <div><b>${profile ? num(total) : '—'}</b>對戰</div>
+          <div><b>${profile ? num(total) : '—'}</b>排位場次</div>
           <div><b>${profile ? num(wins) : '—'}</b>勝場</div>
-          <div><b>${total ? Math.round((100 * wins) / total) + '%' : '—'}</b>勝率</div>
+          <div><b>${winRate(wins, total)}</b>勝率</div>
         </div>
       </div>
       <div class="duel-entry">
-        <div class="duel-subtitle">真人 1 對 1　·　相同牌序　·　3 分鐘</div>
+        <div id="duel-policy" class="duel-subtitle">${policy(humanOnly, wait)}</div>
         ${action('queue', '尋找對手', 'arena', 'primary', 'disabled')}
-        <div class="duel-network"><span id="duel-net" role="status"></span>
-          ${action('retry', '重新連線', 'refresh', 'duel-link', 'hidden')}
+        <div class="duel-controls">
+          <div class="duel-network"><span id="duel-net" role="status"></span>
+            ${action('retry', '重新連線', 'refresh', 'duel-link', 'hidden')}
+          </div>
+          <button type="button" data-duel="humanOnly" role="switch" aria-checked="${humanOnly}" aria-describedby="duel-policy">只配真人<i></i></button>
+        </div>
+        <div class="duel-shortcuts">
+          ${action('invite', '好友對戰', 'users', 'secondary', 'disabled')}
+          ${action('train', '電腦練習', 'robot', 'secondary', 'disabled')}
         </div>
       </div>
       <div class="duel-records">
-        <h3>近期對戰</h3>
-        ${history.length ? `<ol>${history.map(record).join('')}</ol>` : `<div class="duel-empty">${icon('trophy', 28)}<span>${profile ? '完成第一場對戰後，在這裡查看戰績。' : '連線後顯示戰績'}</span></div>`}
+        <div class="duel-history-tabs" role="group" aria-label="對戰紀錄">
+          ${Object.entries(modes)
+            .map(
+              ([id, title]) =>
+                `<button type="button" data-duel="${id}" aria-pressed="${tab === id}" aria-controls="duel-history">${id === 'ranked' ? '排位' : title.slice(0, 2)}戰績</button>`,
+            )
+            .join('')}
+        </div>
+        <div id="duel-history" data-tab="${tab}" tabindex="0">${historyView(profile, tab)}</div>
       </div>
     </div>`;
 }
 
-function search(profile) {
+function search(profile, humanOnly) {
   return `<div class="duel-search">
     <div class="duel-radar"><i></i><i></i><i></i>${crest(profile.rank)}</div>
     <div class="duel-subtitle">${text(profile.name)}　·　${text(profile.rank)} ${num(profile.rating)}</div>
-    <h2>尋找對手中</h2>
+    <h2>${humanOnly ? '只配真人' : '搜尋真人對手中'}</h2>
     <b id="duel-elapsed">00:00</b>
     <p id="duel-search-info" role="status"></p>
   </div>
   ${action('cancel', '取消搜尋', 'close')}`;
 }
 
+function roomView(code) {
+  return `<div class="duel-room">
+    <div class="panel duel-invite">
+      ${icon('users', 36)}
+      <h2>好友對戰</h2>
+      <p>把房號或連結給一位好友</p>
+      <strong id="duel-code" aria-label="房號 ${code.split('').join(' ')}">${code}</strong>
+      ${action('copy', '複製邀請連結', 'copy', 'primary')}
+      <p id="duel-room-time" role="timer"></p>
+    </div>
+    <p>好友加入後即開始，這場不計段位。</p>
+    ${action('cancel', '關閉房間', 'close')}
+  </div>`;
+}
+
 function rules() {
   return `<div class="duel-rules">
+    <h3>${icon('users', 18)} 配對方式</h3>
+    <p>優先配對實力相近的真人。等候 8 秒仍無對手，會自動配對同級電腦。開啟「只配真人」即可繼續等候真人。</p>
+    <p>「電腦練習」可立即開局。電腦依前幾局的手速、消線和勝負調整下一局的強度，對局中不會改變難度。</p>
+    <p>「好友對戰」可建立房間或輸入好友的六位房號。房號有效 3 分鐘，僅能使用一次。好友和電腦戰績獨立，不計段位。</p>
+    <h3>${icon('arena', 18)} 攻擊方式</h3>
     <p>雙方使用相同牌序，不套用技能。填滿橫列或直行即可消除。</p>
     <div class="duel-attacks">
       ${['單消', '雙消', '三消', '四消以上'].map((label, i) => `<div>${label}<b>${i} 列</b></div>`).join('')}
@@ -204,17 +303,17 @@ function matchView(state) {
   </div>
   <div class="panel duel-hud">
     <div class="duel-me">
-      <div class="duel-label">我 <small>${text(state.me.rank)}</small></div>
+      <div class="duel-label">我 <small>${state.op.ai ? '練習' : state.kind === 'friend' ? '好友局' : text(state.me.rank)}</small></div>
       <b id="duel-score">0</b>
       <span>${icon('attack', 14)}<span id="duel-attack" aria-label="我方攻擊">0</span>
         ${icon('shield', 14)}<span id="duel-blocked" aria-label="我方抵銷">0</span>
       </span>
     </div>
     <div id="duel-op">
-      <div class="duel-label"><span>${text(state.op.name)}</span><small>${text(state.op.rank)}</small></div>
+      <div class="duel-label">${state.op.ai ? icon('robot', 15) : ''}<span>${text(state.op.name)}</span><small>${text(state.op.rank)}</small></div>
       <b id="duel-op-score">0</b>
       <span>${icon('attack', 14)}<span id="duel-op-attack" aria-label="對手攻擊">0</span>
-        <small id="duel-op-status"></small>
+        ${state.op.ai ? `${icon('shield', 14)}<span id="duel-op-blocked" aria-label="電腦抵銷">0</span>` : '<small id="duel-op-status"></small>'}
       </span>
     </div>
     <canvas id="duel-mini" width="192" height="192" aria-label="對手即時棋盤"></canvas>
@@ -231,6 +330,8 @@ function matchView(state) {
 
 function resultView(final) {
   const { result, reason, profile, me, op } = final;
+  const kind = final.kind || 'ranked';
+  const ranked = kind === 'ranked';
   const win = result === 'win';
   const subtitle = {
     time: '時間到，依分數判定',
@@ -244,14 +345,18 @@ function resultView(final) {
   const oldRank = me.rank;
   return `<div class="duel-scroll">
     <div class="duel-end">
-      <small>競技對戰</small>
-      ${crest(profile.rank)}
+      <small>${modes[kind]}</small>
+      ${op.ai ? computerBadge() : crest(profile.rank)}
       <h2 class="duel-${result}">${outcomes[result]}</h2>
-      <p>${subtitle || '對戰結束'}${reason === 'forfeit' && !final.delta && (win ? op : me).moves < 3 ? ' · 首輪未完成，積分不變' : ''}</p>
-      <div class="duel-rating">
+      <p>${subtitle || '對戰結束'}${ranked && reason === 'forfeit' && !final.delta && (win ? op : me).moves < 3 ? ' · 首輪未完成，積分不變' : ''}</p>
+      ${
+        ranked
+          ? `<div class="duel-rating">
         ${oldRank && oldRank !== profile.rank ? `${oldRank} → ` : ''}${text(profile.rank)}
         <b>${num(profile.rating)}</b><em class="duel-${result}">${delta(final.delta)}</em>
-      </div>
+      </div>`
+          : `<div class="duel-casual">${op.ai ? '電腦 · ' + text(op.rank) : '好友對戰'}　不計段位</div>`
+      }
     </div>
     <div class="duel-summary panel">
       <div><b>我</b><span></span><b>${text(op.name)}</b></div>
@@ -270,7 +375,7 @@ function resultView(final) {
     <div class="duel-actions">
       <div id="duel-rematch-msg" role="status"></div>
       ${action('rematch', '再戰一局', 'refresh', 'primary')}
-      ${action('requeue', '重新配對', 'users')}
+      ${action('requeue', ranked ? '重新配對' : '尋找對手', 'users')}
       ${action('lobby', '返回競技大廳', '', 'duel-link')}
     </div>
   </div>`;
@@ -343,6 +448,18 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
   };
   let disposed = false;
   let screen, sheet, focusBefore;
+  let tab = 'ranked',
+    humanOnly = false,
+    wait = 8,
+    aiAt = 0,
+    invite,
+    supportsRooms = false,
+    starting = false;
+  // A shared invite only fills the form. The visitor still has to join.
+  let requestedCode = takeInvite();
+  try {
+    humanOnly = localStorage.getItem(humanOnlyKey) === 'true';
+  } catch {}
   let profile,
     match,
     final,
@@ -373,6 +490,7 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
   const touchable = () =>
     online &&
     match &&
+    match.me.connected &&
     !resuming &&
     !sheet &&
     !host.inert &&
@@ -387,6 +505,7 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
     sheet = focusBefore = null;
     screen = room.dataset.screen = key;
     room.dataset.result = final?.result || '';
+    room.dataset.kind = match?.kind || final?.kind || '';
     room.dataset.reduced = String(lowMotion);
     room.innerHTML = `<div class="duel-content">${html}</div><div class="duel-toast" role="status" hidden></div>`;
     updateNetwork();
@@ -394,11 +513,79 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
 
   function showLobby() {
     match = final = rematch = null;
+    if (invite) markSession(false);
+    invite = null;
+    starting = false;
     cancelling = false;
     delete document.body.dataset.heat;
     pending = [];
-    queueSince = 0;
-    screenView('lobby', lobby(profile));
+    queueSince = aiAt = 0;
+    screenView('lobby', lobby(profile, humanOnly, tab, wait));
+    if (requestedCode && online && supportsRooms && !resuming) {
+      showInvite(requestedCode);
+      requestedCode = null;
+    }
+  }
+
+  function showHistory(name) {
+    tab = name;
+    for (const key of Object.keys(modes)) btn(key).setAttribute('aria-pressed', String(key === tab));
+    el('history').dataset.tab = tab;
+    el('history').innerHTML = historyView(profile, tab);
+  }
+
+  function showInvite(code = '') {
+    dialog(
+      '好友對戰',
+      `<div class="duel-friend">
+      ${action('host', '建立房間', 'users', 'primary')}
+      <div class="duel-divider">或輸入好友房號</div>
+      <form>
+        <input id="duel-join-code" aria-label="六位房號" placeholder="六位房號" value="${code}" inputmode="numeric" maxlength="6" autocomplete="off" enterkeyhint="go"/>
+        <p id="duel-join-hint" role="status">加入後即開始，好友對戰不計段位。</p>
+        <button data-duel="join" class="secondary">加入房間</button>
+      </form></div>`,
+    );
+    updateNetwork();
+    if (code) btn('join').focus({ preventScroll: true });
+  }
+
+  function handleInvite() {
+    if (screen !== 'lobby' || starting || resuming || !inviteCode()) return;
+    requestedCode = takeInvite();
+    if (online && supportsRooms) {
+      showInvite(requestedCode);
+      requestedCode = null;
+    }
+  }
+
+  function request(type, payload) {
+    if (online && !starting && !resuming && send(type, payload)) {
+      starting = true;
+      updateNetwork();
+    }
+  }
+
+  function submit(e) {
+    e.preventDefault();
+    const input = el('join-code');
+    if (!input) return saveName(e);
+    const code = input.value.normalize('NFKC').trim();
+    if (!/^[1-9]\d{5}$/.test(code)) return set('join-hint', '請輸入 6 位數字房號。');
+    request('join', { code });
+  }
+
+  async function copyInvite() {
+    const current = invite;
+    if (!current) return;
+    try {
+      const link = new URL(location.pathname, location.origin);
+      link.hash = 'room=' + current.code;
+      await navigator.clipboard.writeText(link.href);
+      if (invite === current && !disposed) toast('已複製連結，傳給一位好友即可');
+    } catch {
+      if (invite === current && !disposed) toast('無法自動複製，請把六位房號告訴好友');
+    }
   }
 
   function toast(message) {
@@ -482,7 +669,7 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
 
   function onMove(i, r, c) {
     if (!touchable()) return false;
-    const move = { id: match.id, seq: match.me.moves + pending.length + 1, i, r, c };
+    const move = { id: match.id, seq: match.me.moves + pending.length + 1, i, r, c, rises: match.me.rises };
     const preview = project(projected, move);
     if (!preview || !send('move', move)) return false;
     pending.push(move);
@@ -554,6 +741,8 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
       }
     } else if (event.attack) {
       audio('alarm');
+    } else if (event.cancelled) {
+      announce(`${match.op.ai ? '電腦' : '對手'}抵銷了 ${event.cancelled} 列`);
     } else if (event.type === 'resume') {
       announce('對手已回來');
     }
@@ -563,6 +752,9 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
     const opening = match?.id !== data.id || screen !== 'match';
     const before = match;
     match = data;
+    starting = false;
+    invite = null;
+    requestedCode = null;
     final = rematch = null;
     resuming = abandoning = cancelling = false;
     submitLock = 0;
@@ -575,14 +767,16 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
         onMove,
         onPick: () => sound.play('pick'),
         onCancel: () => sound.play('return'),
-        onSnap: () => {},
+        onPreview: () => {
+          if (board && touchable()) displayMatch();
+        },
         reduced: lowMotion,
       });
       markSession(true);
       audio('match');
     }
     const { me, op, event } = data;
-    pending = pending.filter((move) => move.seq > me.moves);
+    pending = pending.filter((move) => move.seq > me.moves && move.rises === me.rises);
     if (opening || !event || event.who === 'me') syncBoard();
     if (opening || !event || event.who === 'op') miniBoard(el('mini'), op.b);
     el('op').dataset.connected = String(op.connected);
@@ -591,6 +785,7 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
     set('blocked', me.cancelled);
     set('op-score', num(op.score));
     set('op-attack', op.attack);
+    if (op.ai) set('op-blocked', op.cancelled);
     document.body.dataset.heat = me.combo >= 8 ? '2' : me.combo >= 4 ? '1' : '0';
     if (!opening && me.score !== before.me.score && !lowMotion) {
       el('score').animate?.([{ transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 180 });
@@ -605,6 +800,9 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
     closeSettings?.();
     markSession(false);
     profile = data.profile;
+    tab = data.kind || 'ranked';
+    starting = false;
+    invite = null;
     match = null;
     final = data;
     resuming = abandoning = false;
@@ -617,12 +815,16 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
   }
 
   function queue() {
-    if (!online || resuming || !send('queue')) return;
+    if (!online || resuming || starting || !send('queue', queueOptions())) return;
     final = rematch = null;
     cancelling = false;
-    queueSince = 0;
-    screenView('queue', search(profile));
+    queueSince = aiAt = 0;
+    screenView('queue', search(profile, humanOnly || !wait));
     tick();
+  }
+
+  function queueOptions() {
+    return wait ? { allowAI: !humanOnly } : {};
   }
 
   function updateNetwork() {
@@ -634,7 +836,12 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
           replaced: '已在另一個分頁登入',
         }[blocked] || (online ? (resuming ? '恢復對戰中' : '已連線') : attempts ? '暫時無法連線' : '連線中…');
       set('net', status);
-      btn('queue').disabled = btn('rename').disabled = !online || resuming || !profile;
+      const busy = !online || resuming || !profile || starting;
+      btn('queue').disabled = btn('rename').disabled = busy;
+      btn('train').disabled = busy || !wait;
+      btn('invite').disabled = busy || !supportsRooms;
+      btn('humanOnly').disabled = !wait || starting;
+      if (btn('host')) btn('host').disabled = btn('join').disabled = busy || !supportsRooms;
       btn('retry').hidden = online || !(attempts || blocked);
       btn('retry').textContent = blocked === 'invalid_token' ? '建立玩家' : '重新連線';
       if (btn('saveName')) btn('saveName').disabled = !online;
@@ -657,24 +864,30 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
     if (!countdown.hidden) set('countdown', count);
     set('clock', (match.overtime ? '延長 ' : '') + clock(remaining));
     el('clock').classList.toggle('urgent', remaining <= 10);
-    set(
-      'op-status',
-      syncing
-        ? '同步中'
-        : op.connected
-          ? '在線'
-          : `離線 ${Math.max(0, Math.ceil((op.reconnectUntil - time) / 1000))}`,
-    );
-    let notice = me.combo ? `連擊 × ${me.combo}` : '雙消以上可攻擊';
+    if (!op.ai)
+      set(
+        'op-status',
+        syncing
+          ? '同步中'
+          : op.connected
+            ? '在線'
+            : `離線 ${Math.max(0, Math.ceil((op.reconnectUntil - time) / 1000))}`,
+      );
+    let notice = me.combo >= 2 ? `連擊 × ${me.combo}` : '雙消以上可攻擊';
     if (message && messageUntil > performance.now()) notice = message;
     if (!remaining) notice = '確認結果中…';
-    if (count > 0) notice = '對手　' + op.name + ' · ' + op.rank;
+    if (count > 0)
+      notice = op.ai
+        ? '電腦練習 · 不計段位'
+        : (match.kind === 'friend' ? '好友　' : '對手　') + op.name + ' · ' + op.rank;
+    const rows = me.pending.reduce((sum, item) => sum + item.rows, 0);
     if (alert) {
-      const rows = me.pending.reduce((sum, item) => sum + item.rows, 0);
       notice = `來襲 ${rows} 列`;
       if (message.startsWith('抵銷') && messageUntil > performance.now())
         notice = message.split('　')[0] + ' · ' + notice;
       set('arrival', Math.max(0, (alert.at - time) / 1000).toFixed(1) + ' 秒');
+      const proportion = Math.max(0, Math.min(1, (alert.at - time) / 4000));
+      warning.style.setProperty('--remaining', proportion.toFixed(3));
       if (el('gaps').dataset.gap !== String(alert.gap)) {
         el('gaps').dataset.gap = alert.gap;
         [...el('gaps').children].forEach((node, index) =>
@@ -685,10 +898,28 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
       set('arrival', '');
     }
     warning.classList.toggle('alert', !!alert);
+    // Keep the warning timer and gap visible. Don't promise an exchange
+    // while an earlier move is still awaiting confirmation.
+    const preview = !pending.length && touchable() && board.preview?.n;
+    if (preview) {
+      const { attack, cancelled } = planAttack(preview, me.combo + 1, rows);
+      notice = cancelled
+        ? `可擋 ${cancelled}/${rows} 列` + (attack ? ` · 送 ${attack} 列` : '')
+        : attack
+          ? `${preview} 線 · 可送 ${attack} 列`
+          : '可消 1 線';
+    }
+    warning.classList.toggle('preview', !!preview);
     el('gaps').hidden = !alert;
     if (abandoning) notice = '確認認輸中…';
     if (syncing) notice = '連線中斷，正在重連…';
-    const signal = syncing ? 'refresh' : alert || notice.startsWith('抵銷') ? 'shield' : 'arena';
+    const signal = syncing
+      ? 'refresh'
+      : alert || notice.startsWith('抵銷')
+        ? 'shield'
+        : preview > 1
+          ? 'attack'
+          : 'arena';
     if (el('signal').dataset.icon !== signal) {
       el('signal').dataset.icon = signal;
       el('signal').innerHTML = icon(signal, 16);
@@ -701,6 +932,15 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
   }
 
   function displayResult() {
+    if (final.op.ai) {
+      btn('rematch').disabled = !online || starting;
+      btn('requeue').disabled = !online || starting;
+      const adjustment = final.profile.practice.rating - final.op.rating;
+      const msg =
+        adjustment > 0 ? '下局電腦會加快節奏' : adjustment < 0 ? '下局電腦會放慢節奏' : '下局維持目前強度';
+      set('rematch-msg', online ? msg : '正在重新連線…');
+      return;
+    }
     const seconds = Math.max(0, Math.ceil((rematch.until - now()) / 1000));
     const invalid = !online || !seconds || rematch.unavailable;
     btn('rematch').disabled = invalid || rematch.me || submitLock > performance.now();
@@ -746,13 +986,28 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
     if (screen === 'queue') {
       const elapsed = queueSince ? Math.max(0, Math.floor((now() - queueSince) / 1000)) : 0;
       set('elapsed', clock(elapsed));
-      const info =
-        elapsed >= 60
+      const info = aiAt
+        ? now() < aiAt
+          ? `再等 ${Math.ceil((aiAt - now()) / 1000)} 秒，無真人時由電腦補位`
+          : '正在確認對手…'
+        : elapsed >= 60
           ? '已開放所有段位，等待其他玩家加入'
           : elapsed >= 10
             ? '正在擴大積分範圍'
             : '優先配對實力相近的玩家';
       set('search-info', !online ? '連線中斷，重連後繼續搜尋' : cancelling ? '取消搜尋中…' : info);
+    }
+    if (screen === 'room' && invite) {
+      const seconds = Math.max(0, Math.ceil((invite.until - now()) / 1000));
+      set(
+        'room-time',
+        !online || resuming ? '重新連線中…' : cancelling ? '關閉中…' : `等待好友加入　${clock(seconds)}`,
+      );
+      btn('copy').disabled = !online || !seconds || resuming || cancelling;
+      if (performance.now() - sessionTick > 8000) {
+        markSession(true);
+        sessionTick = performance.now();
+      }
     }
     if (screen === 'match') displayMatch();
     if (screen === 'result') displayResult();
@@ -778,6 +1033,25 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
   }
 
   function fail(code) {
+    starting = false;
+    updateNetwork();
+    if (code === 'room_expired' && screen === 'room') {
+      showLobby();
+      toast('房間已到期，請重新建立');
+      return;
+    }
+    if (el('join-hint') && ['invalid_room', 'host_offline', 'rate', 'server_busy'].includes(code)) {
+      set(
+        'join-hint',
+        {
+          invalid_room: '找不到房間，請確認房號或請好友重開。',
+          host_offline: '房主正在重連，請稍後再試。',
+          rate: '請稍等一秒再試。',
+          server_busy: '目前房間已滿，請稍後再試。',
+        }[code],
+      );
+      return;
+    }
     if (code === 'replaced' || code === 'invalid_token') {
       blocked = code;
       markSession(false);
@@ -797,6 +1071,12 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
       return;
     }
     if (code === 'in_match') return;
+    if (code === 'board_changed' && match) {
+      // The rise snapshot already discarded the outdated predictions.
+      // Preserve any newer input the player made on the refreshed board.
+      announce('障礙已升起，請重新放置', 1800);
+      return;
+    }
     if (match) {
       abandoning = false;
       pending = [];
@@ -817,6 +1097,7 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
     // screen. The previous result may be replayed long after its timestamp.
     if (
       data.type === 'pong' ||
+      data.type === 'room' ||
       data.type === 'queued' ||
       (data.type === 'state' && (resuming || data.id !== match?.id))
     ) {
@@ -832,16 +1113,18 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
       };
       const durable = saveToken(identity);
       profile = data.profile;
-      if (match || resuming) {
+      wait = Number(data.computerWait || 0) / 1000;
+      supportsRooms = !!data.rooms;
+      if (match || invite || resuming) {
         resuming = true;
         waitUntil = lastPacket + 3000;
       }
       if (screen === 'lobby' && sheet && !resuming) {
         // Keep a rules sheet or unfinished name edit open across a reconnect.
-        find('.duel-content').innerHTML = lobby(profile);
-        focusBefore = btn(el('name') ? 'rename' : 'rules');
+        find('.duel-content').innerHTML = lobby(profile, humanOnly, tab, wait);
+        focusBefore = btn(el('name') ? 'rename' : el('join-code') ? 'invite' : 'rules');
       } else if (screen === 'lobby') showLobby();
-      else if (screen === 'queue') send('queue');
+      else if (screen === 'queue') send('queue', queueOptions());
       updateNetwork();
       if (!durable) toast('瀏覽器未開放儲存，重載後可能失去競技身分。');
       ping();
@@ -857,10 +1140,21 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
         if (screen === 'lobby') showLobby();
         break;
       case 'queued':
-        if (screen === 'queue') queueSince = data.since;
+        if (screen === 'queue') {
+          queueSince = data.since;
+          aiAt = data.aiAt || 0;
+          tick();
+        }
+        break;
+      case 'room':
+        invite = data;
+        resuming = starting = cancelling = false;
+        markSession(true);
+        screenView('room', roomView(data.code));
+        tick();
         break;
       case 'cancelled':
-        if (screen === 'queue' && cancelling) showLobby();
+        if ((screen === 'queue' || screen === 'room') && cancelling) showLobby();
         break;
       case 'state':
         receiveState(data);
@@ -923,6 +1217,7 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
       old.close();
     }
     online = false;
+    starting = false;
     if (disposed) return;
     if (match) {
       pending = [];
@@ -930,8 +1225,8 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
       resuming = true;
       abandoning = false;
     }
-    queueSince = 0;
-    if (screen === 'queue' && cancelling) showLobby();
+    queueSince = aiAt = 0;
+    if ((screen === 'queue' || screen === 'room') && cancelling) showLobby();
     if (!blocked) {
       attempts++;
       retryTimer = setTimeout(connect, Math.min(5000, 300 * 2 ** Math.min(attempts - 1, 5)));
@@ -965,6 +1260,31 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
         break;
       case 'rename':
         rename();
+        break;
+      case 'humanOnly':
+        humanOnly = !humanOnly;
+        try {
+          localStorage.setItem(humanOnlyKey, String(humanOnly));
+        } catch {}
+        button.setAttribute('aria-checked', String(humanOnly));
+        set('policy', policy(humanOnly, wait));
+        break;
+      case 'ranked':
+      case 'friend':
+      case 'practice':
+        showHistory(button.dataset.duel);
+        break;
+      case 'invite':
+        showInvite();
+        break;
+      case 'host':
+        request('host');
+        break;
+      case 'copy':
+        copyInvite();
+        break;
+      case 'train':
+        request('practice');
         break;
       case 'retry':
         if (blocked === 'invalid_token') saveToken(null);
@@ -1004,6 +1324,11 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
         }
         break;
       case 'rematch':
+        if (final.op.ai) {
+          request('practice');
+          displayResult();
+          break;
+        }
         if (send('rematch', { id: final.id })) {
           submitLock = performance.now() + 2000;
           button.disabled = true;
@@ -1034,12 +1359,13 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
 
   showLobby();
   room.addEventListener('click', click);
-  room.addEventListener('submit', saveName);
+  room.addEventListener('submit', submit);
   room.addEventListener('keydown', keydown);
   window.addEventListener('online', resume);
   window.addEventListener('offline', offline);
   window.addEventListener('pageshow', resume);
   window.addEventListener('pagehide', offline);
+  window.addEventListener('hashchange', handleInvite);
   document.addEventListener('visibilitychange', resume);
   document.addEventListener('gamefx', motionChange);
   const timer = setInterval(tick, 100);
@@ -1048,13 +1374,14 @@ export function duel(host, { home, settings, closeSettings, reduced }) {
   return () => {
     disposed = true;
     clearInterval(timer);
-    if (online && screen === 'queue') send('cancel');
+    if (online && (screen === 'queue' || screen === 'room')) send('cancel');
     if (online && screen === 'result') send('leave');
     offline();
     window.removeEventListener('online', resume);
     window.removeEventListener('offline', offline);
     window.removeEventListener('pageshow', resume);
     window.removeEventListener('pagehide', offline);
+    window.removeEventListener('hashchange', handleInvite);
     document.removeEventListener('visibilitychange', resume);
     document.removeEventListener('gamefx', motionChange);
     delete document.body.dataset.heat;
